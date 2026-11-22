@@ -1,12 +1,13 @@
 /* ================================
    Design tokens that do not change with the theme
-   (colour tokens live in theme.css)
+   (colour tokens live in palette.css; tokens derived from them in theme.css)
    ================================ */
 
 :root {
     /* Spacing */
     --spacing-xs: 0.25rem;
     --spacing-sm: 0.5rem;
+    --spacing-sm-md: 0.75rem;
     --spacing-md: 1rem;
     --spacing-lg: 1.5rem;
     --spacing-xl: 2rem;
@@ -14,6 +15,8 @@
     --spacing-3xl: clamp(2.5rem, 1.75rem + 3vw, 4rem);
 
     /* Border radius */
+    --border-radius-2xs: 4px;
+    --border-radius-xs: 8px;
     --border-radius-sm: 10px;
     --border-radius: 20px;
     --border-radius-lg: 28px;
@@ -40,7 +43,6 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
-    --line-height-tight: 1.25;
     --line-height-normal: 1.5;
     --line-height-relaxed: 1.7;
     --line-height-loose: 1.8;
@@ -49,10 +51,12 @@
     --reading-width: 44rem;
 
     /* Transitions */
-    --transition-speed: 0.3s;
     --transition-fast: 0.15s ease;
     --transition-base: 0.3s ease;
 
     /* Z-index scale */
+    --z-sticky: 999;
     --z-dropdown: 1000;
+    --z-progress: 9999;
+    --z-skip-link: 10000;
 }

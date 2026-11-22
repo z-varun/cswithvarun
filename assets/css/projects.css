@@ -75,7 +75,7 @@
 
 .project-highlights h3 {
   color: var(--text-primary);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--spacing-sm-md);
   font-size: var(--font-size-base);
 }
 
@@ -107,7 +107,7 @@
 .project-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--spacing-sm-md);
   margin: var(--spacing-xl) 0;
 }
 

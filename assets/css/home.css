@@ -104,7 +104,7 @@
   font-weight: var(--font-weight-semibold);
   color: var(--on-accent);
   background: var(--accent-fill);
-  padding: 0.25rem 0.75rem;
+  padding: var(--spacing-xs) var(--spacing-sm-md);
   border-radius: var(--border-radius-full);
   margin-bottom: var(--spacing-md);
 }
