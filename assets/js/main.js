@@ -30,6 +30,14 @@
       }
     });
 
+    // Close when keyboard focus leaves the panel for somewhere other than its button.
+    // (Listening on the panel only: on mobile the theme toggle sits between the Menu
+    // button and the menu, so leaving the button must not close it.)
+    panel.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget;
+      if (isOpen() && next && !panel.contains(next) && !button.contains(next)) set(false);
+    });
+
     panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => set(false)));
 
     return { set, isOpen };

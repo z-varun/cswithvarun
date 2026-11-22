@@ -71,11 +71,11 @@ layout: default
             <h2>Share this post</h2>
             <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}"
                 target="_blank" rel="noopener noreferrer" class="share-btn twitter">
-                {% include icon.html name="twitter" %} X
+                {% include icon.html name="twitter" %} X<span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank"
                 rel="noopener noreferrer" class="share-btn linkedin">
-                {% include icon.html name="linkedin" %} LinkedIn
+                {% include icon.html name="linkedin" %} LinkedIn<span class="sr-only"> (opens in a new tab)</span>
             </a>
         </div>
 

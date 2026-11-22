@@ -44,6 +44,11 @@
       details.appendChild(summary);
 
       const list = document.createElement('ol');
+      // Posts whose headings carry their own numbers ("1. ...") would be numbered twice.
+      if (sections.some((h) => /^\s*\d+[.)]\s/.test(h.textContent))) {
+        list.className = 'post-toc-unnumbered';
+        list.setAttribute('role', 'list'); // list-style: none drops list semantics in Safari
+      }
       let sublist = null;
       headings.forEach((heading) => {
         const item = document.createElement('li');
@@ -71,7 +76,30 @@
       content.parentNode.insertBefore(nav, content);
     }
 
-    // 3. Copy button on every code block.
+    // 3. A code block that scrolls sideways must be focusable, or keyboard users cannot reach
+    //    the clipped part. Only overflowing blocks get a tab stop, and it follows resizes.
+    const blocks = Array.from(content.querySelectorAll('pre'));
+    const markScrollable = (pre) => {
+      if (pre.scrollWidth > pre.clientWidth + 1) {
+        pre.setAttribute('tabindex', '0');
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', 'Code example');
+      } else {
+        pre.removeAttribute('tabindex');
+        pre.removeAttribute('role');
+        pre.removeAttribute('aria-label');
+      }
+    };
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver((entries) => entries.forEach((entry) => markScrollable(entry.target)));
+      blocks.forEach((pre) => observer.observe(pre));
+    } else {
+      blocks.forEach(markScrollable);
+    }
+    // The code font can load after first layout and change the line widths.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => blocks.forEach(markScrollable));
+
+    // 4. Copy button on every code block.
     if (navigator.clipboard && window.isSecureContext) {
       content.querySelectorAll('pre').forEach((pre) => {
         const wrapper = document.createElement('div');

@@ -22,7 +22,7 @@
   background: radial-gradient(circle, var(--accent-tint-strong) 0%, transparent 70%);
   top: -200px;
   right: -200px;
-  animation: pulse 4s ease-in-out infinite;
+  animation: pulse 4s ease-in-out 1;
   pointer-events: none;
 }
 
@@ -271,13 +271,19 @@
   margin-top: var(--spacing-2xl);
 }
 
+/* The page ends with the tinted "Latest from the Blog" band and the footer is the same tint,
+   so the footer's usual top margin would show a strip of page background between them. */
+.main-content + .site-footer {
+  margin-top: 0;
+}
+
 /* Scroll chevron */
 .hero-scroll-down {
   position: absolute;
   bottom: var(--spacing-xl);
   left: 50%;
   transform: translateX(-50%);
-  animation: chevronBounce 2s infinite;
+  animation: chevronBounce 2s 2;
 }
 
 .hero-scroll-down a {

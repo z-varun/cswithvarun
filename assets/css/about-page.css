@@ -18,7 +18,7 @@
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: var(--spacing-xl);
 }
 
@@ -92,7 +92,7 @@
 
 .philosophy-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: var(--spacing-xl);
 }
 
@@ -178,13 +178,13 @@
 .start-marker {
     background: linear-gradient(135deg, #ffd700, #ffed4e);
     box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
-    animation: pulseGold 2s ease-in-out infinite;
+    animation: pulseGold 2s ease-in-out 2;
 }
 
 .end-marker {
     background: var(--accent-fill);
     box-shadow: 0 5px 20px var(--accent-glow);
-    animation: pulseAccent 2s ease-in-out infinite;
+    animation: pulseAccent 2s ease-in-out 2;
 }
 
 .timeline-icon {
@@ -383,7 +383,7 @@
 
 .skills-categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: var(--spacing-lg);
 }
 
@@ -419,7 +419,7 @@
 
 .achievements-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: var(--spacing-xl);
 }
 

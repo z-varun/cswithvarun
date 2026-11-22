@@ -137,7 +137,7 @@ custom_css: home
                     <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
 
                     <h3 class="post-card-title">
-                        <a href="{{ post_href }}" class="card-link"{% if post.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ post.title }}</a>
+                        <a href="{{ post_href }}" class="card-link"{% if post.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ post.title }}{% if post.external_url %}<span class="sr-only"> (opens {{ post.platform }} in a new tab)</span>{% endif %}</a>
                     </h3>
 
                     <p class="post-excerpt">{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
