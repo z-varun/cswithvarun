@@ -542,6 +542,50 @@
   color: var(--color-primary);
 }
 
+/* Wide screens: the contents list moves into a sticky rail beside the article. The reading
+   column keeps its width (about 70-75 characters a line), and the side space does some work.
+   Posts without a contents list, and browsers without :has(), keep the single column. */
+@media (width >= 1200px) {
+  .post:has(> .post-toc) {
+    max-width: calc(var(--reading-width) + 18rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: var(--spacing-2xl);
+    align-items: start;
+  }
+
+  .post:has(> .post-toc) > * {
+    grid-column: 1;
+  }
+
+  .post:has(> .post-toc) > .post-header {
+    grid-row: 1;
+  }
+
+  .post:has(> .post-toc) > .post-content {
+    grid-row: 2;
+  }
+
+  .post:has(> .post-toc) > .post-footer {
+    grid-row: 3;
+  }
+
+  .post > .post-toc {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    position: sticky;
+    top: 7rem; /* clears the sticky navbar */
+    max-height: calc(100vh - 9rem);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0 0 0 var(--spacing-lg);
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--border-color);
+    border-radius: 0;
+  }
+}
+
 .code-block {
   position: relative;
   margin: var(--spacing-lg) 0;
