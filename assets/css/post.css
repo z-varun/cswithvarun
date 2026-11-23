@@ -546,9 +546,11 @@
 }
 
 /* Text width the reader picks on wide screens (post.js, applied before paint by theme-init.js).
-   Medium is the default; at 18px it is about 80 characters a line. */
+   Medium is the default; at 18px it is about 78 characters a line. On wide screens the text sits
+   in a card with --post-card-pad of padding on each side. */
 :root {
-  --post-width: 52rem;
+  --post-width: 51rem;
+  --post-card-pad: 2.5rem;
 }
 
 :root[data-post-width="narrow"] {
@@ -606,19 +608,32 @@
   background: var(--accent-fill);
 }
 
-/* Wide screens (1200px+): posts line up with the header. The article starts under the logo at
-   the chosen width; the sidebar ends under the theme toggle and stays in view while reading.
-   Wide is wider than the header, so the layout grows past it to fit. */
+/* Wide screens (1200px+): the article is a white card, like every other card on the site, and
+   lines up with the header: at Medium the card starts under the logo and the sidebar ends under
+   the theme toggle, staying in view while reading. Wide is wider than the header, so the layout
+   grows past it to fit. */
 @media (width >= 1200px) {
   .post {
-    max-width: max(var(--max-width), calc(var(--post-width) + 15rem + var(--spacing-2xl) + 2 * var(--spacing-lg)));
+    max-width: max(var(--max-width), calc(var(--post-width) + 2 * var(--post-card-pad) + 14rem + var(--spacing-xl) + 2 * var(--spacing-lg)));
     padding-left: var(--spacing-lg);
     padding-right: var(--spacing-lg);
     display: grid;
-    grid-template-columns: minmax(0, var(--post-width)) 15rem;
+    grid-template-columns: minmax(0, calc(var(--post-width) + 2 * var(--post-card-pad))) 14rem;
     justify-content: space-between;
-    column-gap: var(--spacing-2xl);
+    column-gap: var(--spacing-xl);
     align-items: start;
+  }
+
+  /* The card: drawn behind the header, article and footer, which share its column */
+  .post::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1 / 4;
+    align-self: stretch;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
   }
 
   .post > * {
@@ -627,14 +642,17 @@
 
   .post > .post-header {
     grid-row: 1;
+    margin: var(--post-card-pad) var(--post-card-pad) var(--spacing-2xl);
   }
 
   .post > .post-content {
     grid-row: 2;
+    margin-inline: var(--post-card-pad);
   }
 
   .post > .post-footer {
     grid-row: 3;
+    margin: var(--spacing-2xl) var(--post-card-pad) var(--post-card-pad);
   }
 
   .post > .post-sidebar {
