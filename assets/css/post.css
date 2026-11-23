@@ -551,6 +551,7 @@
 :root {
   --post-width: 50.5rem;
   --post-card-pad: 2.5rem;
+  --post-sidebar-width: 20rem;
 }
 
 :root[data-post-width="narrow"] {
@@ -619,11 +620,11 @@
    grows past it to fit. */
 @media (width >= 1200px) {
   .post {
-    max-width: max(var(--max-width), calc(var(--post-width) + 2 * var(--post-card-pad) + 15rem + var(--spacing-lg) + 2 * var(--spacing-lg)));
+    max-width: max(var(--max-width), calc(var(--post-width) + 2 * var(--post-card-pad) + var(--post-sidebar-width) + var(--spacing-lg) + 2 * var(--spacing-lg)));
     padding-left: var(--spacing-lg);
     padding-right: var(--spacing-lg);
     display: grid;
-    grid-template-columns: minmax(0, calc(var(--post-width) + 2 * var(--post-card-pad))) 15rem;
+    grid-template-columns: minmax(0, calc(var(--post-width) + 2 * var(--post-card-pad))) var(--post-sidebar-width);
     justify-content: space-between;
     column-gap: var(--spacing-lg);
     align-items: start;
