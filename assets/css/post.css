@@ -608,6 +608,11 @@
   background: var(--accent-fill);
 }
 
+/* The site-wide focus ring sits 3px outside; here it would spill past the track */
+.width-option:focus-visible {
+  outline-offset: 1px;
+}
+
 /* Wide screens (1200px+): the article is a white card, like every other card on the site, and
    lines up with the header: at Medium the card starts under the logo and the sidebar ends under
    the theme toggle, staying in view while reading. Wide is wider than the header, so the layout
@@ -684,8 +689,10 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--spacing-xs) 0 0;
     background: none;
     border: 0;
     border-radius: 0;
@@ -693,6 +700,10 @@
 
   /* A label, not a toggle: the list is always open here (post.js keeps it open) */
   .post-sidebar .post-toc summary {
+    position: sticky; /* the label stays put while a long list scrolls under it */
+    top: 0;
+    z-index: 1;
+    background: var(--bg-card);
     list-style: none;
     cursor: default;
     padding: 0 0 var(--spacing-sm-md);
@@ -741,6 +752,11 @@
 
   .post-sidebar .post-toc a:hover {
     color: var(--color-primary);
+  }
+
+  /* A long list fades out at the bottom while there is more to scroll (classes set by post.js) */
+  .post-sidebar .post-toc.is-scrollable:not(.at-end) {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
   }
 
   /* The section currently being read (set by post.js) */

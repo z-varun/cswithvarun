@@ -84,6 +84,16 @@
       else content.parentNode.insertBefore(nav, content);
       const scroller = nav; // on wide screens the list scrolls inside the sidebar card
 
+      // Fade the bottom of a long list while there is more below (see post.css).
+      const updateFade = () => {
+        const scrollable = nav.scrollHeight > nav.clientHeight + 1;
+        nav.classList.toggle('is-scrollable', scrollable);
+        nav.classList.toggle('at-end', !scrollable || nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2);
+      };
+      nav.addEventListener('scroll', updateFade, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(updateFade).observe(nav);
+      updateFade();
+
       // On wide screens the list is a sidebar: always open, and the summary is a label.
       const wide = window.matchMedia('(width >= 1200px)');
       const keepOpen = () => { if (wide.matches) details.open = true; };
