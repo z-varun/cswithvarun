@@ -542,14 +542,22 @@
   color: var(--color-primary);
 }
 
-/* Wide screens: the contents list moves into a sticky rail beside the article. The reading
-   column keeps its width (about 70-75 characters a line), and the side space does some work.
-   Posts without a contents list, and browsers without :has(), keep the single column. */
+/* Wide screens (1200px+): posts widen and line up with the header. Posts with a contents list
+   become two columns: the article on the left, starting under the logo, and the contents as a
+   sticky sidebar on the right, ending under the theme toggle. Browsers without :has() get the
+   wider single column. */
 @media (width >= 1200px) {
+  .post {
+    max-width: calc(52rem + 2 * var(--spacing-lg));
+    padding-left: var(--spacing-lg);
+    padding-right: var(--spacing-lg);
+  }
+
   .post:has(> .post-toc) {
-    max-width: calc(var(--reading-width) + 18rem);
+    max-width: var(--max-width);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 15rem;
+    grid-template-columns: minmax(0, 52rem) 15rem;
+    justify-content: space-between;
     column-gap: var(--spacing-2xl);
     align-items: start;
   }
@@ -570,19 +578,78 @@
     grid-row: 3;
   }
 
+  /* The contents sidebar */
   .post > .post-toc {
     grid-column: 2;
-    grid-row: 2 / 4;
+    grid-row: 1 / 4; /* starts level with the title */
     position: sticky;
     top: 7rem; /* clears the sticky navbar */
     max-height: calc(100vh - 9rem);
     overflow-y: auto;
     margin: 0;
-    padding: 0 0 0 var(--spacing-lg);
+    padding: 0;
     background: none;
     border: 0;
-    border-left: 1px solid var(--border-color);
     border-radius: 0;
+  }
+
+  /* A label, not a toggle: the list is always open here (post.js keeps it open) */
+  .post > .post-toc summary {
+    list-style: none;
+    cursor: default;
+    padding: 0 0 var(--spacing-sm-md);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .post > .post-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .post > .post-toc ol,
+  .post > .post-toc ol.post-toc-unnumbered {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--border-color);
+  }
+
+  .post > .post-toc ol ol,
+  .post > .post-toc ol.post-toc-unnumbered ol.post-toc-unnumbered {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .post > .post-toc li {
+    margin: 0;
+  }
+
+  .post > .post-toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.3rem 0 0.3rem var(--spacing-md);
+    border-left: 2px solid transparent;
+    line-height: var(--line-height-normal);
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .post > .post-toc ol ol a {
+    padding-left: calc(var(--spacing-md) + var(--spacing-sm-md));
+  }
+
+  .post > .post-toc a:hover {
+    color: var(--color-primary);
+  }
+
+  /* The section currently being read (set by post.js) */
+  .post > .post-toc a[aria-current="location"] {
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
   }
 }
 

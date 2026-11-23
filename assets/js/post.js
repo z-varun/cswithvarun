@@ -48,12 +48,11 @@
       const ownNumbers = headings.some((h) => /^\s*\d+[.)]\s/.test(h.textContent));
       const newList = () => {
         const ol = document.createElement('ol');
-        if (ownNumbers) {
-          ol.className = 'post-toc-unnumbered';
-          ol.setAttribute('role', 'list'); // list-style: none drops list semantics in Safari
-        }
+        if (ownNumbers) ol.className = 'post-toc-unnumbered';
+        ol.setAttribute('role', 'list'); // list-style: none (always in the wide sidebar) drops list semantics in Safari
         return ol;
       };
+      const linkFor = new Map();
       const list = newList();
       let sublist = null;
       headings.forEach((heading) => {
@@ -65,6 +64,7 @@
           .filter((n) => !(n.classList && n.classList.contains('heading-anchor')))
           .map((n) => n.textContent).join('').trim() : heading.textContent.trim();
         item.appendChild(link);
+        linkFor.set(heading, link);
         if (heading.tagName === 'H2') {
           list.appendChild(item);
           sublist = null;
@@ -80,6 +80,41 @@
       details.appendChild(list);
       nav.appendChild(details);
       content.parentNode.insertBefore(nav, content);
+
+      // On wide screens the list is a sidebar: always open, and the summary is a label.
+      const wide = window.matchMedia('(width >= 1200px)');
+      const keepOpen = () => { if (wide.matches) details.open = true; };
+      keepOpen();
+      wide.addEventListener('change', keepOpen);
+      summary.addEventListener('click', (e) => { if (wide.matches) e.preventDefault(); });
+
+      // Mark the section being read: the last heading that has scrolled past the navbar.
+      let current = null;
+      const markCurrent = () => {
+        let active = null;
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top > 140) break;
+          active = heading;
+        }
+        const link = active ? linkFor.get(active) : null;
+        if (link === current) return;
+        if (current) current.removeAttribute('aria-current');
+        if (link) link.setAttribute('aria-current', 'location');
+        current = link;
+        // Keep the highlighted entry visible when the sidebar itself has to scroll.
+        if (link && wide.matches && nav.scrollHeight > nav.clientHeight) {
+          const r = link.getBoundingClientRect();
+          const box = nav.getBoundingClientRect();
+          if (r.top < box.top || r.bottom > box.bottom) nav.scrollTop += r.top - box.top - box.height / 3;
+        }
+      };
+      let queued = false;
+      window.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; markCurrent(); });
+      }, { passive: true });
+      markCurrent();
     }
 
     // 3. A code block that scrolls sideways must be focusable, or keyboard users cannot reach
