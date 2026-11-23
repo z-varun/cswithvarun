@@ -525,6 +525,10 @@
   padding-left: 0;
 }
 
+.post-toc ol.post-toc-unnumbered ol.post-toc-unnumbered {
+  padding-left: var(--spacing-md);
+}
+
 .post-toc li {
   margin: var(--spacing-xs) 0;
   color: var(--text-muted);

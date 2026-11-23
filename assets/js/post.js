@@ -43,12 +43,18 @@
       summary.textContent = 'On this page';
       details.appendChild(summary);
 
-      const list = document.createElement('ol');
-      // Posts whose headings carry their own numbers ("1. ...") would be numbered twice.
-      if (sections.some((h) => /^\s*\d+[.)]\s/.test(h.textContent))) {
-        list.className = 'post-toc-unnumbered';
-        list.setAttribute('role', 'list'); // list-style: none drops list semantics in Safari
-      }
+      // Posts whose headings (at either level) carry their own numbers ("1. ...") would be
+      // numbered twice, so every list in the contents drops its automatic numbers.
+      const ownNumbers = headings.some((h) => /^\s*\d+[.)]\s/.test(h.textContent));
+      const newList = () => {
+        const ol = document.createElement('ol');
+        if (ownNumbers) {
+          ol.className = 'post-toc-unnumbered';
+          ol.setAttribute('role', 'list'); // list-style: none drops list semantics in Safari
+        }
+        return ol;
+      };
+      const list = newList();
       let sublist = null;
       headings.forEach((heading) => {
         const item = document.createElement('li');
@@ -64,7 +70,7 @@
           sublist = null;
         } else if (list.lastElementChild) {
           if (!sublist) {
-            sublist = document.createElement('ol');
+            sublist = newList();
             list.lastElementChild.appendChild(sublist);
           }
           sublist.appendChild(item);
