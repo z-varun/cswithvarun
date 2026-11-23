@@ -549,7 +549,7 @@
    Medium is the default; at 18px it is about 78 characters a line. On wide screens the text sits
    in a card with --post-card-pad of padding on each side. */
 :root {
-  --post-width: 51rem;
+  --post-width: 50.5rem;
   --post-card-pad: 2.5rem;
 }
 
@@ -587,7 +587,7 @@
 
 .width-option {
   min-height: 32px;
-  padding: var(--spacing-xs) var(--spacing-sm-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -614,13 +614,13 @@
    grows past it to fit. */
 @media (width >= 1200px) {
   .post {
-    max-width: max(var(--max-width), calc(var(--post-width) + 2 * var(--post-card-pad) + 14rem + var(--spacing-xl) + 2 * var(--spacing-lg)));
+    max-width: max(var(--max-width), calc(var(--post-width) + 2 * var(--post-card-pad) + 15rem + var(--spacing-lg) + 2 * var(--spacing-lg)));
     padding-left: var(--spacing-lg);
     padding-right: var(--spacing-lg);
     display: grid;
-    grid-template-columns: minmax(0, calc(var(--post-width) + 2 * var(--post-card-pad))) 14rem;
+    grid-template-columns: minmax(0, calc(var(--post-width) + 2 * var(--post-card-pad))) 15rem;
     justify-content: space-between;
-    column-gap: var(--spacing-xl);
+    column-gap: var(--spacing-lg);
     align-items: start;
   }
 
@@ -655,22 +655,35 @@
     margin: var(--spacing-2xl) var(--post-card-pad) var(--post-card-pad);
   }
 
+  /* The sidebar is a card of its own, in the same style as the article's */
   .post > .post-sidebar {
     grid-column: 2;
-    grid-row: 1 / 4; /* starts level with the title */
+    grid-row: 1 / 4; /* starts level with the article card */
     position: sticky;
     top: 7rem; /* clears the sticky navbar */
     max-height: calc(100vh - 9rem);
-    overflow-y: auto;
+    /* The card stays put; only the contents list scrolls inside it when it's long */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--spacing-lg) 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
   }
 
   .js .width-picker {
     display: block;
-    margin-bottom: var(--spacing-xl);
+    flex: none;
+    margin-bottom: var(--spacing-lg);
   }
 
   /* The contents list as part of the sidebar */
   .post-sidebar .post-toc {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
     margin: 0;
     padding: 0;
     background: none;

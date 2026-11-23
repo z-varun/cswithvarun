@@ -82,7 +82,7 @@
       const sidebar = document.querySelector('.post-sidebar');
       if (sidebar) sidebar.appendChild(nav);
       else content.parentNode.insertBefore(nav, content);
-      const scroller = sidebar || nav;
+      const scroller = nav; // on wide screens the list scrolls inside the sidebar card
 
       // On wide screens the list is a sidebar: always open, and the summary is a label.
       const wide = window.matchMedia('(width >= 1200px)');
