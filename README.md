@@ -65,6 +65,25 @@ Callouts use GitHub's syntax:
 
 Supported types: `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`.
 
+Optional front matter:
+
+- `last_modified_at: 2026-12-01 09:00:00 +0530`: when you revise a post. It shows "Updated <date>" under the
+  title (only if it's a different day from `date`) and sets `dateModified` in the structured data and `lastmod`
+  in the sitemap. Set it by hand when the content changes, not for typo fixes.
+- `series: dns`: the post joins a series defined in `_data/series.yml`; a box at the top lists every published
+  post in it, oldest first. It only appears once a series has two published posts.
+- `discussion_url: https://www.linkedin.com/posts/...`: adds "join the discussion" to the line at the end of the
+  post that asks readers for corrections.
+
+Tags on a post link to `/blog/?tag=<tag>`, which filters the blog to that tag.
+
+### Newsletter
+
+The signup form (`_includes/newsletter.html`) appears after every post and in the footer once
+`newsletter.buttondown_username` is set in `_config.yml`. It's a plain HTML form that posts to Buttondown, with
+no script. When you turn it on, add `https://buttondown.com` to `form-action` in `_headers`, and update the CSP
+quoted in the hardening post.
+
 ### Share images
 
 Each post gets its own Open Graph image from `assets/images/og/<slug>.png` (wired up by `_plugins/og_image.rb`).

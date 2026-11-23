@@ -780,6 +780,57 @@
   }
 }
 
+/* Tags on a post link to the blog filtered by that tag */
+.post-tags li {
+  list-style: none;
+}
+
+.tag-link {
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tag-link:hover {
+  color: var(--color-primary);
+  background-color: var(--accent-tint-strong);
+}
+
+/* Posts that belong to a series list the others at the top */
+.series-box {
+  margin: 0 0 var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+}
+
+.post-content .series-title {
+  margin: 0 0 var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.post-content .series-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.post-content .series-list li {
+  margin: var(--spacing-xs) 0;
+}
+
+.series-list [aria-current="page"] {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+/* Invitation to send corrections, at the end of every post */
+.post-feedback {
+  margin: 0 0 var(--spacing-xl);
+  color: var(--text-secondary);
+}
+
 .code-block {
   position: relative;
   margin: var(--spacing-lg) 0;

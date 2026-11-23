@@ -40,13 +40,15 @@
             <div class="footer-section">
                 <h2 class="footer-heading">Follow the Blog</h2>
                 <p>New posts on Kubernetes, cloud and pipeline security.</p>
+                {% include newsletter.html id="footer" label="Get new posts by email" %}
                 <a href="{{ '/feed.xml' | relative_url }}" class="btn btn-outline footer-cta">
                     {% include icon.html name="rss" %} Subscribe via RSS
                 </a>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. All rights reserved.</p>
+            <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. All rights reserved.
+                Built with Jekyll on Cloudflare Pages. <a href="{{ '/blog/2026/11/22/hardening-a-static-site-on-cloudflare-pages/' | relative_url }}">How this site is secured</a>.</p>
             <div class="palette-picker" role="group" aria-label="Colour theme">
                 <span class="palette-label">Colour</span>
                 <button type="button" class="palette-option" data-palette="mint" aria-pressed="true">

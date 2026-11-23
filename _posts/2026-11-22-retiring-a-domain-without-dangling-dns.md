@@ -4,6 +4,7 @@ title: "Retiring a Domain Without Leaving It Dangling"
 date: 2026-11-22 11:00:00 +0530
 tags: [Dangling DNS, DNS, GitHub Pages, Cloudflare, DevSecOps]
 description: "I retired my old portfolio site and almost repeated my own dangling-DNS incident. The safe order for shutting down a site, and the checklist I use now."
+series: dns
 ---
 
 A few months ago, a forgotten DNS record let an attacker serve content from my domain and verify themselves as its owner in Google Search Console. I wrote about it in [How a Dangling DNS Record Led to a Google Search Console Takeover](/blog/2026/08/08/dangling-dns-attack/).

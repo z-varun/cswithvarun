@@ -5,6 +5,7 @@ date: 2026-08-08
 categories: [Security, DNS, DevOps]
 tags: [DNS Takeover, Dangling DNS, GitHub Pages, Cloudflare Pages, Google Search Console]
 description: "How an abandoned GitHub Pages DNS record allowed an attacker to serve content from my domain and verify ownership in Google Search Console."
+series: dns
 ---
 
 It started with two automated emails from Google Search Console.

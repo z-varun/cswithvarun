@@ -27,12 +27,21 @@ layout: default
                 {% include icon.html name="clock-regular" %}
                 {% include reading-time.html content=page.content %}
             </span>
+            {%- assign updated = page.last_modified_at | date: '%Y-%m-%d' -%}
+            {%- assign published = page.date | date: '%Y-%m-%d' -%}
+            {% if page.last_modified_at and updated != published %}
+            <span class="meta-separator" aria-hidden="true">•</span>
+            <span class="post-updated">
+                {% include icon.html name="calendar-check" %}
+                Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %d, %Y" }}</time>
+            </span>
+            {% endif %}
         </div>
 
         {% if page.tags %}
         <ul class="post-tags" aria-label="Tags" data-pagefind-ignore>
             {% for tag in page.tags %}
-            <li class="tag">{{ tag }}</li>
+            <li><a class="tag tag-link" href="{{ '/blog/' | relative_url }}?tag={{ tag | url_encode }}" aria-label="More posts tagged {{ tag }}">{{ tag }}</a></li>
             {% endfor %}
         </ul>
         {% endif %}
@@ -74,10 +83,33 @@ layout: default
 {%- assign post_body = post_body | replace: marker_with_text, replacement_with_text | replace: marker_soft_break, replacement_with_text | replace: marker_alone, callout_open -%}
 {%- endfor %}
     <div class="post-content">
+        {%- if page.series and site.data.series[page.series] -%}
+        {%- assign series_posts = site.posts | where: "series", page.series | sort: "date" -%}
+        {%- if series_posts.size > 1 %}
+        <nav class="series-box" aria-label="Series: {{ site.data.series[page.series].title }}" data-pagefind-ignore="all">
+            {%- for p in series_posts -%}{%- if p.url == page.url -%}{%- assign series_index = forloop.index -%}{%- endif -%}{%- endfor %}
+            <p class="series-title">Part {{ series_index }} of {{ series_posts.size }} in the {{ site.data.series[page.series].title }} series</p>
+            <ol class="series-list">
+                {%- for p in series_posts %}
+                <li>{% if p.url == page.url %}<span aria-current="page">{{ p.title }}</span>{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>
+                {%- endfor %}
+            </ol>
+        </nav>
+        {%- endif -%}
+        {%- endif %}
         {{ post_body }}
     </div>
 
     <footer class="post-footer" data-pagefind-ignore="all">
+        <p class="post-feedback">
+            Spotted a mistake, or have a question? Email me at
+            <a href="mailto:{{ site.author.email }}?subject={{ 'Re: ' | append: page.title | url_encode }}">{{ site.author.email }}</a>
+            or message me on <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.
+            {%- if page.discussion_url %} You can also <a href="{{ page.discussion_url }}" target="_blank" rel="noopener noreferrer">join the discussion<span class="sr-only"> (opens in a new tab)</span></a>.{% endif %}
+        </p>
+
+        {% include newsletter.html id="post" label="Get new posts like this by email" %}
+
         <div class="share-buttons">
             <h2>Share this post</h2>
             <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}"

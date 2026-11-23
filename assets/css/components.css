@@ -261,3 +261,39 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
 }
+
+/* Email signup (_includes/newsletter.html; only rendered when a newsletter is configured) */
+.newsletter-form {
+    margin: 0 0 var(--spacing-lg);
+}
+
+.newsletter-label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.newsletter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.newsletter-row input[type="email"] {
+    flex: 1 1 14rem;
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font: inherit;
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--border-radius-full);
+}
+
+.newsletter-note {
+    margin: var(--spacing-xs) 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}

@@ -1,0 +1,4 @@
+# Posts that belong together. A post joins a series with `series: <key>` in its front matter;
+# the series box lists every published post with that key, oldest first.
+dns:
+  title: "DNS security"

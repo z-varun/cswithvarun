@@ -1,0 +1,16 @@
+{%- comment -%}
+  Email signup (Buttondown). Renders nothing until site.newsletter.buttondown_username is set
+  (see _config.yml). A plain form POST: no script, so the strict CSP only needs form-action.
+{%- endcomment -%}
+{%- assign nl_user = site.newsletter.buttondown_username -%}
+{%- if nl_user and nl_user != "" -%}
+<form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/{{ nl_user | url_encode }}" method="post">
+    <label for="newsletter-email-{{ include.id }}" class="newsletter-label">{{ include.label | default: "Get new posts by email" }}</label>
+    <div class="newsletter-row">
+        <input type="email" id="newsletter-email-{{ include.id }}" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input type="hidden" name="embed" value="1">
+        <button type="submit" class="btn btn-primary newsletter-submit">Subscribe</button>
+    </div>
+    <p class="newsletter-note">No spam. Unsubscribe from any email.</p>
+</form>
+{%- endif -%}

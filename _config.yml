@@ -38,6 +38,13 @@ resume_url: /assets/files/VarunBhandari-Resume.pdf
 featured_posts:
   - dangling-dns-attack
 
+# Email newsletter (Buttondown). Empty = no signup form anywhere. To turn it on:
+#   1. set buttondown_username to your Buttondown username;
+#   2. add https://buttondown.com to form-action in _headers;
+#   3. update the CSP quoted in _posts/2026-11-22-hardening-a-static-site-on-cloudflare-pages.md.
+newsletter:
+  buttondown_username: ""
+
 knowsAbout:
   - "DevSecOps"
   - "SRE"

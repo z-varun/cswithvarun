@@ -54,11 +54,23 @@
       }
 
       setMoreMenu(false);
+
+      // Shareable filters: /blog/?tag=DNS (tags on post pages link here).
+      const url = new URL(window.location.href);
+      if (filtered) url.searchParams.set('tag', filter); else url.searchParams.delete('tag');
+      history.replaceState(history.state, '', url);
     }
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter')));
     });
+
+    // Arriving from a tag link on a post. Any tag works, not only the ones with a button.
+    const initialTag = new URLSearchParams(window.location.search).get('tag');
+    if (initialTag && !new URLSearchParams(window.location.search).get('q')) {
+      const known = posts.some((post) => (post.getAttribute('data-tags') || '').split('|').includes(initialTag));
+      applyFilter(known ? initialTag : 'all', !known);
+    }
 
     if (moreBtn) {
       moreBtn.addEventListener('click', () => setMoreMenu(moreBtn.getAttribute('aria-expanded') !== 'true'));
