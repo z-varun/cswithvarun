@@ -218,11 +218,14 @@
    ================================ */
 
 @media (width <= 968px) {
-  .project-metrics {
+  .projects-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .projects-grid {
+/* The three metric tiles fit side by side on tablets; they stack only on phones */
+@media (width <= 600px) {
+  .project-metrics {
     grid-template-columns: 1fr;
   }
 }

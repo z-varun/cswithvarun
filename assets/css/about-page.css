@@ -144,6 +144,13 @@
     padding: var(--spacing-2xl) 0;
 }
 
+/* Timeline cards slide in from 50px to the side, which briefly made the page wider than the
+   window (a sideways jiggle on phones). <main> spans the full width, so clipping it here hides
+   nothing else. This stylesheet only loads on About. */
+.main-content {
+    overflow-x: clip;
+}
+
 .timeline-start,
 .timeline-end {
     display: flex;

@@ -133,25 +133,35 @@
     // 3. A code block that scrolls sideways must be focusable, or keyboard users cannot reach
     //    the clipped part. Only overflowing blocks get a tab stop, and it follows resizes.
     const blocks = Array.from(content.querySelectorAll('pre'));
-    const markScrollable = (pre) => {
-      if (pre.scrollWidth > pre.clientWidth + 1) {
-        pre.setAttribute('tabindex', '0');
-        pre.setAttribute('role', 'region');
-        pre.setAttribute('aria-label', 'Code example');
+    // Tables scroll the same way. Each gets a wrapper to do the scrolling, so the table itself
+    // keeps its table semantics for screen readers.
+    const tableWrappers = Array.from(content.querySelectorAll('table')).map((table) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-scroll';
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+      return wrapper;
+    });
+    const markScrollable = (el) => {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', el.tagName === 'PRE' ? 'Code example' : 'Table');
       } else {
-        pre.removeAttribute('tabindex');
-        pre.removeAttribute('role');
-        pre.removeAttribute('aria-label');
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
       }
     };
+    const scrollables = blocks.concat(tableWrappers);
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver((entries) => entries.forEach((entry) => markScrollable(entry.target)));
-      blocks.forEach((pre) => observer.observe(pre));
+      scrollables.forEach((el) => observer.observe(el));
     } else {
-      blocks.forEach(markScrollable);
+      scrollables.forEach(markScrollable);
     }
     // The code font can load after first layout and change the line widths.
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => blocks.forEach(markScrollable));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scrollables.forEach(markScrollable));
 
     // 4. Copy button on every code block.
     if (navigator.clipboard && window.isSecureContext) {

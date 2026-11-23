@@ -213,6 +213,18 @@
   margin: var(--spacing-lg) 0;
 }
 
+/* With JavaScript, post.js wraps each table so the wrapper scrolls and the table stays a table */
+.post-content .table-scroll {
+  overflow-x: auto;
+  margin: var(--spacing-lg) 0;
+}
+
+.post-content .table-scroll > table {
+  display: table;
+  overflow: visible;
+  margin: 0;
+}
+
 .post-content th,
 .post-content td {
   padding: var(--spacing-sm-md) var(--spacing-md);
