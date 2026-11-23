@@ -79,7 +79,10 @@
 
       details.appendChild(list);
       nav.appendChild(details);
-      content.parentNode.insertBefore(nav, content);
+      const sidebar = document.querySelector('.post-sidebar');
+      if (sidebar) sidebar.appendChild(nav);
+      else content.parentNode.insertBefore(nav, content);
+      const scroller = sidebar || nav;
 
       // On wide screens the list is a sidebar: always open, and the summary is a label.
       const wide = window.matchMedia('(width >= 1200px)');
@@ -102,10 +105,10 @@
         if (link) link.setAttribute('aria-current', 'location');
         current = link;
         // Keep the highlighted entry visible when the sidebar itself has to scroll.
-        if (link && wide.matches && nav.scrollHeight > nav.clientHeight) {
+        if (link && wide.matches && scroller.scrollHeight > scroller.clientHeight) {
           const r = link.getBoundingClientRect();
-          const box = nav.getBoundingClientRect();
-          if (r.top < box.top || r.bottom > box.bottom) nav.scrollTop += r.top - box.top - box.height / 3;
+          const box = scroller.getBoundingClientRect();
+          if (r.top < box.top || r.bottom > box.bottom) scroller.scrollTop += r.top - box.top - box.height / 3;
         }
       };
       let queued = false;
@@ -179,6 +182,40 @@
           }, 2000);
         });
       });
+    }
+
+    // 5. Text width on wide screens: Narrow, Medium (the default) or Wide. Saved like the colour
+    //    palette and applied before first paint by theme-init.js.
+    const widthButtons = Array.from(document.querySelectorAll('.width-option'));
+    if (widthButtons.length) {
+      const root = document.documentElement;
+      const KEY = 'post-width-preference';
+      const currentWidth = () => root.getAttribute('data-post-width') || 'medium';
+      const render = () => widthButtons.forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.width === currentWidth()));
+      });
+      render();
+      widthButtons.forEach((button) => button.addEventListener('click', () => {
+        const width = button.dataset.width;
+        if (width === currentWidth()) return;
+        // Keep the reader's place: note what's at the top of the screen, then put it back there.
+        const anchor = Array.from(content.children).find((el) => el.getBoundingClientRect().bottom > 120);
+        const before = anchor ? anchor.getBoundingClientRect().top : 0;
+        if (width === 'medium') root.removeAttribute('data-post-width');
+        else root.setAttribute('data-post-width', width);
+        try {
+          if (width === 'medium') localStorage.removeItem(KEY);
+          else localStorage.setItem(KEY, width);
+        } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+        render();
+        // Correct after the new layout has applied (with reduced motion on, every property gets a
+        // 0.01ms transition, so the width only settles on a later frame).
+        if (anchor) {
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+          }));
+        }
+      }));
     }
   });
 })();

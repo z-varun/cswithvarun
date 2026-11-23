@@ -38,6 +38,17 @@ layout: default
         {% endif %}
     </header>
 
+    <div class="post-sidebar" data-pagefind-ignore="all">
+        <div class="width-picker" role="group" aria-labelledby="widthPickerLabel">
+            <p class="sidebar-label" id="widthPickerLabel">Text width</p>
+            <div class="width-options">
+                <button type="button" class="width-option" data-width="narrow" aria-pressed="false">Narrow</button>
+                <button type="button" class="width-option" data-width="medium" aria-pressed="true">Medium</button>
+                <button type="button" class="width-option" data-width="wide" aria-pressed="false">Wide</button>
+            </div>
+        </div>
+    </div>
+
 {%- comment -%}
   GitHub-style callouts: a blockquote starting with [!NOTE], [!TIP], [!IMPORTANT],
   [!WARNING] or [!CAUTION] is rendered as a styled callout (see README).

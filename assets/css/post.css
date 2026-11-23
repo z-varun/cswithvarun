@@ -7,6 +7,9 @@
   max-width: var(--reading-width);
   margin: 0 auto;
   padding: var(--spacing-xl) var(--spacing-md);
+  /* The reduced-motion rule gives every element a 0.01ms transition on every property; the
+     layout should switch at once when the reader changes the text width. */
+  transition-property: none;
 }
 
 /* Header */
@@ -542,50 +545,114 @@
   color: var(--color-primary);
 }
 
-/* Wide screens (1200px+): posts widen and line up with the header. Posts with a contents list
-   become two columns: the article on the left, starting under the logo, and the contents as a
-   sticky sidebar on the right, ending under the theme toggle. Browsers without :has() get the
-   wider single column. */
+/* Text width the reader picks on wide screens (post.js, applied before paint by theme-init.js).
+   Medium is the default; at 18px it is about 80 characters a line. */
+:root {
+  --post-width: 52rem;
+}
+
+:root[data-post-width="narrow"] {
+  --post-width: 44rem; /* about 68 characters a line */
+}
+
+:root[data-post-width="wide"] {
+  --post-width: 64rem; /* about 100 characters a line */
+}
+
+/* The sidebar holds the width switch (wide screens only) and the contents list. Below 1200px it
+   sits above the article, so the contents list appears there as before. */
+.width-picker {
+  display: none;
+}
+
+.sidebar-label {
+  margin: 0 0 var(--spacing-sm-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.width-options {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-full);
+}
+
+.width-option {
+  min-height: 32px;
+  padding: var(--spacing-xs) var(--spacing-sm-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  cursor: pointer;
+}
+
+.width-option:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.width-option[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent-fill);
+}
+
+/* Wide screens (1200px+): posts line up with the header. The article starts under the logo at
+   the chosen width; the sidebar ends under the theme toggle and stays in view while reading.
+   Wide is wider than the header, so the layout grows past it to fit. */
 @media (width >= 1200px) {
   .post {
-    max-width: calc(52rem + 2 * var(--spacing-lg));
+    max-width: max(var(--max-width), calc(var(--post-width) + 15rem + var(--spacing-2xl) + 2 * var(--spacing-lg)));
     padding-left: var(--spacing-lg);
     padding-right: var(--spacing-lg);
-  }
-
-  .post:has(> .post-toc) {
-    max-width: var(--max-width);
     display: grid;
-    grid-template-columns: minmax(0, 52rem) 15rem;
+    grid-template-columns: minmax(0, var(--post-width)) 15rem;
     justify-content: space-between;
     column-gap: var(--spacing-2xl);
     align-items: start;
   }
 
-  .post:has(> .post-toc) > * {
+  .post > * {
     grid-column: 1;
   }
 
-  .post:has(> .post-toc) > .post-header {
+  .post > .post-header {
     grid-row: 1;
   }
 
-  .post:has(> .post-toc) > .post-content {
+  .post > .post-content {
     grid-row: 2;
   }
 
-  .post:has(> .post-toc) > .post-footer {
+  .post > .post-footer {
     grid-row: 3;
   }
 
-  /* The contents sidebar */
-  .post > .post-toc {
+  .post > .post-sidebar {
     grid-column: 2;
     grid-row: 1 / 4; /* starts level with the title */
     position: sticky;
     top: 7rem; /* clears the sticky navbar */
     max-height: calc(100vh - 9rem);
     overflow-y: auto;
+  }
+
+  .js .width-picker {
+    display: block;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  /* The contents list as part of the sidebar */
+  .post-sidebar .post-toc {
     margin: 0;
     padding: 0;
     background: none;
@@ -594,7 +661,7 @@
   }
 
   /* A label, not a toggle: the list is always open here (post.js keeps it open) */
-  .post > .post-toc summary {
+  .post-sidebar .post-toc summary {
     list-style: none;
     cursor: default;
     padding: 0 0 var(--spacing-sm-md);
@@ -605,29 +672,29 @@
     color: var(--text-muted);
   }
 
-  .post > .post-toc summary::-webkit-details-marker {
+  .post-sidebar .post-toc summary::-webkit-details-marker {
     display: none;
   }
 
-  .post > .post-toc ol,
-  .post > .post-toc ol.post-toc-unnumbered {
+  .post-sidebar .post-toc ol,
+  .post-sidebar .post-toc ol.post-toc-unnumbered {
     list-style: none;
     margin: 0;
     padding: 0;
     border-left: 1px solid var(--border-color);
   }
 
-  .post > .post-toc ol ol,
-  .post > .post-toc ol.post-toc-unnumbered ol.post-toc-unnumbered {
+  .post-sidebar .post-toc ol ol,
+  .post-sidebar .post-toc ol.post-toc-unnumbered ol.post-toc-unnumbered {
     padding: 0;
     border-left: 0;
   }
 
-  .post > .post-toc li {
+  .post-sidebar .post-toc li {
     margin: 0;
   }
 
-  .post > .post-toc a {
+  .post-sidebar .post-toc a {
     display: block;
     margin-left: -1px;
     padding: 0.3rem 0 0.3rem var(--spacing-md);
@@ -637,16 +704,16 @@
     text-decoration: none;
   }
 
-  .post > .post-toc ol ol a {
+  .post-sidebar .post-toc ol ol a {
     padding-left: calc(var(--spacing-md) + var(--spacing-sm-md));
   }
 
-  .post > .post-toc a:hover {
+  .post-sidebar .post-toc a:hover {
     color: var(--color-primary);
   }
 
   /* The section currently being read (set by post.js) */
-  .post > .post-toc a[aria-current="location"] {
+  .post-sidebar .post-toc a[aria-current="location"] {
     color: var(--color-primary);
     border-left-color: var(--color-primary);
     font-weight: var(--font-weight-medium);
