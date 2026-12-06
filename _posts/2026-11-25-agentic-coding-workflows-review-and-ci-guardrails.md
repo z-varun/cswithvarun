@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Agentic Coding in Engineering Teams: Sandboxes, Diff Review, and CI Guardrails"
-date: 2026-12-14 09:00:00 +0530
+date: 2026-11-25 09:00:00 +0530
 tags: [AI Engineering, DevSecOps, Coding Agents, CI/CD, Security]
 description: "How engineering and security teams adopt autonomous coding agents safely—using ephemeral sandboxes, repository instruction files, stricter CI gates, and human review protocols."
 excerpt: "How engineering and security teams adopt autonomous coding agents safely—using ephemeral sandboxes, repository instruction files, stricter CI gates, and human review protocols."

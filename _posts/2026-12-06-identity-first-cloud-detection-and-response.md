@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Identity-First Cloud Detection and Response: Stopping Token Replay and Lateral Movement"
-date: 2026-12-25 09:00:00 +0530
+date: 2026-12-06 09:00:00 +0530
 tags: [Cybersecurity, Cloud Security, Detection Engineering, IAM, Incident Response]
 description: "Why network firewalls miss modern cloud intrusions, how token theft and cross-account IAM pivoting show up in audit logs, and how to build high-signal Identity Threat Detection and Response (ITDR)."
 excerpt: "Why network firewalls miss modern cloud intrusions, how token theft and cross-account IAM pivoting show up in audit logs, and how to build high-signal Identity Threat Detection and Response (ITDR)."

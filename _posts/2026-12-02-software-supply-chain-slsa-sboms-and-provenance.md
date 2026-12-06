@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Software Supply Chain Hardening: SLSA Provenance, Signed Artifacts, and Useful SBOMs"
-date: 2026-12-21 09:00:00 +0530
+date: 2026-12-02 09:00:00 +0530
 tags: [Cybersecurity, Supply Chain, DevSecOps, CI/CD, Kubernetes]
 description: "Moving beyond checkbox SBOMs: how to enforce SLSA Level 3 build provenance, keyless Cosign artifact signing, pinned CI actions, and Kubernetes admission verification end to end."
 excerpt: "Moving beyond checkbox SBOMs: how to enforce SLSA Level 3 build provenance, keyless Cosign artifact signing, pinned CI actions, and Kubernetes admission verification end to end."

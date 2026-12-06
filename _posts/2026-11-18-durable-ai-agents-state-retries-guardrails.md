@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Building Durable AI Agents: State Machines, Retries, and Hard Execution Budgets"
-date: 2026-12-07 09:00:00 +0530
+date: 2026-11-18 09:00:00 +0530
 tags: [AI Engineering, Agents, Distributed Systems, SRE, Architecture]
 description: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
 excerpt: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."

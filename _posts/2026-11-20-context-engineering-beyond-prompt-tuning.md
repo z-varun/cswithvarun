@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Context Engineering: Why Managing the Window Beats Writing Better Prompts"
-date: 2026-12-09 09:00:00 +0530
+date: 2026-11-20 09:00:00 +0530
 tags: [AI Engineering, Context Engineering, LLM Architecture, Agents, Performance]
 description: "Why large context windows don't eliminate retrieval or state discipline, and how structured context assembly, compaction, and tool-output pruning keep models accurate and cheap."
 excerpt: "Why large context windows don't eliminate retrieval or state discipline, and how structured context assembly, compaction, and tool-output pruning keep models accurate and cheap."

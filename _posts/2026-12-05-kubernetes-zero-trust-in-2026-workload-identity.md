@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Zero-Trust Kubernetes: SPIFFE Workload Identity, Cilium Policies, and Admission Guardrails"
-date: 2026-12-24 09:00:00 +0530
+date: 2026-12-05 09:00:00 +0530
 tags: [Cybersecurity, Kubernetes, Zero Trust, DevSecOps, Cloud Security]
 description: "Building practical zero-trust inside production Kubernetes clusters: cryptographic workload identity with SPIFFE, L3/L4/L7 Cilium network policies, Pod Security Standards, and admission guardrails."
 excerpt: "Building practical zero-trust inside production Kubernetes clusters: cryptographic workload identity with SPIFFE, L3/L4/L7 Cilium network policies, Pod Security Standards, and admission guardrails."

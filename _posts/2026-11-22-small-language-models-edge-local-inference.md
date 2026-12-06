@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Small Language Models and Local Inference: When On-Device Beats the Cloud API"
-date: 2026-12-11 09:00:00 +0530
+date: 2026-11-22 09:00:00 +0530
 tags: [AI Engineering, Small Language Models, Edge AI, Privacy, Infrastructure]
 description: "Why compact 1B-14B open-weights models are replacing cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
 excerpt: "Why compact 1B-14B open-weights models are replacing cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Defending Against Autonomous AI Attacks: Machine-Speed Recon and Adaptive Phishing"
-date: 2026-12-23 09:00:00 +0530
+date: 2026-12-04 09:00:00 +0530
 tags: [Cybersecurity, AI Threats, Blue Team, SOC, Zero Trust]
 description: "How threat actors actually use agentic AI in 2026—from automated external recon and N-day exploitation to voice/phishing social engineering—and the structural defenses that hold at machine speed."
 excerpt: "How threat actors actually use agentic AI in 2026—from automated external recon and N-day exploitation to voice/phishing social engineering—and the structural defenses that hold at machine speed."

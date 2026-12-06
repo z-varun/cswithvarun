@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Test-Time Reasoning Models in Practice: Latency, Token Budgets, and Smart Routing"
-date: 2026-12-08 09:00:00 +0530
+date: 2026-11-19 09:00:00 +0530
 tags: [AI Engineering, Reasoning Models, Architecture, Performance, FinOps]
 description: "How test-time compute changes system design: when reasoning models earn their cost, where they hurt user experience, and how to route traffic cleanly across model tiers."
 excerpt: "How test-time compute changes system design: when reasoning models earn their cost, where they hurt user experience, and how to route traffic cleanly across model tiers."

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Non-Human Identities: Taming Service Accounts, Workload Tokens, and Shadow Secrets"
-date: 2026-12-17 09:00:00 +0530
+date: 2026-11-28 09:00:00 +0530
 tags: [Cybersecurity, IAM, Non-Human Identities, Cloud Security, DevSecOps]
 description: "Why machine identities now outnumber human employees 40-to-1 and drive the majority of cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
 excerpt: "Why machine identities now outnumber human employees 40-to-1 and drive the majority of cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."

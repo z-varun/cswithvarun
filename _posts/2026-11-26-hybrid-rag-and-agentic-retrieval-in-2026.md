@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Beyond Naive RAG: Hybrid Search, Reranking, and Agentic Retrieval That Actually Works"
-date: 2026-12-15 09:00:00 +0530
+date: 2026-11-26 09:00:00 +0530
 tags: [AI Engineering, RAG, Search, Architecture, Security]
 description: "Why basic vector-only chunking fails on technical documentation and code, and how hybrid BM25 + dense retrieval, cross-encoder reranking, ACL filtering, and agentic retrieval fix it."
 excerpt: "Why basic vector-only chunking fails on technical documentation and code, and how hybrid BM25 + dense retrieval, cross-encoder reranking, ACL filtering, and agentic retrieval fix it."

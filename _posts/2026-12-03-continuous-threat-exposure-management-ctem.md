@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Continuous Threat Exposure Management (CTEM): Prioritizing Exploitability Over CVSS"
-date: 2026-12-22 09:00:00 +0530
+date: 2026-12-03 09:00:00 +0530
 tags: [Cybersecurity, CTEM, Vulnerability Management, DevSecOps, Risk Management]
 description: "Why CVSS-driven patch queues overwhelm engineering teams without lowering breach probability, and how to operationalize CTEM using KEV, EPSS, attack-path validation, and chokepoint remediation."
 excerpt: "Why CVSS-driven patch queues overwhelm engineering teams without lowering breach probability, and how to operationalize CTEM using KEV, EPSS, attack-path validation, and chokepoint remediation."

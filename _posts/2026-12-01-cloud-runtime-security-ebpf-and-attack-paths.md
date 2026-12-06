@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Cloud Runtime Security with eBPF: Cutting Alert Noise with Real Execution Context"
-date: 2026-12-20 09:00:00 +0530
+date: 2026-12-01 09:00:00 +0530
 tags: [Cybersecurity, Cloud Security, Kubernetes, eBPF, Runtime Security]
 description: "Why static container scans drown security teams in thousands of unexploitable CVEs, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."
 excerpt: "Why static container scans drown security teams in thousands of unexploitable CVEs, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."

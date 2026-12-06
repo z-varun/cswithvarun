@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Inference Economics: Cutting LLM Bills with Prompt Caching, Distillation, and Model Tiering"
-date: 2026-12-10 09:00:00 +0530
+date: 2026-11-21 09:00:00 +0530
 tags: [AI Engineering, FinOps, Inference, Cloud Architecture, Performance]
 description: "A practical FinOps playbook for production AI workloads: structuring prompts for cache hits, tiering models by difficulty, batching offline jobs, and distilling high-volume paths."
 excerpt: "A practical FinOps playbook for production AI workloads: structuring prompts for cache hits, tiering models by difficulty, batching offline jobs, and distilling high-volume paths."

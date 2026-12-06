@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Multi-Agent Systems Without the Chaos: Handoffs, Shared State, and Failure Modes"
-date: 2026-12-12 09:00:00 +0530
+date: 2026-11-23 09:00:00 +0530
 tags: [AI Engineering, Multi-Agent, Architecture, Distributed Systems, Reliability]
 description: "When a single agent is better than five, which multi-agent topologies actually work in production, and how to prevent infinite handoff loops and context loss."
 excerpt: "When a single agent is better than five, which multi-agent topologies actually work in production, and how to prevent infinite handoff loops and context loss."

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Post-Quantum Cryptography Migration: Inventory, Hybrid TLS, and Crypto-Agility"
-date: 2026-12-16 09:00:00 +0530
+date: 2026-11-27 09:00:00 +0530
 tags: [Cybersecurity, Post-Quantum Cryptography, TLS, Cloud Security, DevSecOps]
 description: "Why post-quantum migration is an operational engineering project right now, not a 2035 problem: building a cryptographic inventory, deploying hybrid ML-KEM TLS, and designing for crypto-agility."
 excerpt: "Why post-quantum migration is an operational engineering project right now, not a 2035 problem: building a cryptographic inventory, deploying hybrid ML-KEM TLS, and designing for crypto-agility."

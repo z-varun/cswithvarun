@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Model Context Protocol (MCP) in Production: Gateways, Auth, and Tool Isolation"
-date: 2026-12-06 09:00:00 +0530
+date: 2026-11-17 09:00:00 +0530
 tags: [AI Engineering, MCP, Architecture, DevSecOps, Cloud Security]
 description: "Why connecting AI agents directly to local MCP servers breaks down at enterprise scale, and how to deploy MCP behind an authenticated gateway with least-privilege tool scoping."
 excerpt: "Why connecting AI agents directly to local MCP servers breaks down at enterprise scale, and how to deploy MCP behind an authenticated gateway with least-privilege tool scoping."

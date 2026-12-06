@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Evaluating AI Systems in CI: Moving From Vibes to Deterministic Evals and pass^k"
-date: 2026-12-13 09:00:00 +0530
+date: 2026-11-24 09:00:00 +0530
 tags: [AI Engineering, Evals, CI/CD, Testing, Reliability]
 description: "Why manual spot-checking fails as soon as you change a prompt or model version, and how to build a practical eval harness with deterministic graders, LLM judges, and pass^k metrics."
 excerpt: "Why manual spot-checking fails as soon as you change a prompt or model version, and how to build a practical eval harness with deterministic graders, LLM judges, and pass^k metrics."

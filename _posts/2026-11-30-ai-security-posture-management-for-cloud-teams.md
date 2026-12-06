@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "AI Security Posture Management (AI-SPM): Auditing Shadow Models, Pipelines, and Training Data"
-date: 2026-12-19 09:00:00 +0530
+date: 2026-11-30 09:00:00 +0530
 tags: [Cybersecurity, AI-SPM, Cloud Security, DevSecOps, Governance]
 description: "How cloud security teams gain visibility and control over enterprise AI stacks: discovering shadow AI services, securing RAG and training data stores, scanning model artifacts, and enforcing runtime guardrails."
 excerpt: "How cloud security teams gain visibility and control over enterprise AI stacks: discovering shadow AI services, securing RAG and training data stores, scanning model artifacts, and enforcing runtime guardrails."
