@@ -1,0 +1,120 @@
+---
+layout: post
+title: "Test-Time Reasoning Models in Practice: Latency, Token Budgets, and Smart Routing"
+date: 2026-12-08 09:00:00 +0530
+tags: [AI Engineering, Reasoning Models, Architecture, Performance, FinOps]
+description: "How test-time compute changes system design: when reasoning models earn their cost, where they hurt user experience, and how to route traffic cleanly across model tiers."
+excerpt: "How test-time compute changes system design: when reasoning models earn their cost, where they hurt user experience, and how to route traffic cleanly across model tiers."
+---
+
+For years, getting better output from a language model meant waiting for the next larger pre-trained checkpoint. That changed with **test-time compute scaling**: models trained with reinforcement learning on verifiable rewards (RLVR) that spend extra compute *during inference* generating internal reasoning steps before writing a final answer.
+
+On genuinely hard problems—multi-file debugging, tricky IAM policy evaluation, complex SQL generation, incident root-cause synthesis—reasoning models outperform standard instruction-tuned models by a wide margin. They catch their own edge cases, backtrack when an assumption breaks, and verify constraints before answering.
+
+The mistake many engineering teams make is treating a reasoning model as a drop-in replacement for every LLM call in their stack. Swap a fast non-reasoning model for a deep reasoning model across an entire application, and your P95 latency triples while your output-token bill jumps 5× to 10×—mostly because you are paying the model to deliberate deeply over tasks that didn't require deliberation.
+
+## What Test-Time Compute Actually Costs You
+
+Reasoning models bill differently in practice than standard models, even when the per-token list price looks similar:
+
+1. **Hidden thinking tokens are still output tokens.** A short 150-token JSON response might be preceded by 2,500 reasoning tokens. You pay for all 2,650 output tokens, and output tokens are typically 3× to 8× more expensive than input tokens.
+2. **Time-to-first-token (TTFT) spikes.** Even with streaming enabled, the user waits while the model completes its internal reasoning trace before the first visible character arrives.
+3. **High variance in latency.** A simple prompt might finish in 1.2 seconds; a slightly ambiguous prompt can trigger a 25-second thinking chain. That tail latency breaks synchronous web request timeouts unless you design for it.
+
+> [!NOTE]
+> Always measure **total tokens per completed task** (including thinking tokens) and **P95 time-to-first-visible-token**, not just per-million-token sticker prices.
+
+## Where Reasoning Models Earn Their Keep—and Where They Don't
+
+Before touching routing logic, classify every LLM call in your system by whether extra deliberation actually improves accuracy.
+
+| Workload | Reasoning Model? | Why |
+| --- | --- | --- |
+| Classification, tagging, intent routing | **No** | Pattern matching with clear labels; fast small models hit 95%+ accuracy in under 300ms. |
+| Extraction into a fixed JSON schema | **No** | Deterministic extraction rarely benefits from multi-step thinking and needs low latency. |
+| Summarizing clean documents | **No** | Extra reasoning often causes over-analysis or unnecessary verbosity. |
+| Multi-step code debugging & refactoring | **Yes** | Needs hypothesis testing, cross-file dependency tracking, and edge-case checking. |
+| Security policy / IAM / Terraform review | **Yes** | Evaluating interacting deny/allow rules and implicit trust paths requires multi-hop logic. |
+| Root-cause analysis across messy logs | **Yes** | Correlating timestamps, causal chains, and ruling out red herrings benefits directly from thinking time. |
+| Planning tool sequences for complex agents | **Yes (planner only)** | Use reasoning for the high-level plan, then delegate routine extraction steps to fast models. |
+
+## Implementing a Tiered Model Router
+
+Instead of hardcoding one model globally, route requests across three tiers based on task class and explicit thinking-effort settings:
+
+```text
+Incoming Task
+     │
+     ▼
+┌──────────────────────────────┐
+│   Deterministic Task Router  │
+└────┬──────────────┬──────────┴──────────┐
+     │              │                     │
+     ▼              ▼                     ▼
+Tier 1: Fast    Tier 2: Balanced     Tier 3: Deep Reasoning
+(Low latency,   (Medium thinking     (High thinking effort,
+ no thinking)    budget, capped)      async / streaming UI)
+```
+
+Start with **deterministic routing** (by endpoint, workflow stage, or input features) before reaching for an LLM-based classifier. In most production systems, the application already knows whether it is classifying a support ticket or reviewing a Kubernetes manifest.
+
+```python
+from dataclasses import dataclass
+from typing import Literal
+
+Effort = Literal["none", "low", "medium", "high"]
+
+
+@dataclass(frozen=True)
+class ModelRoute:
+    model: str
+    reasoning_effort: Effort
+    max_output_tokens: int
+    timeout_seconds: int
+
+
+ROUTES: dict[str, ModelRoute] = {
+    "classify": ModelRoute("fast-tier", "none", 256, 10),
+    "extract_json": ModelRoute("fast-tier", "none", 1024, 15),
+    "pr_review": ModelRoute("reasoning-tier", "medium", 4096, 60),
+    "incident_rca": ModelRoute("reasoning-tier", "high", 8192, 120),
+}
+
+
+def select_route(task_type: str, context_tokens: int) -> ModelRoute:
+    route = ROUTES.get(task_type, ROUTES["extract_json"])
+    if task_type == "pr_review" and context_tokens > 30_000:
+        return ModelRoute("reasoning-tier", "high", 6144, 90)
+    return route
+```
+
+## Tune Reasoning Effort and Cap Thinking Budgets
+
+Most modern reasoning APIs expose a **reasoning effort** control (`low`, `medium`, `high`) or an explicit thinking-token cap. Leaving effort on `high` by default is almost always wasteful.
+
+Run an ablation on 50–100 real production examples across `none`, `low`, `medium`, and `high` effort levels. Plot **task pass rate** against **P95 latency** and **cost per 1,000 runs**. In practice, teams frequently discover a steep knee in the curve:
+- `none` → `low`: huge accuracy jump (+15–25 points) for modest latency increase.
+- `low` → `medium`: solid gain on edge cases (+5–10 points).
+- `medium` → `high`: marginal gain (+1–2 points) at 2×–3× the token spend and latency.
+
+Reserve `high` effort for asynchronous background jobs or escalation paths where a `low`/`medium` pass failed deterministic verification (for example, a generated patch that failed unit tests gets retried once at `high` effort).
+
+> [!TIP]
+> **Escalation routing** gives you the best of both worlds: attempt the task with a fast model or `low` reasoning effort first, run a cheap deterministic validator (tests, linter, schema check), and escalate to `high` reasoning only on failures. If 80% of tasks pass on the first try, your average cost drops dramatically with no loss in final quality.
+
+## Prompting Reasoning Models Differently
+
+Prompting habits built for older non-reasoning models often backfire on reasoning models:
+
+- **Drop manual "think step by step" scaffolding.** Reasoning models already perform internal chain-of-thought; forcing verbose step-by-step templates in the visible output wastes tokens and can fight their trained reasoning style.
+- **Invest in crystal-clear constraints and acceptance criteria.** Tell the model *what a valid answer must satisfy*, what tools it can use, and what edge cases matter. Let it decide *how* to get there.
+- **Avoid stuffing dozens of few-shot examples by default.** Reasoning models perform well zero-shot or with 1–2 concise boundary examples. Overloading the prompt with noisy examples can bias the reasoning trace down the wrong path.
+
+## UX and Timeout Design for Thinking Latency
+
+If a reasoning model sits behind a user-facing interaction:
+- **Never block a synchronous HTTP request with a 30-second gateway timeout.** Use Server-Sent Events (SSE), WebSockets, or async job polling.
+- **Show progress state immediately.** Stream status updates ("Analyzing IAM policies...", "Checking cross-account trust...") so users know the system is working rather than frozen.
+- **Keep reasoning calls off the critical navigation path.** Precompute or run deep analysis asynchronously when possible.
+
+Test-time compute is one of the most useful levers AI engineers have gained in years—provided you treat thinking tokens as a scarce resource, route deliberately, and pair reasoning with deterministic verification.

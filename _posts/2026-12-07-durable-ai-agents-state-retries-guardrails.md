@@ -1,0 +1,143 @@
+---
+layout: post
+title: "Building Durable AI Agents: State Machines, Retries, and Hard Execution Budgets"
+date: 2026-12-07 09:00:00 +0530
+tags: [AI Engineering, Agents, Distributed Systems, SRE, Architecture]
+description: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
+excerpt: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
+---
+
+Almost every AI agent tutorial starts with the same 25 lines of code: a `while True` loop that calls a model, executes whatever tool call comes back, appends the result to a `messages` array in memory, and repeats until the model stops asking for tools.
+
+That pattern works for a three-step laptop demo. In production, it fails in every way distributed systems engineers have spent twenty years learning to prevent. A pod restarts mid-run and loses ten minutes of accumulated state. A downstream API times out, the agent retries a non-idempotent write, and a customer gets billed twice. A subtle tool error traps the model in a 60-step loop that burns through your daily token budget at 3 AM.
+
+Production agents are not chat apps. They are **long-running distributed workflows** with a probabilistic decision node inside them.
+
+## Treat Agent Runs as Durable Workflows
+
+An agent handling incident triage, pull-request remediation, or compliance evidence collection can easily run for 5 to 30 minutes across dozens of model calls and external API requests. Holding that execution state in process memory is a reliability bug.
+
+Modern production architectures separate the **orchestration layer** from the **inference and tool workers** using durable execution engines (such as Temporal, Restate, or a database-backed state machine):
+
+```text
+Trigger (Webhook / Queue)
+        │
+        ▼
+┌──────────────────────────────────────────┐
+│        Durable Workflow Execution        │
+│  - Persisted event log / checkpoints     │
+│  - Explicit state transitions            │
+│  - Deterministic replay on worker crash  │
+└───────┬──────────────────────────┬───────┘
+        │                          │
+        ▼                          ▼
+[Activity: LLM Call]      [Activity: Tool Call]
+(retries, timeouts,       (idempotency keys,
+ token accounting)         sandboxed execution)
+```
+
+With checkpointed execution:
+- If a worker pod gets evicted during step 9 of 14, another worker resumes from step 9 without re-paying for steps 1 through 8.
+- If a human approval gate takes four hours, the workflow suspends at zero compute cost and resumes cleanly when the approval webhook arrives.
+- Every step has a durable trace—inputs, model version, tool outputs, token counts, and timestamps—making post-incident debugging straightforward.
+
+## Replace Open-Ended Loops with Bounded State Machines
+
+Unconstrained agent loops are seductive because they require very little upfront design. They are also notoriously hard to test, bound, and reason about.
+
+A far more reliable pattern is an **explicit state machine** where the LLM operates inside well-defined stages rather than controlling the entire lifecycle:
+
+```python
+from dataclasses import dataclass
+from enum import Enum
+
+
+class Stage(str, Enum):
+    GATHER_CONTEXT = "gather_context"
+    PLAN = "plan"
+    EXECUTE = "execute"
+    VERIFY = "verify"
+    AWAIT_APPROVAL = "await_approval"
+    DONE = "done"
+    FAILED = "failed"
+
+
+@dataclass
+class RunBudget:
+    max_steps: int = 12
+    max_input_tokens: int = 120_000
+    max_output_tokens: int = 16_000
+    max_wall_seconds: int = 300
+    max_tool_failures: int = 3
+```
+
+Notice what changes when you split execution into explicit stages:
+- **Stage-scoped tools.** During `GATHER_CONTEXT`, only read-only tools are mounted. During `VERIFY`, only test and lint tools are available. The model cannot accidentally mutate state while gathering information.
+- **Deterministic transitions.** Moving from `EXECUTE` to `DONE` requires `VERIFY` to pass a real deterministic check (exit code 0, schema validation, unit tests), not the model declaring "looks good to me."
+- **Clean human-in-the-loop checkpoints.** Any plan touching production infrastructure automatically transitions to `AWAIT_APPROVAL` before `EXECUTE` is allowed.
+
+> [!IMPORTANT]
+> Never let the model decide whether its own work passed verification when a deterministic check exists. Compilers, test suites, JSON Schema validators, and OPA policies are cheap, fast, and cannot hallucinate a pass.
+
+## Make Every Tool Call Idempotent
+
+In a durable system, retries are guaranteed to happen. Network blips, HTTP 429s, and worker restarts all cause activities to be re-invoked.
+
+If an agent calls `create_jira_ticket` or `rotate_api_key`, and the HTTP response drops right after the remote server commits the action, a blind retry creates duplicates or breaks active workloads.
+
+Design every mutating tool with an **idempotency key** derived deterministically from `(workflow_id, step_id)`:
+
+```python
+def create_incident_ticket(workflow_id: str, step_id: str, title: str, body: str) -> dict:
+    idempotency_key = f"{workflow_id}:{step_id}"
+    response = jira_client.post(
+        "/rest/api/3/issue",
+        headers={"Idempotency-Key": idempotency_key},
+        json={
+            "fields": {
+                "summary": title,
+                "description": body,
+                "labels": [f"agent-run-{workflow_id}"],
+            }
+        },
+        timeout=15,
+    )
+    response.raise_for_status()
+    return response.json()
+```
+
+When a downstream API does not support native idempotency headers, record the `(workflow_id, step_id)` key in your own state store or tag the external resource with the run ID and check for its existence before creating a new one.
+
+## Enforce Hard Execution Budgets
+
+A retryable error combined with a stubborn reasoning loop is one of the fastest ways to generate a surprise four-figure API invoice. Every agent invocation should carry hard, non-negotiable circuit breakers enforced outside the prompt:
+
+1. **Step ceiling (`max_steps`).** Cap total model turns per run. If the agent hasn't solved the task in 12 turns, turn 13 almost never succeeds—it just loops with a bloated context window.
+2. **Token and dollar ceilings.** Track cumulative input tokens, cached tokens, and output tokens after every model call. Abort cleanly and hand off to a human when the budget is exhausted.
+3. **Consecutive failure cap.** If the same tool fails three times in a row—or the model repeats identical tool arguments twice—stop immediately. Repeating the same call with identical inputs is a dead loop, not progress.
+4. **Wall-clock deadline.** Enforce per-tool timeouts (e.g., 15–30 seconds) and an overall workflow deadline.
+
+> [!WARNING]
+> Do not put budget limits only in the system prompt ("try to finish in 5 steps"). Models ignore soft prompt limits under error conditions. Budgets must be enforced in orchestrator code.
+
+## Distinguish Retryable Errors from Model-Recoverable Errors
+
+Not all errors should go back to the LLM, and not all errors should be retried blindly by the runtime. Splitting errors into three buckets keeps agents fast and predictable:
+
+| Error Type | Examples | Correct Handling |
+| --- | --- | --- |
+| **Transient infrastructure error** | HTTP 429, 502/503, DNS timeout | Orchestrator retries with exponential backoff and jitter; do not pollute the model's context window. |
+| **Model-recoverable tool error** | Validation error, file not found, compiler error | Return a concise, structured error object to the model so it can self-correct on the next turn. |
+| **Fatal / policy error** | HTTP 403 permission denied, budget exceeded, invalid secret | Fail fast, transition to `FAILED` or escalate to a human; retrying will not help. |
+
+## Observability That Answers "Why Did It Do That?"
+
+Standard APM traces alone are not enough for agents. Emit structured OpenTelemetry spans for each workflow, model call, and tool execution containing:
+- `agent.workflow_id` and `agent.stage`
+- `llm.model`, `llm.input_tokens`, `llm.cached_tokens`, `llm.output_tokens`, `llm.latency_ms`
+- `tool.name`, `tool.status`, `tool.retry_count`
+- `budget.steps_remaining` and `budget.cost_usd`
+
+When an agent fails or slows down, you can inspect the exact turn where context ballooned, which tool returned malformed output, and whether a model update shifted step counts.
+
+Reliable AI agents look a lot like boring backend infrastructure: durable checkpoints, bounded state transitions, idempotent writes, strict timeouts, and hard cost ceilings. Get the systems engineering right first, and the probabilistic part becomes much easier to live with.
