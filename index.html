@@ -156,5 +156,16 @@ custom_css: home
         <div class="view-all-posts">
             <a href="{{ '/blog/' | relative_url }}" class="btn btn-outline">View All Posts</a>
         </div>
+
+        <aside class="quiz-cta" aria-labelledby="quiz-cta-heading">
+            <div class="quiz-cta-icon" aria-hidden="true">{% include icon.html name="graduation-cap" %}</div>
+            <div class="quiz-cta-text">
+                <h2 class="quiz-cta-title" id="quiz-cta-heading">Test what you know</h2>
+                <p>Practice quizzes on cyber security, AI and JavaScript, with an explanation for every answer. Free topics to start.</p>
+            </div>
+            <a href="https://quiz.cswithvarun.com" class="btn btn-primary quiz-cta-btn">
+                Take a quiz {% include icon.html name="arrow-right" %}
+            </a>
+        </aside>
     </div>
 </section>
