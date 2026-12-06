@@ -16,7 +16,7 @@ Multi-agent architectures *do* solve real engineering problems—but only when y
 A single well-scoped agent with clean tools and structured compaction beats a multi-agent mesh on most tasks. You should introduce multiple agents only when one of four concrete limits appears:
 
 1. **Context pollution.** A deep codebase search or log investigation pulls 40,000 tokens of intermediate noise that degrades the main agent's decision-making. Splitting out a read-only researcher subagent keeps the parent window clean.
-2. **Tool overload.** Once a single agent holds more than ~15–20 tools, tool-selection accuracy drops and tool schemas eat thousands of tokens on every turn.
+2. **Tool overload.** Once a single agent holds more than roughly 20 tools (OpenAI's own soft guideline), tool selection gets less reliable and tool schemas eat thousands of tokens on every turn.
 3. **Security / privilege boundaries.** An agent ingesting untrusted external input (emails, PR comments, web pages) should *never* hold write tools or production credentials. Splitting an untrusted **Reader** from a privileged **Executor** enforces least privilege.
 4. **True parallelism.** Reviewing 12 microservices or running independent security, performance, and API-compatibility checks in parallel cuts wall-clock time dramatically.
 
@@ -59,18 +59,20 @@ The quarantined agent reads untrusted data (external web pages, customer attachm
 
 ## Pass Structured Contracts, Not Raw Prose
 
-The #1 cause of subtle bugs in multi-agent systems is the **telephone game**: Agent A writes three paragraphs of prose, Agent B misinterprets a nuance, and Agent C acts on a hallucinated assumption.
+One of the most common causes of subtle bugs in multi-agent systems is the **telephone game**: Agent A writes three paragraphs of prose, Agent B misinterprets a nuance, and Agent C acts on a hallucinated assumption.
 
 Define an explicit JSON contract for every handoff between agents, and validate it in code before invoking the next agent:
 
 ```python
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
 class Finding(BaseModel):
     file_path: str
     line_start: int = Field(ge=1)
-    severity: str = Field(pattern="^(low|medium|high|critical)$")
+    severity: Literal["low", "medium", "high", "critical"]
     summary: str = Field(max_length=240)
     evidence_quote: str = Field(max_length=400)
 

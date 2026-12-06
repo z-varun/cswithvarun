@@ -9,14 +9,14 @@ excerpt: "A practical FinOps playbook for production AI workloads: structuring p
 
 When teams launch their first AI feature, inference cost rarely shows up as a blocker. Ten engineers testing a workflow spend $40 a month. Then the feature rolls out to production, runs on every pull request or customer ticket, and suddenly inference is the fastest-growing line item on the cloud bill.
 
-The good news is that production LLM bills are usually **60% to 85% waste**—not because the underlying models are overpriced, but because applications call frontier models synchronously with uncached, bloated prompts for routine work. Applying standard FinOps discipline to inference pays off immediately without degrading output quality.
+The good news is that production LLM bills usually carry **a large share of avoidable waste**—not because the underlying models are overpriced, but because applications call frontier models synchronously with uncached, bloated prompts for routine work. Applying standard FinOps discipline to inference pays off immediately without degrading output quality.
 
 ## Know Where Your Token Spend Actually Goes
 
 Before optimizing anything, break down your monthly bill along four dimensions:
 
 - **Input tokens vs. output tokens.** Output tokens typically cost 3× to 8× more than input tokens—and reasoning tokens count as output.
-- **Uncached vs. cached input tokens.** Prompt caching typically discounts repeated prefix tokens by 50% to 90% and cuts time-to-first-token noticeably.
+- **Uncached vs. cached input tokens.** Prompt caching typically bills cache hits at 5% to 10% of the normal input price (some models go lower), though some providers charge a premium on the first cache write, and it cuts time-to-first-token noticeably.
 - **Synchronous vs. asynchronous workloads.** Offline indexing, nightly classification, and bulk evaluation do not need real-time latency.
 - **Cost per feature and per user.** A single runaway agent workflow often accounts for half of total spend.
 
@@ -24,6 +24,7 @@ Before optimizing anything, break down your monthly bill along four dimensions:
 Cost per Request =
     (Uncached Input  × Input Price)
   + (Cached Input    × Cache Read Price)
+  + (Cache Writes    × Cache Write Price)
   + (Output + Think  × Output Price)
 ```
 
@@ -60,7 +61,9 @@ def build_messages(shared_instructions: str, repo_guidelines: str, user_meta: di
 ```
 
 > [!TIP]
-> Round timestamps to the hour or day when exact seconds aren't required, and sort JSON keys deterministically when serializing tool schemas. In multi-turn agent loops, stable prefixes routinely turn an 80,000-token context bill into a 10,000-token effective bill.
+> Round timestamps to the hour or day when exact seconds aren't required, and sort JSON keys deterministically when serializing tool schemas. In multi-turn agent loops, stable prefixes can turn an 80,000-token context bill into something closer to a 10,000-token effective bill (at a 0.1× cache-read price).
+>
+> Caching is automatic on OpenAI; on Anthropic you opt in with `cache_control`. Both only cache prompts of at least 1,024 tokens.
 
 ## Lever 2: Model Tiering and Cascade Routing
 
@@ -80,7 +83,7 @@ Almost every enterprise AI deployment has workloads that do not have a human sta
 - Running nightly regression eval suites across 1,000 test cases
 - Classifying historical support tickets for analytics
 
-Major model providers offer **Batch APIs** at roughly a **50% discount** in exchange for asynchronous completion (typically within minutes to a few hours). Moving non-interactive jobs off synchronous endpoints immediately cuts their cost in half and keeps them from competing with interactive traffic for rate-limit quotas.
+Major model providers offer **Batch APIs** at roughly a **50% discount** in exchange for asynchronous completion (guaranteed within 24 hours, often much sooner). Moving non-interactive jobs off synchronous endpoints immediately cuts their cost in half and keeps them from competing with interactive traffic for rate-limit quotas.
 
 ## Lever 4: Task-Specific Distillation for High-Volume Paths
 
@@ -93,7 +96,7 @@ When a single narrowly scoped prompt runs millions of times a month—for exampl
 3. Fine-tune a compact 3B–14B open-weights model (or a provider's mini tier) on that curated dataset.
 4. Benchmark the distilled model against your golden eval set (`accuracy`, `latency`, `cost per 1M calls`) before shifting traffic via a canary rollout.
 
-On focused classification and extraction tasks, a distilled 7B–8B model frequently matches frontier accuracy at **10× lower cost and 5× lower latency**.
+On focused classification and extraction tasks, a distilled 7B–8B model often comes close to frontier accuracy at **a fraction of the cost and latency**.
 
 > [!WARNING]
 > Only invest in fine-tuning or distillation *after* your prompt, schema, and evaluation suite have stabilized. Distilling a moving target locks in last month's requirements and creates an extra model artifact to maintain.
@@ -102,7 +105,7 @@ On focused classification and extraction tasks, a distilled 7B–8B model freque
 
 Because output tokens dominate cost and latency, trimming unnecessary verbosity pays double dividends:
 - Return structured JSON with concise field names instead of chatty Markdown explanations when downstream code is the consumer.
-- Set explicit `max_output_tokens` ceilings per task so a runaway generation cannot emit 8,000 tokens of repetition.
+- Set explicit output-token ceilings per task (`max_output_tokens`, `max_tokens`, or your provider's equivalent) so a runaway generation cannot emit 8,000 tokens of repetition.
 - For code edits, prefer unified diffs or targeted search-and-replace blocks over rewriting entire 600-line files on every turn.
 
 ## Practical Inference FinOps Checklist

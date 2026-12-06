@@ -31,7 +31,7 @@ Instead of concatenating arbitrary strings into one giant prompt, assemble every
 ┌────────────────────────────────────────────────────────┐
 │ 1. System Instructions & Output Contract   [Static]    │
 ├────────────────────────────────────────────────────────┤
-│ 2. Tool Definitions (Scoped to Stage)      [Static]    │
+│ 2. Tool Definitions (Scoped to Stage)      [Per-stage] │
 ├────────────────────────────────────────────────────────┤
 │ 3. Reference Knowledge / Repo Conventions  [Cached]    │
 ├────────────────────────────────────────────────────────┤
@@ -41,7 +41,7 @@ Instead of concatenating arbitrary strings into one giant prompt, assemble every
 └────────────────────────────────────────────────────────┘
 ```
 
-Ordering static layers first is not cosmetic. Prefix-based prompt caching only hits when the leading bytes of the request stay identical across turns. Putting a changing timestamp (`Current time: 09:42:13`) on line 1 of your system prompt silently destroys your cache hit rate on every single call.
+Ordering static layers first is not cosmetic. Prefix-based prompt caching only hits when the request prefix is identical across turns (and long enough to be cached, typically 1,024+ tokens). Putting a changing timestamp (`Current time: 09:42:13`) on line 1 of your system prompt silently destroys your cache hit rate on every single call. Tool definitions sit in the cached prefix too (Anthropic caches tools before the system prompt), so every change to the tool set invalidates the cache. Keep the tool set fixed within a stage and expect a cache miss when the stage changes.
 
 ## Pruning Tool Outputs Before They Hit History
 
@@ -83,7 +83,7 @@ Instead, compact into a **strict JSON working-memory schema** that preserves exa
   "goal": "Fix intermittent 502s on checkout-api ingress",
   "verified_facts": [
     "checkout-api pods pass readiness probes; zero OOMKills in last 24h",
-    "NGINX upstream keepalive timeout is 65s while ALB idle timeout is 60s"
+    "NGINX ingress keepalive_timeout is 55s while ALB idle timeout is 60s"
   ],
   "files_inspected": [
     "infra/k8s/checkout-api/ingress.yaml",
@@ -92,7 +92,7 @@ Instead, compact into a **strict JSON working-memory schema** that preserves exa
   "ruled_out": [
     "Database connection pool exhaustion (max usage 18/100)"
   ],
-  "next_step": "Align keepalive_timeout to 75s on ALB or lower NGINX keepalive to 55s"
+  "next_step": "Raise NGINX keepalive_timeout to 75s so it exceeds the ALB's 60s idle timeout"
 }
 ```
 
@@ -105,7 +105,7 @@ Drop the verbose intermediate tool chatter from steps 1 through 8, keep the stru
 
 Add three metrics to your AI observability dashboard:
 - **Context utilization per turn:** Track input token growth across turns in a session. Healthy agents grow slowly or stay flat after compaction; unhealthy agents show a steep staircase.
-- **Prompt cache hit ratio:** Measure `cached_input_tokens / total_input_tokens`. For multi-turn workflows with stable prefixes, aim for 70%+ cache hits.
+- **Prompt cache hit ratio:** Measure cached tokens divided by total input tokens (on OpenAI, `input_tokens_details.cached_tokens / input_tokens`; on Anthropic, `cache_read_input_tokens / (input_tokens + cache_read_input_tokens + cache_creation_input_tokens)`). For multi-turn workflows with stable prefixes, aim for 70%+ cache hits.
 - **Signal-to-noise audit:** Sample 10 failed runs each week and inspect the exact prompt payload sent on the failing turn. You will almost always find either missing domain context, contradictory instructions, or a massive irrelevant tool output burying the clue.
 
-Better wording gives you single-digit percentage improvements. Clean context architecture—static cacheable prefixes, stage-scoped tools, bounded tool outputs, structured compaction, and subagent isolation—is what turns a fragile prototype into a system that holds up at turn 20.
+Better wording usually buys marginal gains. Clean context architecture—static cacheable prefixes, stage-scoped tools, bounded tool outputs, structured compaction, and subagent isolation—is what turns a fragile prototype into a system that holds up at turn 20.

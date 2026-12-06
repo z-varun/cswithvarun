@@ -9,7 +9,7 @@ excerpt: "Why basic vector-only chunking fails on technical documentation and co
 
 If you built a classic Retrieval-Augmented Generation (RAG) pipeline—split PDFs into 500-token chunks, embed them into a vector database, fetch the top 5 nearest neighbors, and stuff them into a prompt—you have probably seen how quickly it breaks on real technical questions.
 
-Ask a vector-only RAG system about `CVE-2026-1842`, `ERR_SSL_PROTOCOL_ERROR`, or an internal Kubernetes annotation like `nginx.ingress.kubernetes.io/proxy-read-timeout`, and dense embeddings often miss the exact match completely while returning five vaguely related paragraphs about TLS or NGINX.
+Ask a vector-only RAG system about `CVE-2026-XXXXX`, `ERR_SSL_PROTOCOL_ERROR`, or a config key like `nginx.ingress.kubernetes.io/proxy-read-timeout`, and dense embeddings often miss the exact match completely while returning five vaguely related paragraphs about TLS or NGINX.
 
 Naive RAG isn't dead; it just grew up. Production retrieval in 2026 looks much closer to a real search engine combined with agentic query refinement.
 
@@ -82,11 +82,13 @@ Then pass the fused top 20–30 candidates through a **cross-encoder reranker** 
 
 One of the nastiest enterprise security bugs in RAG deployments is **document-level permission leakage**. If you index HR docs, finance sheets, and engineering runbooks into one shared index and let any employee query it, the LLM will happily summarize confidential documents the caller is not allowed to open.
 
-Never rely on post-filtering or prompt instructions ("do not mention HR data"). Enforce **metadata ACL pre-filtering inside the search query itself**:
+Never rely on prompt instructions ("do not mention HR data"), and avoid post-filtering, which silently drops most of your top-K when the caller can only see a small slice of the index. Enforce **metadata ACL pre-filtering inside the search query itself**:
 
 ```json
 {
-  "query": "Q4 incident postmortem customer impact",
+  "query": {
+    "nearest": { "text": "Q4 incident postmortem customer impact", "model": "<embedding-model>" }
+  },
   "filter": {
     "must": [
       { "key": "tenant_id", "match": { "value": "acme-corp" } },
@@ -109,7 +111,7 @@ Single-shot RAG assumes one user prompt maps cleanly to one search query. For co
 3. Fetch the exact referenced section directly instead of guessing.
 4. Synthesize an answer with inline citations pointing to exact document paths and section anchors.
 
-For simple FAQ lookups, single-shot hybrid RAG is faster and cheaper. For codebase Q&A, architecture reviews, and incident investigation, bounded agentic retrieval (capped at 3–4 tool turns) outperforms single-shot RAG by a wide margin.
+For simple FAQ lookups, single-shot hybrid RAG is faster and cheaper. For codebase Q&A, architecture reviews, and incident investigation, bounded agentic retrieval (capped at 3–4 tool turns) usually beats single-shot RAG, at the cost of extra latency and tokens.
 
 ## Measure Retrieval Separately from Generation
 
@@ -118,6 +120,6 @@ Never debug RAG by staring only at the final LLM answer. Split your evals into t
 - **Generation metrics:** **Faithfulness** (is every claim grounded in the retrieved passages?) and **Citation accuracy** (does the cited source actually support the claim?).
 
 > [!TIP]
-> Nine times out of ten, a "RAG hallucination" is actually a retrieval failure—the right passage never made it into the top 5 chunks, so the model tried to improvise from pre-training memory. Fix chunking, hybrid search, and reranking before blaming the generator model.
+> Many "RAG hallucinations" are actually retrieval failures—the right passage never made it into the top 5 chunks, so the model tried to improvise from pre-training memory. Fix chunking, hybrid search, and reranking before blaming the generator model.
 
 Good retrieval is search engineering first and AI engineering second. Nail structure-aware chunking, hybrid BM25 + vector search, reranking, and strict ACL pre-filtering, and your LLM immediately looks two generations smarter.

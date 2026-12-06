@@ -9,14 +9,14 @@ excerpt: "Why compact 1B-14B open-weights models are replacing cloud APIs for pr
 
 For a long time, running an LLM locally felt like a novelty: slow token generation, weak instruction following, and frequent hallucinations compared to frontier cloud APIs.
 
-That gap has narrowed dramatically for narrow, well-defined tasks. Modern **Small Language Models (SLMs)** in the 1B to 14B parameter range—trained on heavily curated synthetic data and distilled from frontier reasoning teachers—run at 40 to 120 tokens per second on consumer laptops, mobile NPUs, and modest single-GPU nodes. For classification, structured extraction, PII redaction, log triage, and autocomplete, a well-chosen 7B or 8B quantized model often matches cloud models while eliminating network round-trips and third-party data egress altogether.
+That gap has narrowed dramatically for narrow, well-defined tasks. Modern **Small Language Models (SLMs)** in the 1B to 14B parameter range—trained on heavily curated synthetic data and distilled from frontier reasoning teachers—run at interactive speeds on consumer laptops and modest single-GPU nodes, and the smaller 1B–3B models run on mobile NPUs. For classification, structured extraction, PII redaction, log triage, and autocomplete, a well-chosen 7B or 8B quantized model often matches cloud models while eliminating network round-trips and third-party data egress altogether.
 
 ## When Local or Edge Inference Actually Wins
 
 Do not self-host or run on-device models just because it sounds cool. Self-hosting adds operational overhead, hardware management, and model lifecycle work. Local and SLM deployments win clearly in four concrete scenarios:
 
 1. **Strict data residency and privacy boundaries.** Healthcare records, regulated financial transactions, internal incident logs, and source code under strict customer NDAs often cannot leave a VPC or endpoint device—even with zero-data-retention API clauses.
-2. **Sub-100ms interactive latency.** IDE inline completions, real-time PII redaction proxies, and mobile keyboard assistants cannot absorb a 400ms–900ms WAN round-trip plus cloud queueing jitter.
+2. **Sub-100ms interactive latency.** IDE inline completions, real-time PII redaction proxies, and mobile keyboard assistants cannot absorb a WAN round-trip plus cloud API queueing and time-to-first-token jitter.
 3. **Offline or air-gapped environments.** Field operations, secure enclaves, defense networks, and developer laptops on airplanes need capabilities that keep working with zero internet connectivity.
 4. **Predictable high-volume unit economics.** At tens of millions of short classifications per day, running a quantized 4B–8B model on reserved L4/T4 or Apple Silicon hardware can be dramatically cheaper than metered API tokens.
 
@@ -38,7 +38,7 @@ Never pick a quantization level based on general benchmarks alone. Quantization 
 
 ## Serving SLMs Reliably in Kubernetes or on Endpoints
 
-For local developer or workstation use, runtimes like `llama.cpp` or `Ollama` expose an OpenAI-compatible HTTP endpoint on `127.0.0.1`. For shared cluster serving inside a private VPC, **vLLM** or **TGI** gives you continuous batching, paged KV-cache memory management, and Prometheus metrics:
+For local developer or workstation use, runtimes like `llama.cpp` or `Ollama` expose an OpenAI-compatible HTTP endpoint on `127.0.0.1`. For shared cluster serving inside a private VPC, **vLLM** or **SGLang** gives you continuous batching, paged KV-cache memory management, and Prometheus metrics (Hugging Face TGI is now in maintenance mode):
 
 ```yaml
 apiVersion: apps/v1
@@ -58,13 +58,14 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: vllm/vllm-openai:v0.7.3@sha256:4b3c2a1f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b
+          # Pin a current release by tag and by the digest from your own registry
+          image: vllm/vllm-openai:<pinned-version>@sha256:<digest-from-your-registry>
           args:
             - --model=/models/qwen2.5-7b-instruct-awq
+            - --served-model-name=qwen2.5-7b-instruct-awq
             - --quantization=awq
             - --max-model-len=8192
             - --gpu-memory-utilization=0.85
-            - --enforce-eager
           ports:
             - containerPort: 8000
           resources:
@@ -83,11 +84,11 @@ spec:
 
 Notice two operational details in that manifest:
 - **Weights are mounted read-only from an internal verified store**, not pulled dynamically from Hugging Face at container startup. Downloading multi-gigabyte weights on every pod cold start destroys autoscaling latency and introduces external supply chain risk.
-- **`--max-model-len` is capped explicitly** (8,192 tokens) to match the actual task. Leaving context length at 128K allocates huge KV-cache buffers that crush concurrency.
+- **`--max-model-len` is capped explicitly** (8,192 tokens) to match the actual task. Leaving it at the model's maximum (32K for Qwen2.5-7B, or 128K with YaRN) lets a single long request use most of the KV-cache pool, which cuts concurrency, and it can stop the server starting on smaller GPUs.
 
 ## Enforcing Structured Outputs with Constrained Decoding
 
-One underrated advantage of running your own SLM engine is **grammar-constrained decoding** (supported natively by `llama.cpp`, `vLLM`, and `Outlines`). Instead of hoping a 3B model outputs valid JSON and retrying when it adds markdown backticks, the sampler masks out invalid tokens at every decoding step so the output is **mathematically guaranteed** to match your JSON Schema:
+One underrated advantage of running your own SLM engine is **grammar-constrained decoding** (supported natively by `llama.cpp`, `vLLM`, and `Outlines`). Instead of hoping a 3B model outputs valid JSON and retrying when it adds markdown backticks, the sampler masks out invalid tokens at every decoding step so every token it emits keeps the output valid against your JSON Schema (set `max_tokens` high enough that the output isn't truncated, and check that your engine supports the schema keywords you use):
 
 ```json
 {
@@ -122,6 +123,6 @@ Constrained decoding turns compact 3B–8B models into rock-solid microservices 
 Model weights are executable artifacts in disguise—especially when distributed in unsafe formats:
 
 > [!CAUTION]
-> Never load untrusted `.pkl` or legacy PyTorch `.bin` checkpoints in production. Python's `pickle` executes arbitrary code during deserialization. Standardize strictly on **Safetensors** (`.safetensors`) or **GGUF** (`.gguf`), verify SHA-256 digests on ingest into your internal artifact registry, and bind local inference servers strictly to `127.0.0.1` (never `0.0.0.0`) on developer machines.
+> Never load untrusted `.pkl` or legacy PyTorch `.bin` checkpoints in production. Python's `pickle` executes arbitrary code during deserialization. Standardize strictly on **Safetensors** (`.safetensors`) or **GGUF** (`.gguf`) (keep your loader patched: GGUF chat templates enabled code execution in llama-cpp-python via CVE-2024-34359), verify SHA-256 digests on ingest into your internal artifact registry, and bind local inference servers strictly to `127.0.0.1` (never `0.0.0.0`) on developer machines.
 
 Small language models aren't about replacing frontier models everywhere. They are about putting the right-sized model in the right trust boundary—keeping private data private, hitting sub-100ms latencies, and stopping the habit of sending trivial tasks across the public internet to a trillion-parameter cluster.

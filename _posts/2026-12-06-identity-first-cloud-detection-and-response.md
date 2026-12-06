@@ -25,14 +25,14 @@ T+00:07  Persistence or escalation: iam:CreateAccessKey, iam:AttachRolePolicy, s
 T+00:12  Data access / exfiltration: s3:GetObject bulk reads, rds:CreateDBSnapshot + share
 ```
 
-The entire sequence frequently completes in **under 15 minutes**—long before a daily CSPM scan runs. Catching it requires real-time streaming detections over control-plane and identity-provider logs.
+The entire sequence can complete in **minutes**: Sysdig's 2023 Global Cloud Threat Report measured an average of about 10 minutes from reconnaissance to attack. That is long before a daily CSPM scan runs. Catching it requires real-time streaming detections over control-plane and identity-provider logs.
 
 ## Five High-Signal Identity Detections Every Cloud Team Needs
 
 Skip noisy rules like "alert on every `AccessDenied` error" (broken scripts trigger thousands a day). Focus on behavioral patterns that almost never occur legitimately:
 
 ### 1. Out-of-Boundary Workload Token Replay
-An EC2 instance role or EKS Pod Identity token is minted inside your VPC and should *only* be used from AWS infrastructure inside your VPC/NAT IPs. Seeing that exact `ASIA...` temporary credential presented from an external residential ISP, VPS provider, or foreign ASN is a near-100% fidelity indicator of token theft.
+An EC2 instance role or EKS Pod Identity credential is delivered to a specific workload (via IMDS or the Pod Identity Agent) and should *only* be used from that workload's VPC CIDRs, VPC endpoints, or NAT egress IPs. Seeing that exact `ASIA...` temporary credential presented from an external residential ISP, VPS provider, or foreign ASN is a very high-fidelity indicator of token theft. GuardDuty ships this check for EC2 instance credentials as `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS`.
 
 ### 2. Multi-Service Discovery Bursts (`AccessDenied` + `List*` Spike)
 Legitimate applications call the exact two or three APIs they were coded to use. Compromised credentials immediately run automated enumeration tools (like Pacu or ScoutSuite), generating a rapid burst of `List*` / `Describe*` calls across 5+ unrelated cloud services (`IAM`, `EC2`, `S3`, `SecretsManager`, `KMS`, `Lambda`)—often accompanied by a cluster of `AccessDenied` errors from a single principal within 60 seconds.
@@ -42,7 +42,7 @@ Alert immediately on any out-of-band identity persistence outside your Terraform
 - Creating new static IAM access keys (`CreateAccessKey`, GCP `CreateServiceAccountKey`)
 - Modifying an IAM role's trust policy (`UpdateAssumeRolePolicy`) to trust an unknown external account ID
 - Adding a new MFA device, OAuth app consent, or federated IdP trust in Okta / Entra ID
-- Creating a public or cross-account KMS/RDS/EBS snapshot share
+- Creating a public or cross-account RDS/EBS snapshot share, or opening a KMS key policy or grant to an outside account
 
 ### 4. Session Hijacking & Device-Context Drift
 An Okta or Entra ID session starts on a managed macOS corporate device from a known corporate IP/ASN, and 3 minutes later the exact same session token appears from an unmanaged Linux browser fingerprint on a consumer VPN ASN.
@@ -72,21 +72,23 @@ WHERE
   AND userIdentity.sessionContext.sessionIssuer.arn LIKE '%:role/prod-eks-%'
   AND sourceIPAddress NOT IN (SELECT ip FROM approved_vpc_egress_ips)
   AND sourceIPAddress NOT LIKE '%.amazonaws.com'
-  AND eventSource != 'sts.amazonaws.com'
+  AND sourceIPAddress NOT LIKE 'AWS Internal%'
 ```
+
+Two practical notes. `approved_vpc_egress_ips` must hold your NAT IPs *and* the private IPs seen through VPC endpoints, so in production swap the `NOT IN` for a CIDR-match function. And keep STS events in scope: `sts:GetCallerIdentity` is usually the attacker's very first call.
 
 And a matching **automated containment playbook** triggered via webhook/SOAR when the alert fires:
 
-1. **Attach a timestamped inline `Deny` policy** (`aws:TokenIssueTime < <now>`) to the compromised IAM role—instantly invalidating every currently active stolen STS token without breaking freshly minted legitimate pods after remediation.
-2. **Revoke active IdP sessions** (Okta `DELETE /api/v1/users/{id}/sessions` or Entra `revokeSignInSessions`) if a human principal is involved.
+1. **Attach a timestamped inline `Deny` policy** (`aws:TokenIssueTime < <now>`) to the compromised IAM role. Within seconds to minutes, this denies every session issued before the cutoff, including the stolen ones, while sessions minted afterwards keep working. Expect legitimate workloads to be denied until they refresh credentials, and close the original access path (SSRF, IMDS exposure) first or the attacker simply re-mints.
+2. **Revoke active IdP sessions** (Okta `DELETE /api/v1/users/{id}/sessions` or Entra `revokeSignInSessions`) if a human principal is involved. Access tokens already issued stay valid until they expire unless the app supports Continuous Access Evaluation.
 3. **Snapshot forensic context** (CloudTrail window, pod metadata, container logs) before terminating or isolating the compromised workload so you don't destroy root-cause evidence.
 
 > [!WARNING]
-> Do not rely solely on deleting an IAM user or removing a role's permissions to stop an active STS token! Existing AWS STS tokens remain valid until they expire unless you explicitly attach a **revoke-older-sessions inline Deny policy** conditioned on `aws:TokenIssueTime`. Always bake `TokenIssueTime` revocation into your incident-response runbook and test it quarterly.
+> Rotating a leaked key or waiting for expiry does not stop an active STS session: role sessions can last up to 12 hours. Stripping the role's permissions does stop it, but it also takes down every legitimate workload using that role. A **revoke-older-sessions inline Deny policy** conditioned on `aws:TokenIssueTime` kills only the sessions issued before the incident. Always bake `TokenIssueTime` revocation into your incident-response runbook and test it quarterly.
 
 ## Prevent Lateral Movement with Cloud Perimeter Guardrails
 
-Detection is faster when your IAM layer shrinks the playground upfront. Use **AWS Resource Control Policies (RCPs)**, **Service Control Policies (SCPs)**, and **GCP VPC Service Controls** to enforce hard data perimeters:
+Detection is faster when your IAM layer shrinks the playground upfront. Use **AWS Resource Control Policies (RCPs)**, **Service Control Policies (SCPs)**, and **GCP VPC Service Controls** to enforce hard data perimeters. For example, this RCP denies S3 access to any principal outside your organization:
 
 ```json
 {
@@ -95,6 +97,7 @@ Detection is faster when your IAM layer shrinks the playground upfront. Use **AW
     {
       "Sid": "EnforceOrgBoundaryOnS3Access",
       "Effect": "Deny",
+      "Principal": "*",
       "Action": "s3:*",
       "Resource": "*",
       "Condition": {
@@ -110,13 +113,13 @@ Detection is faster when your IAM layer shrinks the playground upfront. Use **AW
 }
 ```
 
-Adding a VPC-endpoint condition (`aws:SourceVpce`) on sensitive data buckets and Secrets Manager goes one step further: even if an attacker steals a valid `ASIA...` session token, **calling `s3:GetObject` or `secretsmanager:GetSecretValue` from outside your VPC is denied cryptographically by AWS before a single byte leaves the account**.
+Adding a VPC-endpoint condition (`aws:SourceVpce`) on sensitive data buckets and Secrets Manager goes one step further: even if an attacker steals a valid `ASIA...` session token, **calling `s3:GetObject` or `secretsmanager:GetSecretValue` from outside your VPC is denied by IAM policy evaluation before a single byte leaves the account**.
 
 ## Incident Readiness Checklist for Identity-First Defense
 
-- Stream IdP logs (Okta/Entra), CloudTrail / Cloud Audit Logs, Kubernetes audit logs, and GitHub audit logs into one central SIEM with **under 2 minutes ingestion latency**.
+- Stream IdP logs (Okta/Entra), CloudTrail / Cloud Audit Logs, Kubernetes audit logs, and GitHub audit logs into one central SIEM with the **lowest ingestion latency your pipeline allows**. CloudTrail delivery to S3 averages about 5 minutes, so use EventBridge for near-real-time detections.
 - Deploy and unit-test the five core detections above (token replay, discovery bursts, out-of-band persistence, session drift, log tampering).
 - Pre-build and test automated `aws:TokenIssueTime` revocation and IdP session-kill scripts in a staging account.
-- Enforce `aws:PrincipalOrgID` and `aws:SourceVpce` / GCP VPC Service Controls around crown-jewel data stores so stolen tokens cannot be replayed externally.
+- Enforce `aws:PrincipalOrgID` (blocks outside identities) and `aws:SourceVpce` / GCP VPC Service Controls (blocks stolen in-org tokens used off-network) around crown-jewel data stores.
 
 In modern cloud environments, attackers don't break in—they log in with stolen tokens. When your detection engineering, automated revocation, and data perimeters all speak identity natively, a leaked credential turns from a company-ending breach into a 3-minute contained incident.

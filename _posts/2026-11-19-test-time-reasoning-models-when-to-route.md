@@ -11,14 +11,14 @@ For years, getting better output from a language model meant waiting for the nex
 
 On genuinely hard problems—multi-file debugging, tricky IAM policy evaluation, complex SQL generation, incident root-cause synthesis—reasoning models outperform standard instruction-tuned models by a wide margin. They catch their own edge cases, backtrack when an assumption breaks, and verify constraints before answering.
 
-The mistake many engineering teams make is treating a reasoning model as a drop-in replacement for every LLM call in their stack. Swap a fast non-reasoning model for a deep reasoning model across an entire application, and your P95 latency triples while your output-token bill jumps 5× to 10×—mostly because you are paying the model to deliberate deeply over tasks that didn't require deliberation.
+The mistake many engineering teams make is treating a reasoning model as a drop-in replacement for every LLM call in their stack. Swap a fast non-reasoning model for a deep reasoning model across an entire application, and your P95 latency can multiply while your output-token bill jumps several-fold—mostly because you are paying the model to deliberate deeply over tasks that didn't require deliberation.
 
 ## What Test-Time Compute Actually Costs You
 
 Reasoning models bill differently in practice than standard models, even when the per-token list price looks similar:
 
 1. **Hidden thinking tokens are still output tokens.** A short 150-token JSON response might be preceded by 2,500 reasoning tokens. You pay for all 2,650 output tokens, and output tokens are typically 3× to 8× more expensive than input tokens.
-2. **Time-to-first-token (TTFT) spikes.** Even with streaming enabled, the user waits while the model completes its internal reasoning trace before the first visible character arrives.
+2. **Time-to-first-token (TTFT) spikes.** If you hide the reasoning, the user sees nothing until the model finishes thinking; streaming only the final answer does not help. Most APIs can stream thinking summaries, which you can surface as progress.
 3. **High variance in latency.** A simple prompt might finish in 1.2 seconds; a slightly ambiguous prompt can trigger a 25-second thinking chain. That tail latency breaks synchronous web request timeouts unless you design for it.
 
 > [!NOTE]
@@ -30,7 +30,7 @@ Before touching routing logic, classify every LLM call in your system by whether
 
 | Workload | Reasoning Model? | Why |
 | --- | --- | --- |
-| Classification, tagging, intent routing | **No** | Pattern matching with clear labels; fast small models hit 95%+ accuracy in under 300ms. |
+| Classification, tagging, intent routing | **No** | Pattern matching with clear labels; fast small models are usually accurate enough at a fraction of the latency. |
 | Extraction into a fixed JSON schema | **No** | Deterministic extraction rarely benefits from multi-step thinking and needs low latency. |
 | Summarizing clean documents | **No** | Extra reasoning often causes over-analysis or unnecessary verbosity. |
 | Multi-step code debugging & refactoring | **Yes** | Needs hypothesis testing, cross-file dependency tracking, and edge-case checking. |
@@ -76,26 +76,30 @@ class ModelRoute:
 ROUTES: dict[str, ModelRoute] = {
     "classify": ModelRoute("fast-tier", "none", 256, 10),
     "extract_json": ModelRoute("fast-tier", "none", 1024, 15),
-    "pr_review": ModelRoute("reasoning-tier", "medium", 4096, 60),
-    "incident_rca": ModelRoute("reasoning-tier", "high", 8192, 120),
+    "pr_review": ModelRoute("reasoning-tier", "medium", 16384, 60),
+    "incident_rca": ModelRoute("reasoning-tier", "high", 32768, 120),
 }
 
 
 def select_route(task_type: str, context_tokens: int) -> ModelRoute:
     route = ROUTES.get(task_type, ROUTES["extract_json"])
     if task_type == "pr_review" and context_tokens > 30_000:
-        return ModelRoute("reasoning-tier", "high", 6144, 90)
+        return ModelRoute("reasoning-tier", "high", 32768, 90)
     return route
 ```
 
+Note that `max_output_tokens` includes thinking tokens on most APIs; size it for reasoning plus answer, and treat a truncated (`incomplete`) response as a failure to retry or escalate.
+
 ## Tune Reasoning Effort and Cap Thinking Budgets
 
-Most modern reasoning APIs expose a **reasoning effort** control (`low`, `medium`, `high`) or an explicit thinking-token cap. Leaving effort on `high` by default is almost always wasteful.
+Most modern reasoning APIs expose a **reasoning effort** control (typically `low`/`medium`/`high`, with some APIs adding `none`, `xhigh` or `max`) or, on some models, an explicit thinking-token budget. Leaving effort on `high` by default is almost always wasteful.
 
-Run an ablation on 50–100 real production examples across `none`, `low`, `medium`, and `high` effort levels. Plot **task pass rate** against **P95 latency** and **cost per 1,000 runs**. In practice, teams frequently discover a steep knee in the curve:
-- `none` → `low`: huge accuracy jump (+15–25 points) for modest latency increase.
-- `low` → `medium`: solid gain on edge cases (+5–10 points).
-- `medium` → `high`: marginal gain (+1–2 points) at 2×–3× the token spend and latency.
+Run an ablation on 50–100 real production examples across `none`, `low`, `medium`, and `high` effort levels. Plot **task pass rate** against **P95 latency** and **cost per 1,000 runs**. Often you will find a knee in the curve. Illustratively, you might see:
+- `none` → `low`: a large accuracy jump for a modest latency increase.
+- `low` → `medium`: a smaller gain on edge cases.
+- `medium` → `high`: a marginal gain at a much higher token spend and latency.
+
+Your numbers will differ by task.
 
 Reserve `high` effort for asynchronous background jobs or escalation paths where a `low`/`medium` pass failed deterministic verification (for example, a generated patch that failed unit tests gets retried once at `high` effort).
 

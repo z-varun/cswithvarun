@@ -22,8 +22,8 @@ spiffe://prod.acme.internal/ns/payments/sa/checkout-api
 ```
 
 Why this matters in practice:
-- **Automatic mTLS everywhere.** Services authenticate *both* sides of every east-west connection using short-lived (1-hour) automatically rotated certificates—no static TLS secrets to rotate by hand.
-- **Zero static cloud secrets.** Workloads exchange their projected OIDC/SPIFFE identity for short-lived cloud IAM credentials (AWS EKS Pod Identity, GCP Workload Identity, Vault JWT auth).
+- **Automatic mTLS everywhere.** With a mesh or SPIFFE-aware clients, services authenticate *both* sides of every east-west connection using short-lived, automatically rotated certificates (SPIRE defaults to 1-hour SVIDs, Istio to 24-hour workload certificates)—no static TLS secrets to rotate by hand.
+- **Zero static cloud secrets.** Workloads exchange their projected service account token or SPIFFE JWT for short-lived cloud IAM credentials (AWS IRSA or EKS Pod Identity, Workload Identity Federation for GKE, Vault JWT auth).
 - **Disable unused API tokens by default.** Most application pods never talk to the Kubernetes API server. Set `automountServiceAccountToken: false` on every pod spec (and on the default ServiceAccount) unless the workload genuinely requires API access.
 
 ## Layer 2: Default-Deny, Identity-Aware Networking with Cilium
@@ -65,7 +65,7 @@ spec:
       toPorts:
         - ports:
             - port: "53"
-              protocol: UDP
+              protocol: ANY
           rules:
             dns:
               - matchPattern: "api.stripe.com"
@@ -96,7 +96,7 @@ metadata:
   name: payments
   labels:
     pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/enforce-version: v1.31
+    pod-security.kubernetes.io/enforce-version: v1.35
     pod-security.kubernetes.io/audit: restricted
     pod-security.kubernetes.io/warn: restricted
 ```
@@ -123,11 +123,25 @@ spec:
         operations: ["CREATE", "UPDATE"]
         resources: ["pods"]
   validations:
-    - expression: "object.spec.containers.all(c, c.image.startsWith('registry.internal/'))"
-      message: "All container images must come from registry.internal/."
+    - expression: "object.spec.containers.all(c, c.image.startsWith('registry.internal/')) && (!has(object.spec.initContainers) || object.spec.initContainers.all(c, c.image.startsWith('registry.internal/')))"
+      message: "All container and init container images must come from registry.internal/."
     - expression: "has(object.spec.automountServiceAccountToken) && object.spec.automountServiceAccountToken == false"
-      message: "Pods must explicitly set automountServiceAccountToken: false unless exempted."
+      message: "Pods must explicitly set automountServiceAccountToken: false."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: require-approved-registry-and-no-sa-token
+spec:
+  policyName: require-approved-registry-and-no-sa-token
+  validationActions: [Deny]   # start with [Audit, Warn]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        zero-trust: enforced
 ```
+
+A policy does nothing on its own: the `ValidatingAdmissionPolicyBinding` is what switches it on and decides which namespaces it applies to.
 
 > [!WARNING]
 > Always exclude `kube-system` and critical CNI/CSI controllers carefully—or scope policies to application namespaces—when deploying `failurePolicy: Fail` admission policies. A misconfigured cluster-wide admission rule can prevent core system pods from restarting during a node replacement.
@@ -136,7 +150,7 @@ spec:
 
 Workload zero trust collapses if anyone can read `etcd` or hold cluster-admin RBAC:
 - Restrict Kubernetes API server access to private VPC endpoints or authenticated bastion/ZTNA gateways (never leave the API endpoint open to `0.0.0.0/0`).
-- Encrypt Kubernetes Secrets at rest in `etcd` with a cloud KMS provider—better yet, inject secrets dynamically via External Secrets Operator or Vault CSI so static secrets rarely sit in `etcd` at all.
+- Encrypt Kubernetes Secrets at rest in `etcd` with a cloud KMS provider—better yet, mount secrets at runtime with the Secrets Store CSI Driver (e.g. the Vault provider, without `secretObjects` sync) so they never land in `etcd`. External Secrets Operator removes hand-managed secrets but still writes Kubernetes Secrets.
 - Audit RBAC bindings continuously: eliminate `cluster-admin` for daily engineering work, use short-lived JIT elevation for incident debugging, and forbid `pods/exec` and `secrets` read in production namespaces by default.
 
 Zero-trust Kubernetes isn't a single switch—it is four clear layers working together: SPIFFE/mTLS identity, Cilium default-deny networking, `restricted` Pod Security Standards, and fast CEL/Cosign admission guardrails. Roll them out namespace by namespace in audit mode first, and you get genuine defense-in-depth without slowing down deployments.

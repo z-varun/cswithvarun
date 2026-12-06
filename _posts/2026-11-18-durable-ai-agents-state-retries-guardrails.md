@@ -85,19 +85,36 @@ In a durable system, retries are guaranteed to happen. Network blips, HTTP 429s,
 
 If an agent calls `create_jira_ticket` or `rotate_api_key`, and the HTTP response drops right after the remote server commits the action, a blind retry creates duplicates or breaks active workloads.
 
-Design every mutating tool with an **idempotency key** derived deterministically from `(workflow_id, step_id)`:
+Design every mutating tool with an **idempotency key** derived deterministically from `(workflow_id, step_id)`. Jira's create-issue endpoint has no native idempotency header, so this tool tags each issue with the key and searches for it before creating:
 
 ```python
-def create_incident_ticket(workflow_id: str, step_id: str, title: str, body: str) -> dict:
-    idempotency_key = f"{workflow_id}:{step_id}"
+def create_incident_ticket(workflow_id: str, step_id: str, project_key: str, title: str, body: str) -> dict:
+    run_label = f"agent-run-{workflow_id}-{step_id}"  # labels cannot contain spaces
+
+    # Search-before-create. Jira's JQL search is eventually consistent, so for
+    # strict guarantees also record the key in your own state store.
+    found = jira_client.get(
+        "/rest/api/3/search/jql",
+        params={"jql": f'labels = "{run_label}"', "fields": "key"},
+        timeout=15,
+    )
+    found.raise_for_status()
+    if found.json()["issues"]:
+        return found.json()["issues"][0]
+
     response = jira_client.post(
         "/rest/api/3/issue",
-        headers={"Idempotency-Key": idempotency_key},
         json={
             "fields": {
+                "project": {"key": project_key},
+                "issuetype": {"name": "Task"},
                 "summary": title,
-                "description": body,
-                "labels": [f"agent-run-{workflow_id}"],
+                "description": {  # v3 requires Atlassian Document Format
+                    "type": "doc",
+                    "version": 1,
+                    "content": [{"type": "paragraph", "content": [{"type": "text", "text": body}]}],
+                },
+                "labels": [run_label],
             }
         },
         timeout=15,
@@ -106,7 +123,7 @@ def create_incident_ticket(workflow_id: str, step_id: str, title: str, body: str
     return response.json()
 ```
 
-When a downstream API does not support native idempotency headers, record the `(workflow_id, step_id)` key in your own state store or tag the external resource with the run ID and check for its existence before creating a new one.
+When a downstream API does support native idempotency keys (Stripe's `Idempotency-Key` header, for example), pass the same key there instead. Otherwise, record the `(workflow_id, step_id)` key in your own state store or tag the external resource with the run ID and check for its existence before creating a new one.
 
 ## Enforce Hard Execution Budgets
 
@@ -132,10 +149,10 @@ Not all errors should go back to the LLM, and not all errors should be retried b
 
 ## Observability That Answers "Why Did It Do That?"
 
-Standard APM traces alone are not enough for agents. Emit structured OpenTelemetry spans for each workflow, model call, and tool execution containing:
+Standard APM traces alone are not enough for agents. Emit OpenTelemetry spans for each workflow, model call, and tool execution, using the GenAI semantic conventions (still marked as in development) where they exist, plus your own namespaced attributes for the rest:
 - `agent.workflow_id` and `agent.stage`
-- `llm.model`, `llm.input_tokens`, `llm.cached_tokens`, `llm.output_tokens`, `llm.latency_ms`
-- `tool.name`, `tool.status`, `tool.retry_count`
+- `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.cache_read.input_tokens`, `gen_ai.usage.output_tokens` (span duration gives you latency)
+- `gen_ai.tool.name`, `tool.status`, `tool.retry_count`
 - `budget.steps_remaining` and `budget.cost_usd`
 
 When an agent fails or slows down, you can inspect the exact turn where context ballooned, which tool returned malformed output, and whether a model update shifted step counts.

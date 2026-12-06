@@ -3,22 +3,22 @@ layout: post
 title: "Non-Human Identities: Taming Service Accounts, Workload Tokens, and Shadow Secrets"
 date: 2026-11-28 09:00:00 +0530
 tags: [Cybersecurity, IAM, Non-Human Identities, Cloud Security, DevSecOps]
-description: "Why machine identities now outnumber human employees 40-to-1 and drive the majority of cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
-excerpt: "Why machine identities now outnumber human employees 40-to-1 and drive the majority of cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
+description: "Why machine identities now outnumber humans by more than 80 to 1 (CyberArk, 2025) and are a leading path into cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
+excerpt: "Why machine identities now outnumber humans by more than 80 to 1 (CyberArk, 2025) and are a leading path into cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
 ---
 
 Most organizations have spent years hardening human authentication: hardware security keys, phishing-resistant MFA, conditional access, and automated offboarding when an employee leaves.
 
-Meanwhile, right beside those carefully guarded human accounts sit thousands of **Non-Human Identities (NHIs)**: cloud IAM service accounts, CI/CD OAuth apps, GitHub personal access tokens, Stripe and Slack API keys, Kubernetes service account tokens, database users, and AI agent credentials. In a typical cloud-native company, NHIs outnumber human employees by **20× to 50×**—and unlike humans, they rarely have MFA, rarely get offboarded when a microservice is retired, and frequently hold wildly over-privileged static keys.
+Meanwhile, right beside those carefully guarded human accounts sit thousands of **Non-Human Identities (NHIs)**: cloud IAM service accounts, CI/CD OAuth apps, GitHub personal access tokens, Stripe and Slack API keys, Kubernetes service account tokens, database users, and AI agent credentials. Across large organizations, NHIs now outnumber human identities by **more than 80 to 1** (CyberArk's 2025 Identity Security Landscape survey)—and unlike humans, they rarely have MFA, rarely get offboarded when a microservice is retired, and frequently hold wildly over-privileged static keys.
 
-Attackers know this. Modern cloud intrusions overwhelmingly start with a leaked CI token, an exposed `.env` file, or an over-scoped service account—and move laterally entirely as machines.
+Attackers know this. A growing share of cloud intrusions start with a leaked CI token, an exposed `.env` file, or an over-scoped service account—and move laterally entirely as machines.
 
 ## Why Traditional IAM Fails for Machine Identities
 
 Human IAM tooling assumes every identity maps to an HR record with a manager, a start date, a single device, and a termination date. NHIs break every one of those assumptions:
 
 - **No clear owner.** A service account created three years ago for a data migration script has no `owner` tag. Nobody knows if deleting it will break production, so it stays alive forever.
-- **Static long-lived secrets.** Static AWS IAM access keys (`AKIA...`), GCP JSON service account keys, and static PATs never expire unless someone explicitly rotates them.
+- **Static long-lived secrets.** Static AWS IAM access keys (`AKIA...`), GCP JSON service account keys, and classic PATs can live indefinitely unless someone explicitly rotates or expires them.
 - **Blast-radius creep.** Teams grant `AdministratorAccess` or `roles/editor` to a CI runner "temporarily to unblock the deploy" and never tighten it back down.
 - **Shadow sprawl across SaaS and AI tools.** Developers spin up OAuth integrations, webhook secrets, and MCP server tokens outside central IT visibility.
 
@@ -54,12 +54,12 @@ Instead of storing an AWS access key pair in GitHub Actions secrets, authenticat
 
 Apply the exact same pattern everywhere workloads run:
 - **AWS EKS:** EKS Pod Identity or IRSA (short-lived STS tokens scoped per Kubernetes ServiceAccount).
-- **GCP GKE:** Workload Identity Federation (zero downloaded JSON key files; enforce the `iam.disableServiceAccountKeyCreation` org policy).
+- **GCP GKE:** Workload Identity Federation (zero downloaded JSON key files; enforce the `iam.managed.disableServiceAccountKeyCreation` org policy, on by default for orgs created since May 2024).
 - **Azure AKS:** Microsoft Entra Workload ID.
-- **Multi-cloud / On-prem:** SPIFFE/SPIRE issuing short-lived X.509 SVIDs or JWT SVIDs with 1-hour lifetimes.
+- **Multi-cloud / On-prem:** SPIFFE/SPIRE issuing short-lived X.509 SVIDs (1-hour default) or JWT SVIDs (5-minute default).
 
 > [!CAUTION]
-> Watch out for overly broad OIDC `sub` wildcards like `repo:acme-org/*:*`! A wildcard trust policy lets *any* branch or pull request in *any* repo in your GitHub organization assume a production deployment role. Always lock production deploy roles to specific repositories, protected branches, or GitHub Environments with required reviewers.
+> Watch out for overly broad OIDC `sub` wildcards like `StringLike` on `repo:acme-org/*`! A wildcard trust policy lets *any* branch or pull request in *any* repo in your GitHub organization assume a production deployment role. Always lock production deploy roles to specific repositories, protected branches, or GitHub Environments with required reviewers.
 
 ## Step 2: Enforce Mandatory Ownership and Lifecycle Metadata
 
@@ -70,7 +70,7 @@ package terraform.nhi
 
 deny contains msg if {
   resource := input.resource_changes[_]
-  resource.type in {"aws_iam_role", "aws_iam_user", "google_service_account"}
+  resource.type in {"aws_iam_role", "aws_iam_user"}
   resource.change.actions[_] in {"create", "update"}
   tags := object.get(resource.change.after, "tags", {})
   required := {"owner-team", "service", "environment", "data-classification"}

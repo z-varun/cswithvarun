@@ -9,7 +9,7 @@ excerpt: "How cloud security teams gain visibility and control over enterprise A
 
 Every cloud team remembers the early days of CSPM (Cloud Security Posture Management): discovering that someone had left an unencrypted S3 bucket public or spun up an untagged EC2 cluster in `ap-southeast-1` with port 22 open to `0.0.0.0/0`.
 
-In 2026, the exact same visibility gap has opened across **AI infrastructure**—and it moves twice as fast. Product teams spin up Bedrock, Vertex AI, and Azure OpenAI endpoints; data scientists download unverified open-weights models onto GPU instances; engineers connect customer Postgres replicas to vector databases and RAG pipelines; and individual teams sign up for third-party AI SaaS APIs with corporate credit cards.
+In 2026, the exact same visibility gap has opened across **AI infrastructure**—and it moves even faster. Product teams spin up Bedrock, Vertex AI (now Gemini Enterprise Agent Platform), and Azure OpenAI endpoints; data scientists download unverified open-weights models onto GPU instances; engineers connect customer Postgres replicas to vector databases and RAG pipelines; and individual teams sign up for third-party AI SaaS APIs with corporate credit cards.
 
 **AI Security Posture Management (AI-SPM)** extends cloud posture discipline to the entire AI lifecycle: models, datasets, vector stores, inference endpoints, and agentic pipelines.
 
@@ -19,10 +19,10 @@ You cannot secure what you cannot inventory. Standard CSPM sees an S3 bucket and
 
 Build an automated **AI-BOM** covering five asset classes across your cloud accounts:
 
-1. **Managed Model Endpoints:** AWS Bedrock, GCP Vertex AI, Azure AI Foundry deployments, fine-tuned models, and provisioned throughput units.
+1. **Managed Model Endpoints:** Amazon Bedrock, Google's Gemini Enterprise Agent Platform (formerly Vertex AI), Microsoft Foundry (formerly Azure AI Foundry) deployments, fine-tuned models, and provisioned throughput units.
 2. **Self-Hosted Inference Workloads:** GPU nodes running `vLLM`, `TGI`, `Triton`, `Ray Serve`, or `Ollama` inside Kubernetes or VMs.
 3. **External AI API Usage (Shadow AI):** Outbound DNS/proxy traffic and API keys pointing to third-party model providers outside your approved AI gateway.
-4. **Vector Databases & RAG Stores:** Pinecone, Weaviate, Qdrant, pgvector, OpenSearch, and the upstream S3/GCS/SharePoint buckets feeding them.
+4. **Vector Databases & RAG Stores:** Pinecone, Weaviate, Qdrant, pgvector, OpenSearch, and the upstream S3/GCS buckets and SharePoint libraries feeding them.
 5. **Model & Dataset Artifacts:** Model registries (MLflow, SageMaker Model Registry, internal Hugging Face mirrors) and training pipelines.
 
 ## Top Five Misconfigurations AI-SPM Finds Immediately
@@ -36,10 +36,10 @@ JupyterHub instances, MLflow tracking servers, Ray dashboards, and internal vLLM
 Teams mirror production databases into an "AI sandbox" bucket to build a RAG prototype, then grant broad read access to every notebook role in the account. Sensitive PII, financial records, and support transcripts end up embedded into shared vector indexes with no row-level ACLs.
 
 ### 3. Unsafe Model Serialization Formats
-Open-source model checkpoints downloaded directly from public hubs in Python `.pkl` / `.pt` / `.bin` formats. Deserializing a malicious pickle checkpoint executes arbitrary OS commands inside the serving container before inference even begins.
+Open-source model checkpoints downloaded directly from public hubs in pickle-based formats (`.pkl`, `.joblib`, and PyTorch `.pt` / `.bin` checkpoints). Loading a malicious pickle with `pickle.load`, `joblib.load`, or `torch.load(weights_only=False)` (or any `torch.load` on PyTorch older than 2.6) runs arbitrary code inside the serving container before inference even begins.
 
 ### 4. Uncontrolled Third-Party Data Egress
-Engineers bypassing the corporate AI gateway and pasting customer tickets, proprietary source code, or production logs directly into consumer-tier AI APIs that lack enterprise Zero Data Retention (ZDR) agreements.
+Engineers bypassing the corporate AI gateway and pasting customer tickets, proprietary source code, or production logs directly into consumer AI chat apps or personal API accounts that lack enterprise Zero Data Retention (ZDR) agreements.
 
 ### 5. Missing Guardrails and Audit Logging on Production Endpoints
 Inference endpoints deployed with zero prompt/response audit logging (impossible to investigate abuse or leakage) and no input/output filtering for PII leakage or abuse.
@@ -51,7 +51,7 @@ Inference endpoints deployed with zero prompt/response audit logging (impossible
 
 Prevent the worst AI-SPM drift right in Terraform and Kubernetes admission pipelines instead of chasing alerts after deployment.
 
-For example, an OPA policy blocking unapproved public model endpoints and unsafe public GPU services in Terraform plans:
+For example, an OPA policy that blocks internet-facing SageMaker notebooks and endpoint configs without a customer-managed KMS key in Terraform plans:
 
 ```rego
 package terraform.aispm
@@ -66,10 +66,14 @@ deny contains msg if {
 deny contains msg if {
   rc := input.resource_changes[_]
   rc.type == "aws_sagemaker_endpoint_configuration"
-  not rc.change.after.kms_key_id
+  not "delete" in rc.change.actions
+  not rc.change.after.kms_key_arn
+  not rc.change.after_unknown.kms_key_arn
   msg := sprintf("%s must specify a customer-managed KMS key for encryption at rest.", [rc.address])
 }
 ```
+
+(On Nitro GPU instances with local NVMe storage, that volume is hardware-encrypted and `kms_key_arn` does not apply to it.)
 
 At the Kubernetes layer, enforce admission checks on GPU namespaces:
 - Require model weights to come from an internal signed artifact registry (never `huggingface.co` at pod startup).

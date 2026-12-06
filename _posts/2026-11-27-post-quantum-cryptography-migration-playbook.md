@@ -38,8 +38,10 @@ Start generating a **Cryptographic Bill of Materials (CBOM)** automatically acro
 
 ```bash
 openssl s_client -connect www.cswithvarun.com:443 -groups X25519MLKEM768:X25519 </dev/null 2>/dev/null \
-  | grep -E "Protocol|Cipher|Server Temp Key|Peer signature type"
+  | grep -E "Protocol|Cipher|Negotiated TLS1.3 group|Peer Temp Key|Peer signature type"
 ```
+
+This needs an OpenSSL 3.5+ client. A hybrid edge prints `Negotiated TLS1.3 group: X25519MLKEM768`; a classical one prints `Peer Temp Key: X25519`.
 
 Running that single probe across your public endpoints immediately tells you which edges already negotiate hybrid post-quantum key exchange and which legacy appliances drop or reject larger ClientHello packets.
 
@@ -51,9 +53,9 @@ Running that single probe across your public endpoints immediately tells you whi
 You do not need to wait for pure post-quantum certificates to stop harvest-now, decrypt-later. **Hybrid key exchange (`X25519MLKEM768`)** combines classical X25519 with NIST FIPS 203 ML-KEM-768 inside the standard TLS 1.3 handshake. An attacker must break *both* algorithms to recover session keys.
 
 Where to enable it first for maximum coverage with minimal code changes:
-- **CDN & Edge Proxies:** Cloudflare, AWS CloudFront, and modern ingress controllers (Envoy, NGINX built on OpenSSL 3.5+, Go 1.24+ stdlib `crypto/tls`) support `X25519MLKEM768` out of the box.
+- **CDN & Edge Proxies:** Cloudflare and AWS CloudFront support `X25519MLKEM768` out of the box, as do Go 1.24+ stdlib `crypto/tls` and NGINX built on OpenSSL 3.5+. Envoy supports it but needs it added to `ecdh_curves`.
 - **Origin-to-Edge & Service Mesh mTLS:** Upgrade Envoy/Istio/Linkerd and Go/BoringSSL runtimes so east-west traffic between services carrying sensitive PII also uses hybrid TLS 1.3.
-- **SSH Bastions:** Modern OpenSSH (`9.9+` / `10.0+`) defaults to hybrid `mlkem768x25519-sha256` key exchange automatically once client and server are updated.
+- **SSH Bastions:** OpenSSH has defaulted to the hybrid `sntrup761x25519-sha512` since 9.0. Version 9.9 added `mlkem768x25519-sha256`, and OpenSSH 10.0+ uses it by default once client and server are updated.
 
 ## Step 3: Engineer for Crypto-Agility, Not a One-Off Swap
 
@@ -73,8 +75,8 @@ metadata:
   namespace: payments
 spec:
   secretName: payments-api-tls
-  duration: 2160h
-  renewBefore: 720h
+  duration: 720h
+  renewBefore: 240h
   privateKey:
     algorithm: ECDSA
     size: 384
@@ -86,7 +88,7 @@ spec:
     - payments-api.internal.example.com
 ```
 
-Short-lived, automatically rotated certificates with `rotationPolicy: Always` mean that when your internal Vault PKI adds ML-DSA support, workloads pick up new keys automatically on the next renewal cycle.
+Short-lived, automatically rotated certificates with `rotationPolicy: Always` mean that once cert-manager and your internal Vault PKI support ML-DSA, migrating is a one-line change to `privateKey.algorithm`, rolled out on the next renewal cycle rather than by hand.
 
 > [!TIP]
 > Add a **PQC readiness check to vendor security questionnaires** right now. Even if your own services are crypto-agile, third-party SaaS APIs, HSM vendors, payment gateways, and VPN appliances frequently become the slowest link in compliance timelines.

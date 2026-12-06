@@ -49,16 +49,16 @@ In production, remote MCP servers over **Streamable HTTP** sit behind a centrali
 
 The gateway owns the cross-cutting concerns that individual tool authors consistently get wrong:
 
-1. **Identity propagation.** Callers authenticate to the gateway using OAuth 2.1 (with PKCE for interactive clients or OIDC workload identity for headless agents). The gateway never uses a single shared "god token" downstream.
+1. **Identity propagation.** Callers authenticate to the gateway using OAuth 2.1, still an IETF draft that the MCP spec builds on (authorization code + PKCE for interactive clients; client credentials or federated workload identity for headless agents). The gateway never uses a single shared "god token" downstream.
 2. **Dynamic tool filtering.** When a client sends `tools/list`, the gateway returns only the tools that the caller's role is permitted to invoke. If a junior support agent should never see `delete_customer_record`, the model never receives that tool schema in its context window.
-3. **Structured audit logging.** Every `tools/call` request logs caller identity, session ID, tool name, argument hash (or redacted payload), latency, and status code to your SIEM.
-4. **Rate limiting and circuit breaking.** A runaway agent loop calling `search_logs` 400 times in 10 seconds hits a per-session budget at the gateway instead of taking down Elasticsearch.
+3. **Structured audit logging.** Every `tools/call` request logs caller identity, request ID, tool name, argument hash (or redacted payload), latency, and status code to your SIEM. Since the 2026-07-28 spec revision, clients also mirror the method and tool name into `Mcp-Method` and `Mcp-Name` headers, so the gateway can route and apply policy without parsing the body (servers reject requests whose headers don't match it).
+4. **Rate limiting and circuit breaking.** A runaway agent loop calling `search_logs` 400 times in 10 seconds hits a per-caller budget at the gateway instead of taking down Elasticsearch.
 
 ## Designing Narrow, Safe MCP Tools
 
 Protocol security only gets you halfway. Poorly designed tool schemas invite misuse even from benign models.
 
-Compare a dangerous generic tool against a constrained operational tool:
+Instead of a generic `run_query(sql)` tool, expose a constrained operational tool:
 
 ```json
 {
@@ -92,7 +92,7 @@ Three rules hold up well across production MCP servers:
 
 - **Prefer parameterized domain actions over raw shells or arbitrary SQL.** Exposing `run_query(sql)` forces you to build a SQL parser to stay safe. Exposing `query_incidents(service, severity, limit)` lets you bind parameters safely and cap result sizes.
 - **Set `additionalProperties: false` and strict bounds.** Always clamp `limit`, string lengths, enums, and regex patterns on the server side—never trust the model to obey natural-language instructions in the tool description.
-- **Split read tools from write tools into separate servers.** Read-only servers can run with read-only database roles and auto-approve in agent loops. Write servers live behind stricter scopes, explicit human confirmation, and dry-run modes.
+- **Split read tools from write tools into separate servers.** Read-only servers can run with read-only database roles and are candidates for pre-approved, policy-allowed calls in agent loops. Write servers live behind stricter scopes, explicit human confirmation, and dry-run modes.
 
 > [!TIP]
 > Keep tool output payloads compact and deterministic. Returning 40 KB of raw JSON from an MCP tool wastes context tokens, degrades model reasoning, and increases the surface area for indirect prompt injection hidden inside untrusted text fields.
@@ -122,9 +122,11 @@ allow if {
   input.method == "tools/call"
   input.tool == "rollback_release"
   "sre-oncall" in input.caller.groups
-  input.headers["x-human-approved"] == "true"
+  input.approval.verified == true
 }
 ```
+
+Here `input.approval.verified` is set by the gateway after it checks a signed, short-lived approval token tied to this specific call. Never trust a plain request header for approval: the agent or a compromised client can set it.
 
 Separating authorization from the MCP server implementation means platform teams can adjust access rules, lock down a misbehaving tool during an incident, or require human approval for destructive actions without redeploying every backend connector.
 
@@ -155,6 +157,7 @@ spec:
           image: registry.internal/ai/mcp-incidents:1.4.2@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
           securityContext:
             runAsNonRoot: true
+            runAsUser: 10001
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
@@ -165,7 +168,7 @@ spec:
               memory: "256Mi"
 ```
 
-Pair this with a Kubernetes `NetworkPolicy` that allows ingress *only* from the MCP gateway pods and egress *only* to the specific database or API endpoint the server needs. If a vulnerability in an MCP server library is exploited, the blast radius stops at that single read-only namespace.
+Pair this with a Kubernetes `NetworkPolicy` that allows ingress *only* from the MCP gateway pods and egress *only* to the specific database or API endpoint the server needs. If a vulnerability in an MCP server library is exploited, the blast radius stops at that single read-only workload.
 
 ## Production Readiness Checklist
 

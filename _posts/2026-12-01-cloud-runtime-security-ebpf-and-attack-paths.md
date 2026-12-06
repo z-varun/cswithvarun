@@ -7,17 +7,17 @@ description: "Why static container scans drown security teams in thousands of un
 excerpt: "Why static container scans drown security teams in thousands of unexploitable CVEs, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."
 ---
 
-Open any enterprise container vulnerability dashboard and you will see the same demoralizing number: **14,000 high and critical CVEs** across production images. Most security teams know the uncomfortable truth—85% to 90% of those vulnerable packages are never even loaded into memory at runtime, or sit inside non-routable internal containers behind strict network policies.
+Open any enterprise container vulnerability dashboard and you will see the same demoralizing picture: **thousands of high and critical CVEs** across production images. Most security teams know the uncomfortable truth—Sysdig's 2023 Cloud-Native Security and Usage Report found that only 15% of critical and high vulnerabilities with an available fix sit in packages actually loaded at runtime, and many of the rest live in non-routable internal containers behind strict network policies.
 
 Static scanning at build time is still necessary, but by itself it creates **alert fatigue without risk reduction**. That is why cloud-native security has shifted heavily toward **runtime context powered by eBPF**—correlating what is *actually executing in the kernel* with cloud identity and network exposure to surface the handful of attack paths that genuinely matter.
 
-## Why eBPF Replaced Kernel Modules and Sidecar Agents
+## Why eBPF Is Displacing Kernel Modules and Sidecar Agents
 
 Historically, runtime security agents forced an ugly choice:
 - **Loadable kernel modules (LKMs):** Deep visibility, but a single bug in a vendor kernel module could kernel-panic your production Kubernetes nodes—and every Linux kernel upgrade risked breaking compatibility.
 - **Userspace `LD_PRELOAD` or sidecars:** Safer for the kernel, but easy for an attacker using static binaries or direct syscalls to bypass, and heavy on per-pod memory overhead.
 
-**eBPF (extended Berkeley Packet Filter)** lets security tooling attach verifier-checked, sandboxed bytecode directly to Linux kernel tracepoints, kprobes, and LSM (Linux Security Module) hooks—with CO-RE (Compile Once – Run Everywhere) portability across modern kernels, negligible CPU overhead (~1–3%), and zero risk of crashing the kernel.
+**eBPF** (originally "extended Berkeley Packet Filter", now a standalone name) lets security tooling attach verifier-checked, sandboxed bytecode directly to Linux kernel tracepoints, kprobes, and LSM (Linux Security Module) hooks—with CO-RE (Compile Once – Run Everywhere) portability across BTF-enabled kernels, low overhead that depends on which hooks you attach and how many events they emit, and far lower crash risk than kernel modules, because the verifier rejects unsafe programs before they load.
 
 ```text
 User Space:   [Pod A: api-server]   [Pod B: worker]    [eBPF Agent (DaemonSet)]
@@ -29,7 +29,7 @@ Kernel Space:  [Syscalls / Sockets / File Open / Process Exec]   │
 
 Because eBPF observes directly inside the kernel, it sees **every process execution, file read, DNS lookup, TCP connection, and privilege change** across every container on the node—even for distroless images, statically linked Go binaries, or containers spawned five seconds ago.
 
-## Using Runtime Context to Eliminate 90% of CVE Noise
+## Using Runtime Context to Cut Most of the CVE Noise
 
 The biggest quick win from runtime eBPF telemetry isn't even threat detection—it is **vulnerability reachability**:
 
@@ -46,7 +46,7 @@ Suddenly, 42 theoretical CVEs collapse down to **3 actively loaded, internet-rea
 
 Beyond reachability, eBPF shines at catching post-exploitation behavior that static scanners can never see: reverse shells, container escapes, credential harvesting, and unexpected binary execution inside immutable containers.
 
-With **Cilium Tetragon**, you can go beyond passive alerting to **in-kernel enforcement** using `TracingPolicy` resources—terminating a malicious process synchronously before the syscall even returns:
+With **Cilium Tetragon**, you can go beyond passive alerting to **in-kernel enforcement** using `TracingPolicy` resources—terminating the offending process synchronously from inside the kernel (pair `Sigkill` with an `Override` action if the call itself must also fail):
 
 ```yaml
 apiVersion: cilium.io/v1alpha1
@@ -66,6 +66,10 @@ spec:
               values:
                 - "/bin/sh"
                 - "/bin/bash"
+                - "/usr/bin/sh"
+                - "/usr/bin/dash"
+                - "/usr/bin/bash"
+                - "/bin/busybox"
                 - "/usr/bin/curl"
                 - "/usr/bin/wget"
           matchArgs:
@@ -73,12 +77,13 @@ spec:
               operator: "Prefix"
               values:
                 - "/var/run/secrets/kubernetes.io/serviceaccount/"
+                - "/run/secrets/kubernetes.io/serviceaccount/"
                 - "/etc/shadow"
           matchActions:
             - action: Sigkill
 ```
 
-Look how surgical that is: a legitimate application binary written in Go or Java can still read its own projected service account token if needed, while an attacker who pops a shell or runs `curl` inside the container gets killed immediately when attempting to read the Kubernetes service account token or `/etc/shadow`.
+Look how surgical that is: a legitimate application binary written in Go or Java can still read its own projected service account token if needed, while an attacker who pops a shell or runs `curl` inside the container gets killed immediately when attempting to read the Kubernetes service account token or `/etc/shadow`. One catch: Tetragon resolves symlinks, so list the real binary paths (`readlink -f /bin/sh`) for your base images—on Debian-based images `/bin/sh` is really `/usr/bin/dash`, and on Alpine it is `/bin/busybox`.
 
 ## Five High-Signal Runtime Detections Worth Starting With
 
