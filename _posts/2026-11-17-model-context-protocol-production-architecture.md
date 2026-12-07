@@ -5,6 +5,8 @@ date: 2026-11-17 09:00:00 +0530
 tags: [AI Engineering, MCP, Architecture, DevSecOps, Cloud Security]
 description: "Why connecting AI agents directly to local MCP servers breaks down at enterprise scale, and how to deploy MCP behind an authenticated gateway with least-privilege tool scoping."
 excerpt: "Why connecting AI agents directly to local MCP servers breaks down at enterprise scale, and how to deploy MCP behind an authenticated gateway with least-privilege tool scoping."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/mcp-in-production"
+quiz_title: "MCP in production"
 last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 

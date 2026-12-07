@@ -5,6 +5,8 @@ date: 2026-11-29 09:00:00 +0530
 tags: [Cybersecurity, AI Security, MCP, Prompt Injection, AppSec]
 description: "Why prompt injection cannot be fixed with a better system prompt, how tool poisoning and cross-tool exfiltration work against AI agents, and the architectural controls that actually contain the blast radius."
 excerpt: "Why prompt injection cannot be fixed with a better system prompt, how tool poisoning and cross-tool exfiltration work against AI agents, and the architectural controls that actually contain the blast radius."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/securing-agents-mcp"
+quiz_title: "Securing AI agents and MCP servers"
 last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 

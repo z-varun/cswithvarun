@@ -5,6 +5,8 @@ date: 2026-11-22 09:00:00 +0530
 tags: [AI Engineering, Small Language Models, Edge AI, Privacy, Infrastructure]
 description: "Why compact 1B-14B open-weights models can replace cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
 excerpt: "Why compact 1B-14B open-weights models can replace cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/small-language-models"
+quiz_title: "Small language models and local inference"
 last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 
