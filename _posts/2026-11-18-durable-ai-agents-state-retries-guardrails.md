@@ -5,19 +5,20 @@ date: 2026-11-18 09:00:00 +0530
 tags: [AI Engineering, Agents, Distributed Systems, SRE, Architecture]
 description: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
 excerpt: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
+last_modified_at: 2026-12-08 09:00:00 +0530
 ---
 
-Almost every AI agent tutorial starts with the same 25 lines of code: a `while True` loop that calls a model, executes whatever tool call comes back, appends the result to a `messages` array in memory, and repeats until the model stops asking for tools.
+Many AI agent tutorials start with a short `while True` loop that calls a model, executes whatever tool call comes back, appends the result to a `messages` array in memory, and repeats until the model stops asking for tools.
 
-That pattern works for a three-step laptop demo. In production, it fails in every way distributed systems engineers have spent twenty years learning to prevent. A pod restarts mid-run and loses ten minutes of accumulated state. A downstream API times out, the agent retries a non-idempotent write, and a customer gets billed twice. A subtle tool error traps the model in a 60-step loop that burns through your daily token budget at 3 AM.
+That pattern works for a three-step laptop demo. In production, it runs into failures that distributed systems engineers have long worked to prevent. A pod restarts mid-run and loses ten minutes of accumulated state. A downstream API times out, the agent retries a non-idempotent write, and a customer gets billed twice. A subtle tool error can trap the model in a long loop that burns through your daily token budget overnight.
 
 Production agents are not chat apps. They are **long-running distributed workflows** with a probabilistic decision node inside them.
 
 ## Treat Agent Runs as Durable Workflows
 
-An agent handling incident triage, pull-request remediation, or compliance evidence collection can easily run for 5 to 30 minutes across dozens of model calls and external API requests. Holding that execution state in process memory is a reliability bug.
+An agent handling incident triage, pull-request remediation, or compliance evidence collection can run for many minutes across dozens of model calls and external API requests. Holding that execution state in process memory is a reliability bug.
 
-Modern production architectures separate the **orchestration layer** from the **inference and tool workers** using durable execution engines (such as Temporal, Restate, or a database-backed state machine):
+A common production design separates the **orchestration layer** from the **inference and tool workers** using a durable execution engine (such as Temporal, Restate, or a database-backed state machine):
 
 ```text
 Trigger (Webhook / Queue)
@@ -38,8 +39,8 @@ Trigger (Webhook / Queue)
 
 With checkpointed execution:
 - If a worker pod gets evicted during step 9 of 14, another worker resumes from step 9 without re-paying for steps 1 through 8.
-- If a human approval gate takes four hours, the workflow suspends at zero compute cost and resumes cleanly when the approval webhook arrives.
-- Every step has a durable trace—inputs, model version, tool outputs, token counts, and timestamps—making post-incident debugging straightforward.
+- If a human approval gate takes four hours, the workflow waits without tying up a worker, and resumes cleanly when the approval webhook arrives.
+- Every step can leave a durable trace (inputs, outputs and timestamps, plus the model version and token counts if your activities record them), which makes post-incident debugging much easier.
 
 ## Replace Open-Ended Loops with Bounded State Machines
 
@@ -81,7 +82,7 @@ Notice what changes when you split execution into explicit stages:
 
 ## Make Every Tool Call Idempotent
 
-In a durable system, retries are guaranteed to happen. Network blips, HTTP 429s, and worker restarts all cause activities to be re-invoked.
+In a durable system, expect retries: network blips, HTTP 429s and worker restarts all cause activities to be re-invoked.
 
 If an agent calls `create_jira_ticket` or `rotate_api_key`, and the HTTP response drops right after the remote server commits the action, a blind retry creates duplicates or breaks active workloads.
 
@@ -129,13 +130,13 @@ When a downstream API does support native idempotency keys (Stripe's `Idempotenc
 
 A retryable error combined with a stubborn reasoning loop is one of the fastest ways to generate a surprise four-figure API invoice. Every agent invocation should carry hard, non-negotiable circuit breakers enforced outside the prompt:
 
-1. **Step ceiling (`max_steps`).** Cap total model turns per run. If the agent hasn't solved the task in 12 turns, turn 13 almost never succeeds—it just loops with a bloated context window.
+1. **Step ceiling (`max_steps`).** Cap total model turns per run. If the agent hasn't solved the task within its step limit, more turns often do not help; it can end up looping with a bloated context window.
 2. **Token and dollar ceilings.** Track cumulative input tokens, cached tokens, and output tokens after every model call. Abort cleanly and hand off to a human when the budget is exhausted.
 3. **Consecutive failure cap.** If the same tool fails three times in a row—or the model repeats identical tool arguments twice—stop immediately. Repeating the same call with identical inputs is a dead loop, not progress.
 4. **Wall-clock deadline.** Enforce per-tool timeouts (e.g., 15–30 seconds) and an overall workflow deadline.
 
 > [!WARNING]
-> Do not put budget limits only in the system prompt ("try to finish in 5 steps"). Models ignore soft prompt limits under error conditions. Budgets must be enforced in orchestrator code.
+> Do not put budget limits only in the system prompt ("try to finish in 5 steps"). Models can ignore soft prompt limits, especially under error conditions. Budgets must be enforced in orchestrator code.
 
 ## Distinguish Retryable Errors from Model-Recoverable Errors
 

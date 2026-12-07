@@ -4,10 +4,11 @@ title: "Retiring a Domain Without Leaving It Dangling"
 date: 2026-11-22 11:00:00 +0530
 tags: [Dangling DNS, DNS, GitHub Pages, Cloudflare, DevSecOps]
 description: "I retired my old portfolio site and almost repeated my own dangling-DNS incident. The safe order for shutting down a site, and the checklist I use now."
+last_modified_at: 2026-12-08 09:00:00 +0530
 series: dns
 ---
 
-A few months ago, a forgotten DNS record let an attacker serve content from my domain and verify themselves as its owner in Google Search Console. I wrote about it in [How a Dangling DNS Record Led to a Google Search Console Takeover](/blog/2026/08/08/dangling-dns-attack/).
+A few months ago, a forgotten DNS record let an attacker serve content from my domain and verify themselves as its owner in Google Search Console. I wrote about it in [How a Dangling DNS Record Let an Attacker Verify My Domain in Google Search Console](/blog/2026/08/08/dangling-dns-attack/).
 
 Recently I retired my old portfolio site, `varunbhandari.in`, and for a few minutes I recreated exactly the same condition.
 
@@ -87,16 +88,16 @@ varunbhandari.in       A   192.0.2.1   (proxied)
 www.varunbhandari.in   A   192.0.2.1   (proxied)
 ```
 
-`192.0.2.1` is from TEST-NET-1, a range reserved for documentation by RFC 5737. It is never a real server. The records are proxied and the redirect rule below answers every request at Cloudflare's edge, so nothing is ever sent to that address. The record only exists so Cloudflare answers for the name.
+`192.0.2.1` is from TEST-NET-1, a range reserved for documentation by RFC 5737. It is not meant to be used by any real server on the internet. The records are proxied and the redirect rule below answers every request at Cloudflare's edge, so nothing is ever sent to that address. The record only exists so Cloudflare answers for the name.
 
-Then a Redirect Rule (Rules → Redirect Rules) that matches both hostnames:
+Then a Cloudflare Redirect Rule that matches both hostnames:
 
 ```text
 When:   (http.host in {"varunbhandari.in" "www.varunbhandari.in"})
 Then:   Static redirect, 301, to https://www.cswithvarun.com/about/
 ```
 
-The moment the CNAME is replaced, `www.varunbhandari.in` no longer points at GitHub. Whatever happens to the GitHub Pages site afterwards is irrelevant to the domain.
+Once the CNAME is replaced, `www.varunbhandari.in` stops pointing at GitHub, but resolvers that cached the old CNAME can keep sending visitors to GitHub until its TTL runs out. Wait at least that long before you unpublish the site.
 
 ### 2. Verify From Outside
 
@@ -126,7 +127,7 @@ And no CNAME to `github.io` from any public resolver. I checked `1.1.1.1` and `8
 
 ### 3. Only Now, Remove the Hosting
 
-With DNS pointing somewhere else, unpublishing GitHub Pages is just cleanup. There's no window, because there's no longer a DNS record that depends on GitHub's routing.
+With DNS pointing somewhere else and the old record's TTL expired, unpublishing GitHub Pages is just cleanup: no DNS record, and no cached answer, still depends on GitHub's routing.
 
 It's also worth archiving the repository, so it's obvious to future you that it is no longer deployed anywhere.
 
@@ -134,10 +135,10 @@ It's also worth archiving the repository, so it's obvious to future you that it 
 
 Looking at the zone properly turned up two more things:
 
-- **Stale NS records** from a previous DNS provider, left over from before the domain moved to Cloudflare. They did nothing, because delegation happens at the registrar, but they were confusing and worth deleting.
+- **Stale NS records** from a previous DNS provider, left over from before the domain moved to Cloudflare. They were at the root of the zone, where they did nothing, because delegation happens at the registrar, but they were confusing and worth deleting. NS records on a subdomain do delegate that subdomain, so stale ones there would be a takeover risk.
 - **Minimum TLS version.** A redirect-only domain still terminates TLS, so I set it to TLS 1.2, matching my main site.
 
-I also had a second unused domain, `varunbhandari.com`, parked with no records at all. Parked with no records is harmless, but a domain that returns an error looks abandoned. I gave it the same treatment: proxied placeholders and a 301 to the same page.
+I also had a second unused domain, `varunbhandari.com`, parked with no records at all. Parked with no records has nothing that can dangle, but a domain that returns an error looks abandoned. I gave it the same treatment: proxied placeholders and a 301 to the same page.
 
 ### 5. Keep the Domain Itself
 
@@ -145,7 +146,7 @@ Retiring a site is not the same as retiring a domain.
 
 There is a registrar-level version of the same problem. If `varunbhandari.in` lapses, anyone can register it and put up a site under my name, with no dangling record required. For someone who works in security, an impersonation site is a real reputational risk.
 
-So the domain stays registered, renewed and redirecting. Personal-name domains are cheap to keep and expensive to lose.
+So the domain stays registered, renewed and redirecting. In my view, a personal-name domain is cheap to keep and expensive to lose.
 
 ## An Extra Layer: GitHub Verified Domains
 
@@ -164,6 +165,7 @@ This is the checklist I'll follow from now on:
 [ ] Replace them with the new destination or a proxied placeholder + redirect
 [ ] Verify from outside: dig shows no record pointing at the platform
 [ ] Verify from outside: every hostname and scheme returns the expected 301
+[ ] Wait for the old record's TTL to expire
 [ ] Remove the hosting (unpublish, delete the bucket, delete the app)
 [ ] Archive the source repository
 [ ] Delete leftovers: stale NS, TXT verification records, unused subdomains

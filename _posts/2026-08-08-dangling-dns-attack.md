@@ -1,16 +1,18 @@
 ---
 layout: post
-title: "How a Dangling DNS Record Led to a Google Search Console Takeover"
+title: "How a Dangling DNS Record Let an Attacker Verify My Domain in Google Search Console"
 date: 2026-08-08
 categories: [Security, DNS, DevOps]
 tags: [DNS Takeover, Dangling DNS, GitHub Pages, Cloudflare Pages, Google Search Console]
 description: "How an abandoned GitHub Pages DNS record allowed an attacker to serve content from my domain and verify ownership in Google Search Console."
+excerpt: "How an abandoned GitHub Pages DNS record allowed an attacker to serve content from my domain and verify ownership in Google Search Console."
+last_modified_at: 2026-12-08 09:00:00 +0530
 series: dns
 ---
 
 It started with two automated emails from Google Search Console.
 
-The first was a security alert: an unknown email address, `celanaaming@gmail.com`, had successfully verified themselves as an owner of my domain, `cswithvarun.com`.
+The first was a security alert: an unfamiliar Gmail address had successfully been verified as an owner of my domain, `cswithvarun.com`.
 
 The second reported that Googlebot was receiving a `404` while trying to access:
 
@@ -76,7 +78,7 @@ That left a dangling DNS configuration.
 
 ## How the Attacker Used It
 
-I don't know exactly how the attacker found the configuration. Most likely it was automated scanning, since dangling DNS and service takeover conditions are relatively easy to identify.
+I don't know exactly how the attacker found the configuration. My guess is automated scanning: attackers can find dangling DNS records with commonly available tools.
 
 What I do know is that they created their own GitHub repository and configured:
 
@@ -132,7 +134,7 @@ This was the part that initially made me think that one of my actual accounts ha
 
 The two Search Console emails turned out to be related.
 
-After the ownership verification, the custom domain was removed from the attacker's repository. The verification file disappeared with it.
+After the ownership verification, the file stopped being served. Most likely the attacker removed the custom domain from their repository, or deleted the repository.
 
 Googlebot then tried to access:
 

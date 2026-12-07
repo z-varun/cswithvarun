@@ -5,15 +5,16 @@ date: 2026-11-20 09:00:00 +0530
 tags: [AI Engineering, Context Engineering, LLM Architecture, Agents, Performance]
 description: "Why large context windows don't eliminate retrieval or state discipline, and how structured context assembly, compaction, and tool-output pruning keep models accurate and cheap."
 excerpt: "Why large context windows don't eliminate retrieval or state discipline, and how structured context assembly, compaction, and tool-output pruning keep models accurate and cheap."
+last_modified_at: 2026-12-08 09:00:00 +0530
 ---
 
-Two years ago, AI engineering teams spent weeks tweaking wording inside system prompts—"You are a world-class engineer," "Be concise," "Never hallucinate." Today, most production failures have nothing to do with phrasing. They happen because the model was handed the wrong context, too much stale context, or noisy tool dumps that drowned out the two facts that actually mattered.
+A couple of years ago, a lot of effort went into the wording of system prompts—"You are a world-class engineer," "Be concise," "Never hallucinate." Many production failures now have little to do with phrasing: they happen because the model was handed the wrong context, too much stale context, or noisy tool dumps that drowned out the two facts that actually mattered.
 
 That shift has a name: **context engineering**. If prompt engineering is about how you *ask*, context engineering is about systematically deciding **what information enters the model's context window on every single turn—and what gets left out**.
 
 ## The Myth of "Just Put Everything in the Context Window"
 
-Million-token context windows made it tempting to dump entire repositories, 200-page PDFs, and full chat histories into every request. In practice, stuffing the window degrades systems in four predictable ways:
+Million-token context windows made it tempting to dump entire repositories, 200-page PDFs, and full chat histories into every request. In practice, stuffing the window tends to hurt systems in four ways:
 
 1. **Context rot and attention dilution.** Even when a model *can* technically retrieve a needle in a 500K-token haystack, multi-hop reasoning quality degrades as irrelevant, contradictory, or outdated text accumulates in the window.
 2. **Stale tool outputs poison later turns.** In an agent loop, a stack trace from step 2 that was fixed in step 5 still sits in the conversation history, nudging the model to re-investigate resolved symptoms.
@@ -41,11 +42,11 @@ Instead of concatenating arbitrary strings into one giant prompt, assemble every
 └────────────────────────────────────────────────────────┘
 ```
 
-Ordering static layers first is not cosmetic. Prefix-based prompt caching only hits when the request prefix is identical across turns (and long enough to be cached, typically 1,024+ tokens). Putting a changing timestamp (`Current time: 09:42:13`) on line 1 of your system prompt silently destroys your cache hit rate on every single call. Tool definitions sit in the cached prefix too (Anthropic caches tools before the system prompt), so every change to the tool set invalidates the cache. Keep the tool set fixed within a stage and expect a cache miss when the stage changes.
+Ordering static layers first is not cosmetic. Prefix-based prompt caching only hits when the request prefix is identical across turns (and long enough to be cached: the minimum depends on the provider and the model, from a few hundred to a few thousand tokens). Putting a changing timestamp (`Current time: 09:42:13`) on line 1 of your system prompt silently destroys your cache hit rate on every single call. Tool definitions sit in the cached prefix too (Anthropic caches tools before the system prompt), so every change to the tool set invalidates the cache. Keep the tool set fixed within a stage and expect a cache miss when the stage changes.
 
 ## Pruning Tool Outputs Before They Hit History
 
-The single biggest source of context bloat in production agents is raw tool output: a `kubectl describe pod`, an unfiltered `git diff`, or a 600-line JSON response from a cloud API.
+Raw tool output is a major source of context bloat in production agents: a `kubectl describe pod`, an unfiltered `git diff`, or a 600-line JSON response from a cloud API.
 
 Build a **tool-output normalizer** between your tools and the LLM:
 
@@ -74,7 +75,7 @@ This simple boundary prevents a single verbose tool call from blowing up the res
 
 ## Structured Compaction Over Rolling Summarization
 
-When a long-running session crosses a token threshold (for example, 60% of your target budget), you need to compact history. Asking an LLM to "summarize the conversation so far" into free-form prose tends to lose exact identifiers—file paths, commit SHAs, error codes, and rejected hypotheses.
+When a long-running session crosses a token threshold (for example, 60% of your target budget), you need to compact history. A free-form "summarize the conversation so far" can lose exact identifiers—file paths, commit SHAs, error codes, and rejected hypotheses.
 
 Instead, compact into a **strict JSON working-memory schema** that preserves exact state:
 
@@ -105,7 +106,7 @@ Drop the verbose intermediate tool chatter from steps 1 through 8, keep the stru
 
 Add three metrics to your AI observability dashboard:
 - **Context utilization per turn:** Track input token growth across turns in a session. Healthy agents grow slowly or stay flat after compaction; unhealthy agents show a steep staircase.
-- **Prompt cache hit ratio:** Measure cached tokens divided by total input tokens (on OpenAI, `input_tokens_details.cached_tokens / input_tokens`; on Anthropic, `cache_read_input_tokens / (input_tokens + cache_read_input_tokens + cache_creation_input_tokens)`). For multi-turn workflows with stable prefixes, aim for 70%+ cache hits.
-- **Signal-to-noise audit:** Sample 10 failed runs each week and inspect the exact prompt payload sent on the failing turn. You will almost always find either missing domain context, contradictory instructions, or a massive irrelevant tool output burying the clue.
+- **Prompt cache hit ratio:** Measure cached tokens divided by total input tokens (on OpenAI, `input_tokens_details.cached_tokens / input_tokens`; on Anthropic, `cache_read_input_tokens / (input_tokens + cache_read_input_tokens + cache_creation_input_tokens)`). For multi-turn workflows with stable prefixes, a high cache-hit rate is achievable; how high depends on the workload.
+- **Signal-to-noise audit:** Sample 10 failed runs each week and inspect the exact prompt payload sent on the failing turn. You will often find missing domain context, contradictory instructions, or a large irrelevant tool output burying the clue.
 
-Better wording usually buys marginal gains. Clean context architecture—static cacheable prefixes, stage-scoped tools, bounded tool outputs, structured compaction, and subagent isolation—is what turns a fragile prototype into a system that holds up at turn 20.
+Better wording often buys smaller gains than cleaner context. Clean context architecture—static cacheable prefixes, stage-scoped tools, bounded tool outputs, structured compaction, and subagent isolation—is what turns a fragile prototype into a system that holds up at turn 20.

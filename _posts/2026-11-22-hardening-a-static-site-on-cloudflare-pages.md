@@ -3,7 +3,8 @@ layout: post
 title: "Hardening a Static Site on Cloudflare Pages: What It Actually Took"
 date: 2026-11-22 10:00:00 +0530
 tags: [Cloudflare, Content Security Policy, HSTS, Web Security, DevSecOps]
-description: "A strict CSP with no unsafe-inline, HSTS that covers the redirect, security.txt, DNS hygiene and the account itself: the complete hardening of this site, with the config."
+description: "A strict CSP with no unsafe-inline, HSTS that covers the redirect, security.txt, DNS hygiene and the account itself: how I hardened this site, with the config."
+last_modified_at: 2026-12-08 09:00:00 +0530
 ---
 
 A static site has a small attack surface. No database, no login, no server-side code.
@@ -16,12 +17,13 @@ The site is Jekyll, built and hosted on Cloudflare Pages, with Cloudflare DNS in
 
 ## 1. A Content Security Policy With No `unsafe-inline`
 
-The CSP is the most valuable header a content site can send. If someone ever manages to inject HTML, through a compromised dependency, a malicious pull request or a bug, a strict CSP decides whether that becomes running script.
+For a content site, I think the CSP is the most valuable header. If someone ever manages to inject HTML, through a compromised dependency, a malicious pull request or a bug, a strict CSP decides whether that becomes running script.
 
 Cloudflare Pages reads response headers from a `_headers` file in the build output. Mine starts like this:
 
 ```text
 /*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
 ```
 
@@ -52,7 +54,7 @@ The blog's search uses Pagefind, which builds a static index at deploy time and 
 'wasm-unsafe-eval'
 ```
 
-Despite the scary name, this only permits compiling WebAssembly. It does not allow JavaScript `eval()`, `new Function()` or inline scripts. It's a much narrower permission than `'unsafe-eval'`, which I would not add.
+Despite the scary name, this only permits loading and running WebAssembly. It does not allow JavaScript `eval()`, `new Function()` or inline scripts. It's a much narrower permission than `'unsafe-eval'`, which I would not add.
 
 The other risk with search is the results themselves. Search excerpts come back as HTML with `<mark>` around the matching words. Dropping that into `innerHTML` would make the search index an injection path. Instead, the excerpt is parsed and only text and `<mark>` are copied across:
 
@@ -102,9 +104,9 @@ I had HSTS in `_headers`. But when I checked the redirect itself, it had no HSTS
 curl -sI https://cswithvarun.com/ | grep -iE "^HTTP|strict-transport"
 ```
 
-The reason: the redirect happens at Cloudflare's edge. The request never reaches Pages, so the `_headers` file never applies to it. And the bare domain is exactly where most people start typing.
+The reason: the redirect happens at Cloudflare's edge. The request never reaches Pages, so the `_headers` file never applies to it. And the bare domain is what many people type.
 
-The fix was to enable HSTS at the zone level (SSL/TLS → Edge Certificates → HTTP Strict Transport Security), which applies to every response Cloudflare sends, redirects included:
+The fix was to enable HSTS at the zone level (SSL/TLS → Edge Certificates → HTTP Strict Transport Security), which applies to every HTTPS response Cloudflare sends, redirects included:
 
 ```text
 HTTP/2 301
@@ -139,7 +141,7 @@ On Cloudflare's free plan, Bot Fight Mode automatically turns on JavaScript Dete
 
 Cloudflare's documented answer is a nonce-based CSP: if your policy uses nonces, Cloudflare adds the nonce to the scripts it injects. A static `_headers` file can't produce a fresh nonce for each request, so on this site the choice was between the bot script and the strict CSP.
 
-For a site with no logins, no checkout and no forms I process myself, bot challenges protect very little, and DDoS protection applies to proxied traffic regardless. I turned Bot Fight Mode off. The console errors disappeared.
+For a site with no logins, no checkout and no forms I process myself, bot challenges protect little, and DDoS protection applies to proxied traffic regardless. I turned Bot Fight Mode off. The console errors disappeared.
 
 That's a trade-off, not a universal recommendation. On a site with a login page, I'd keep bot protection and move to a nonce-based CSP instead.
 
@@ -149,14 +151,14 @@ DNS is where my real incident happened, so it got the most scrutiny:
 
 - **Every record has a reason to exist.** I deleted leftover NS records from a previous DNS provider, and two old mail-autoconfiguration records I no longer needed. Any record that points at someone else's infrastructure is a potential dangling record later.
 - **No records point at platforms I've left.** That was the root cause of my takeover, and it's the first thing I check after any migration.
-- **Email authentication.** SPF and DKIM are in place. DMARC is at `p=none` with aggregate reports, so I can confirm that only my mail provider sends as my domain before moving to `p=quarantine`. Jumping straight to an enforcing policy without the reports is how legitimate mail goes missing.
+- **Email authentication.** SPF and DKIM are in place. DMARC is at `p=none` with aggregate reports, so I can confirm that only my mail provider sends as my domain before moving to `p=quarantine`. Jumping straight to an enforcing policy without the reports can make legitimate mail go missing.
 
 ## 8. The Account That Controls Everything
 
 All of the above can be undone by anyone who gets into the Cloudflare account. That account can repoint DNS, issue certificates and redirect email.
 
 - **MFA is on.** If you do one thing from this post, do this one.
-- **API tokens are short-lived and IP-restricted.** I made the zone changes in this post through Cloudflare's API, with tokens that only work from my IP address and expire after a week. Give a token only the permissions the job needs, too: a broad token that leaks is as good as the account password.
+- **API tokens are short-lived and IP-restricted.** I made the zone changes in this post through Cloudflare's API, with tokens that only work from my IP address and expire after a week. Give a token only the permissions the job needs, too: a broad token that leaks can do nearly as much damage as the account password.
 
 ## 9. A Caching Gotcha
 
