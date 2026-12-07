@@ -2,3 +2,5 @@
 # the series box lists every published post with that key, oldest first.
 dns:
   title: "DNS security"
+networking-101:
+  title: "Networking 101"
