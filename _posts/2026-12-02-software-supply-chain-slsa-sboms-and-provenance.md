@@ -7,6 +7,7 @@ description: "Moving beyond checkbox SBOMs: how to enforce SLSA Build Level 2 pr
 excerpt: "Moving beyond checkbox SBOMs: how to enforce SLSA Build Level 2 provenance (Level 3 with an isolated reusable build workflow), keyless Cosign artifact signing, pinned CI actions, and Kubernetes admission verification end to end."
 quiz_url: "https://quiz.cswithvarun.com/#/blog/supply-chain-hardening"
 quiz_title: "Supply chain hardening: provenance, signed artifacts and SBOMs"
+last_modified_at: 2026-12-07 11:15:00 +0530
 ---
 
 Modern attackers rarely waste time hunting for a remote zero-day in your hardened public API when they can compromise a single CI/CD action, hijack an unpinned transitive npm or PyPI dependency, or push a tampered container image into your registry.
@@ -31,7 +32,7 @@ Signing an artifact produced by a compromised CI pipeline only gives you a **cry
 
 **SLSA (Supply-chain Levels for Software Artifacts)** provenance answers a simple, high-value question at deploy time: *"Was this exact container digest actually built by our official CI workflow from an approved commit on `main`—or did someone push it from a laptop?"*
 
-With **Sigstore Cosign** (keyless OIDC signing backed by Fulcio short-lived certificates and Rekor transparency logs) and GitHub's native artifact attestations, you get tamper-evident signatures without managing long-lived GPG signing keys. On its own, this gives you SLSA Build Level 2 provenance; reaching Level 3 means moving the build into an isolated, shared reusable workflow. (Artifact attestations work on public repositories, or on private ones with GitHub Enterprise Cloud.)
+With **Sigstore Cosign** (keyless OIDC signing backed by Fulcio short-lived certificates and Rekor transparency logs) and GitHub's native artifact attestations, you get tamper-evident signatures without managing long-lived GPG signing keys. On its own, this gives you SLSA Build Level 2 provenance. Level 3 calls for a hardened build platform that keeps runs isolated from one another; on GitHub Actions, the documented route is moving the build into an isolated, shared reusable workflow. (Artifact attestations work on public repositories, or on private ones with GitHub Enterprise Cloud.)
 
 {% raw %}
 ```yaml

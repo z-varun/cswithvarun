@@ -7,6 +7,7 @@ description: "Why post-quantum migration is an operational engineering project r
 excerpt: "Why post-quantum migration is an operational engineering project right now, not a 2035 problem: building a cryptographic inventory, deploying hybrid ML-KEM TLS, and designing for crypto-agility."
 quiz_url: "https://quiz.cswithvarun.com/#/blog/post-quantum-migration"
 quiz_title: "Post-quantum cryptography migration"
+last_modified_at: 2026-12-07 11:15:00 +0530
 ---
 
 For a decade, post-quantum cryptography (PQC) lived in research papers and conference keynotes. That changed once NIST finalized **FIPS 203 (ML-KEM)** for key encapsulation, **FIPS 204 (ML-DSA)** for digital signatures, and **FIPS 205 (SLH-DSA)** for stateless hash-based signatures—and governments and enterprise procurement frameworks began attaching hard deprecation dates to RSA and ECC.
@@ -23,7 +24,7 @@ A common mistake is treating every cryptographic primitive as equally urgent. Th
 | --- | --- | --- | --- |
 | **Asymmetric Key Exchange** | ECDHE, RSA key transport | Broken by Shor's algorithm; vulnerable to **HNDL today** | **Immediate** (Hybrid `X25519MLKEM768`) |
 | **Asymmetric Signatures** | RSA-2048/4096, ECDSA, Ed25519 | Broken by Shor's algorithm (auth forged once CRQC exists) | **Medium-term** (ML-DSA / SLH-DSA; high priority for root CAs & long-lived firmware signing) |
-| **Symmetric Encryption** | AES-256-GCM, ChaCha20-Poly1305 | Weakened by Grover's algorithm (effective security halved) | **Low** (Standardize on 256-bit keys; retire AES-128 where mandated) |
+| **Symmetric Encryption** | AES-256-GCM, ChaCha20-Poly1305 | Weakened in theory by Grover's algorithm (NIST expects AES-128 to remain secure) | **Low** (Standardize on 256-bit keys; retire AES-128 where mandated) |
 | **Cryptographic Hashes** | SHA-256, SHA-384, SHA-3 | Minor impact from Grover's | **Low** (Prefer SHA-256/384+; retire SHA-1/MD5) |
 
 Notice the prioritization: **TLS key exchange and long-lived code/firmware signing roots** come first. Symmetric AES-256 is already quantum-resistant.
@@ -55,7 +56,7 @@ Running that single probe across your public endpoints immediately tells you whi
 You do not need to wait for pure post-quantum certificates to stop harvest-now, decrypt-later. **Hybrid key exchange (`X25519MLKEM768`)** combines classical X25519 with NIST FIPS 203 ML-KEM-768 inside the standard TLS 1.3 handshake. An attacker must break *both* algorithms to recover session keys.
 
 Where to enable it first for maximum coverage with minimal code changes:
-- **CDN & Edge Proxies:** Cloudflare and AWS CloudFront support `X25519MLKEM768` out of the box, as do Go 1.24+ stdlib `crypto/tls` and NGINX built on OpenSSL 3.5+. Envoy supports it but needs it added to `ecdh_curves`.
+- **CDN & Edge Proxies:** Cloudflare and AWS CloudFront support `X25519MLKEM768` out of the box, as do Go 1.24+ stdlib `crypto/tls` and NGINX built on OpenSSL 3.5+. Envoy 1.40+ includes it in its default curves; on older releases, add it to `ecdh_curves`.
 - **Origin-to-Edge & Service Mesh mTLS:** Upgrade Envoy/Istio/Linkerd and Go/BoringSSL runtimes so east-west traffic between services carrying sensitive PII also uses hybrid TLS 1.3.
 - **SSH Bastions:** OpenSSH has defaulted to the hybrid `sntrup761x25519-sha512` since 9.0. Version 9.9 added `mlkem768x25519-sha256`, and OpenSSH 10.0+ uses it by default once client and server are updated.
 
@@ -90,7 +91,7 @@ spec:
     - payments-api.internal.example.com
 ```
 
-Short-lived, automatically rotated certificates with `rotationPolicy: Always` mean that once cert-manager and your internal Vault PKI support ML-DSA, migrating is a one-line change to `privateKey.algorithm`, rolled out on the next renewal cycle rather than by hand.
+Short-lived, automatically rotated certificates with `rotationPolicy: Always` mean that once cert-manager and your internal Vault PKI support ML-DSA, migrating is a two-field change to `privateKey` (`algorithm` and `size`), rolled out on the next renewal cycle rather than by hand.
 
 > [!TIP]
 > Add a **PQC readiness check to vendor security questionnaires** right now. Even if your own services are crypto-agile, third-party SaaS APIs, HSM vendors, payment gateways, and VPN appliances frequently become the slowest link in compliance timelines.

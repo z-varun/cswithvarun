@@ -7,6 +7,7 @@ description: "How engineering and security teams adopt autonomous coding agents 
 excerpt: "How engineering and security teams adopt autonomous coding agents safely—using ephemeral sandboxes, repository instruction files, stricter CI gates, and human review protocols."
 quiz_url: "https://quiz.cswithvarun.com/#/blog/agentic-coding-teams"
 quiz_title: "Agentic coding in engineering teams"
+last_modified_at: 2026-12-07 11:15:00 +0530
 ---
 
 Coding assistance has crossed a clear inflection point. Inline autocomplete helped developers type faster. **Agentic coding workflows**—agents that read entire repositories, run test suites, edit ten files, open pull requests, and respond to CI failures—change the throughput of software delivery itself.
@@ -27,7 +28,7 @@ Whether running locally or in cloud workers, enforce OS-level or container-level
 - **Command allowlists and approval gates:** Auto-allow local build/test commands; require explicit human approval for anything mutating remotes (`git push`, `terraform apply`, `kubectl apply`, package publishing).
 
 > [!CAUTION]
-> Indirect prompt injection in repositories is a real threat vector for coding agents. A malicious instruction hidden inside a third-party dependency README, a GitHub issue body, or a vendored test fixture can instruct an agent with unrestricted shell + network access to exfiltrate local environment variables. Sandboxing removes the blast radius even when prompt injection succeeds.
+> Indirect prompt injection in repositories is a real threat vector for coding agents. A malicious instruction hidden inside a third-party dependency README, a GitHub issue body, or a vendored test fixture can instruct an agent with unrestricted shell + network access to exfiltrate local environment variables. Sandboxing limits the blast radius even when prompt injection succeeds.
 
 ## 2. Encode Repo Rules Where Agents Actually Read Them
 
@@ -62,7 +63,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }} # needed for org-owned repos
-      - name: Dependency & license audit
+      - name: Dependency vulnerability audit
         uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
@@ -94,7 +95,7 @@ Review effectiveness falls off past roughly 400 lines at a time (SmartBear's Cis
 2. **Mandatory author accountability.** The human who opens the PR owns every line in it. If you cannot explain *why* a block of AI-generated code works and what edge cases it handles, it is not ready for review.
 
 > [!TIP]
-> Enforce `CODEOWNERS` for sensitive paths—`infra/`, `auth/`, `.github/workflows/`, `_headers`, and `migrations/`—so agent-generated changes touching security boundaries always require sign-off from domain owners regardless of how clean the CI run looks.
+> Enforce `CODEOWNERS` for sensitive paths—`infra/`, `auth/`, `.github/workflows/`, `_headers`, and `migrations/`—and turn on "Require review from Code Owners" in branch protection, so agent-generated changes touching security boundaries always require sign-off from domain owners regardless of how clean the CI run looks.
 
 ## 5. Measure What Actually Matters
 
