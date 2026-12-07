@@ -5,11 +5,12 @@ date: 2026-11-24 09:00:00 +0530
 tags: [AI Engineering, Evals, CI/CD, Testing, Reliability]
 description: "Why manual spot-checking fails as soon as you change a prompt or model version, and how to build a practical eval harness with deterministic graders, LLM judges, and pass^k metrics."
 excerpt: "Why manual spot-checking fails as soon as you change a prompt or model version, and how to build a practical eval harness with deterministic graders, LLM judges, and pass^k metrics."
+last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 
 Every engineering team starts evaluating AI features the same way: edit the prompt, paste three favorite examples into a playground, nod when the output looks good, and deploy.
 
-That works until week four—when you upgrade a model snapshot, tighten a system prompt to fix one customer bug, or add a new MCP tool, and silently break 18% of your existing workflows. You don't find out until users complain in Slack.
+That works until week four—when you upgrade a model snapshot, tighten a system prompt to fix one customer bug, or add a new MCP tool, and silently break some of your existing workflows. You don't find out until users complain in Slack.
 
 Software teams solved this decades ago with automated regression suites in CI. For AI systems, the equivalent is a **continuous evaluation (eval) pipeline**—designed specifically for outputs that are probabilistic rather than strictly deterministic.
 
@@ -27,7 +28,7 @@ Look at what happens when you measure **`pass^k`**—the probability that the sy
 | `0.95` | 95.0% | 85.7% | 77.4% |
 | `0.99` | 99.0% | 97.0% | 95.1% |
 
-Users experience `pass^k`, not `pass@k` (the probability that *at least one* of `k` attempts succeeds, the metric popularised by the Codex/HumanEval paper). If an automated security triage or deployment assistant works 80% of the time and fails randomly 20% of the time, engineers stop trusting it within a week. Running critical eval cases `k = 3` or `k = 5` times exposes flakiness immediately before it ships.
+Users experience `pass^k`, not `pass@k` (the probability that *at least one* of `k` attempts succeeds, the metric popularised by the Codex/HumanEval paper). If an automated security triage or deployment assistant works 80% of the time and fails randomly 20% of the time, engineers quickly stop trusting it. Running critical eval cases `k = 3` or `k = 5` times exposes flakiness immediately before it ships.
 
 ## The Three Tiers of Graders
 
@@ -54,7 +55,7 @@ Reserve LLM judges strictly for subjective qualities—clarity, tone, completene
 - **Calibrate the judge against human labels** (30–50 hand-graded examples). If the judge agrees with your engineers less than 85% of the time, tighten the rubric before trusting its scores.
 
 > [!WARNING]
-> Never use the exact same prompt and model being tested to grade its own open-ended prose without human calibration. Self-preference bias is well documented: LLM judges tend to rate their own outputs above equivalent answers from other models (Panickssery et al., 2024; Zheng et al., 2023).
+> Never use the exact same prompt and model being tested to grade its own open-ended prose without human calibration. Self-preference bias has been measured: LLM judges tend to rate their own outputs above answers that human annotators judge equally good (Panickssery et al., 2024). Zheng et al. (2023) named this "self-enhancement bias" but could not confirm it with their data.
 
 ## Structuring an Eval Dataset That Actually Catches Regressions
 

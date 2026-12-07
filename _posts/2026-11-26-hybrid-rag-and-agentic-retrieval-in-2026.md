@@ -5,6 +5,7 @@ date: 2026-11-26 09:00:00 +0530
 tags: [AI Engineering, RAG, Search, Architecture, Security]
 description: "Why basic vector-only chunking fails on technical documentation and code, and how hybrid BM25 + dense retrieval, cross-encoder reranking, ACL filtering, and agentic retrieval fix it."
 excerpt: "Why basic vector-only chunking fails on technical documentation and code, and how hybrid BM25 + dense retrieval, cross-encoder reranking, ACL filtering, and agentic retrieval fix it."
+last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 
 If you built a classic Retrieval-Augmented Generation (RAG) pipeline—split PDFs into 500-token chunks, embed them into a vector database, fetch the top 5 nearest neighbors, and stuff them into a prompt—you have probably seen how quickly it breaks on real technical questions.
@@ -104,14 +105,14 @@ Never rely on prompt instructions ("do not mention HR data"), and avoid post-fil
 
 ## Step 4: Agentic Retrieval for Multi-Hop Queries
 
-Single-shot RAG assumes one user prompt maps cleanly to one search query. For complex engineering questions, **agentic retrieval** gives the model explicit search tools (`search_docs`, `grep_code`, `read_document`, `list_files`) and lets it run 2 to 4 bounded lookup iterations:
+Single-shot RAG assumes one user prompt maps cleanly to one search query. For complex engineering questions, **agentic retrieval** gives the model explicit search tools (`search_docs`, `grep_code`, `read_document`, `list_files`) and lets it run a few bounded lookup iterations:
 
 1. Reformulate the user's question into targeted lexical and semantic queries.
 2. Inspect returned snippets and notice what is missing (e.g., a referenced RFC or config file).
 3. Fetch the exact referenced section directly instead of guessing.
 4. Synthesize an answer with inline citations pointing to exact document paths and section anchors.
 
-For simple FAQ lookups, single-shot hybrid RAG is faster and cheaper. For codebase Q&A, architecture reviews, and incident investigation, bounded agentic retrieval (capped at 3–4 tool turns) usually beats single-shot RAG, at the cost of extra latency and tokens.
+For simple FAQ lookups, single-shot hybrid RAG is faster and cheaper. For codebase Q&A, architecture reviews, and incident investigation, bounded agentic retrieval (capped at a few tool turns) usually beats single-shot RAG, at the cost of extra latency and tokens.
 
 ## Measure Retrieval Separately from Generation
 

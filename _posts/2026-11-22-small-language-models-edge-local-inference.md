@@ -3,13 +3,14 @@ layout: post
 title: "Small Language Models and Local Inference: When On-Device Beats the Cloud API"
 date: 2026-11-22 09:00:00 +0530
 tags: [AI Engineering, Small Language Models, Edge AI, Privacy, Infrastructure]
-description: "Why compact 1B-14B open-weights models are replacing cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
-excerpt: "Why compact 1B-14B open-weights models are replacing cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
+description: "Why compact 1B-14B open-weights models can replace cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
+excerpt: "Why compact 1B-14B open-weights models can replace cloud APIs for privacy-sensitive, offline, and ultra-low-latency workloads—and how to deploy and secure them properly."
+last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 
 For a long time, running an LLM locally felt like a novelty: slow token generation, weak instruction following, and frequent hallucinations compared to frontier cloud APIs.
 
-That gap has narrowed dramatically for narrow, well-defined tasks. Modern **Small Language Models (SLMs)** in the 1B to 14B parameter range—trained on heavily curated synthetic data and distilled from frontier reasoning teachers—run at interactive speeds on consumer laptops and modest single-GPU nodes, and the smaller 1B–3B models run on mobile NPUs. For classification, structured extraction, PII redaction, log triage, and autocomplete, a well-chosen 7B or 8B quantized model often matches cloud models while eliminating network round-trips and third-party data egress altogether.
+That gap has narrowed dramatically for narrow, well-defined tasks. Modern **Small Language Models (SLMs)** in the 1B to 14B parameter range—trained on heavily curated synthetic data and distilled from frontier reasoning teachers—run at interactive speeds on consumer laptops and modest single-GPU nodes, and the smaller 1B–3B models run on mobile NPUs. For classification, structured extraction, PII redaction, log triage, and autocomplete, a well-chosen 7B or 8B quantized model can match cloud models on these narrow tasks while eliminating network round-trips and third-party data egress altogether.
 
 ## When Local or Edge Inference Actually Wins
 
@@ -31,7 +32,7 @@ Running a 7B model in FP16 takes roughly 14 GB of VRAM just for weights, before 
 | --- | --- | --- |
 | `BF16` / `FP16` | ~16 GB | Baseline quality; highest memory footprint. |
 | `Q8_0` / `INT8` | ~8.5 GB | Virtually indistinguishable from FP16 on almost all tasks. |
-| `Q4_K_M` / `AWQ 4-bit` | ~4.8 GB | Sweet spot for laptops and edge GPUs; minor degradation on tight reasoning. |
+| `Q4_K_M` / `AWQ 4-bit` | ~4.9 GB (`Q4_K_M`); ~5.7 GB (`AWQ`, embeddings kept at 16-bit) | Sweet spot for laptops and edge GPUs; minor degradation on tight reasoning. |
 | `Q2_K` / `2-bit` | ~3.0 GB | Severe quality drop on structured JSON and code; avoid in production. |
 
 Never pick a quantization level based on general benchmarks alone. Quantization hits **structured JSON compliance**, **tool-call syntax**, and **code accuracy** harder than conversational prose. Always evaluate `Q8_0` vs `Q4_K_M` directly on your own golden dataset before choosing.

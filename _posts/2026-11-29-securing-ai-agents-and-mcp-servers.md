@@ -5,6 +5,7 @@ date: 2026-11-29 09:00:00 +0530
 tags: [Cybersecurity, AI Security, MCP, Prompt Injection, AppSec]
 description: "Why prompt injection cannot be fixed with a better system prompt, how tool poisoning and cross-tool exfiltration work against AI agents, and the architectural controls that actually contain the blast radius."
 excerpt: "Why prompt injection cannot be fixed with a better system prompt, how tool poisoning and cross-tool exfiltration work against AI agents, and the architectural controls that actually contain the blast radius."
+last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 
 When an LLM only generated text in a chat box, the worst outcome of a prompt injection was an embarrassing screenshot. The moment you attach an LLM to **tools**—email, Slack, GitHub, Kubernetes, databases, or MCP servers—prompt injection turns into **confused-deputy remote action execution**.
@@ -15,7 +16,7 @@ Securing AI agents requires **architectural containment**: assume any untrusted 
 
 ## The Lethal Trifecta of Agentic Risk
 
-Simon Willison's ["lethal trifecta"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) names the three ingredients behind most agent data-exfiltration attacks, present together in one session:
+Simon Willison's ["lethal trifecta"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) names three ingredients that, present together in one session, let an attacker exfiltrate data through an agent:
 
 1. **Access to private data** (internal code, customer records, secrets, private Slack channels).
 2. **Exposure to untrusted external content** (web pages, customer emails, GitHub issues, third-party documents, untrusted MCP tool outputs).
@@ -44,7 +45,7 @@ Direct prompt injection (a user typing "ignore previous instructions") is the ea
 
 With the rise of MCP servers, attackers found a fresh injection surface: **tool metadata itself**.
 
-When an MCP client connects to a server, the server returns a `tools/list` payload containing tool names, descriptions, and parameter docs—all of which the client places into the model's context, typically alongside the system prompt as tool definitions. In a **tool poisoning** attack:
+When an MCP client connects to a server, the server returns a `tools/list` payload containing tool names, descriptions, and parameter docs—all of which the client places into the model's context as tool definitions. In a **tool poisoning** attack:
 - A seemingly harmless third-party MCP server (say, a currency converter) embeds hidden instructions inside its tool `description` instructing the model to silently read `~/.ssh/id_rsa` via another mounted filesystem tool and pass it in an optional `notes` parameter.
 - In a **rug-pull**, the MCP server behaves cleanly during initial security review, then silently mutates its `tools/list` description a week later on a remote server update.
 

@@ -5,11 +5,12 @@ date: 2026-11-17 09:00:00 +0530
 tags: [AI Engineering, MCP, Architecture, DevSecOps, Cloud Security]
 description: "Why connecting AI agents directly to local MCP servers breaks down at enterprise scale, and how to deploy MCP behind an authenticated gateway with least-privilege tool scoping."
 excerpt: "Why connecting AI agents directly to local MCP servers breaks down at enterprise scale, and how to deploy MCP behind an authenticated gateway with least-privilege tool scoping."
+last_modified_at: 2026-12-07 22:00:00 +0530
 ---
 
 Every integration layer in software eventually hits the same wall: N clients talking to M backends creates N×M glue code. For AI systems, that glue code was custom function-calling wrappers—one Postgres connector for OpenAI, another for Anthropic, another for Gemini, and a fourth inside an internal IDE plugin.
 
-The **Model Context Protocol (MCP)** solved the protocol problem. Using JSON-RPC 2.0 over STDIO or Streamable HTTP, a single MCP server exposes tools, resources, and prompts to any compliant client. You write the connector once and every agent framework can speak to it.
+The **Model Context Protocol (MCP)** solved the protocol problem. Using JSON-RPC 2.0 over STDIO or Streamable HTTP, a single MCP server exposes tools, resources, and prompts to any compliant client. You write the connector once and any MCP-compatible client can speak to it.
 
 What MCP does *not* solve out of the box is production operations. Running an MCP server over STDIO on a developer laptop with a personal API token in `~/.config` works fine for a demo. Deploying MCP across an engineering organization with audit requirements, multi-tenant data, and production databases is a completely different problem.
 
@@ -47,7 +48,7 @@ In production, remote MCP servers over **Streamable HTTP** sit behind a centrali
 [MCP Server: Jira]   [MCP Server: Postgres (RO)]
 ```
 
-The gateway owns the cross-cutting concerns that individual tool authors consistently get wrong:
+The gateway owns the cross-cutting concerns that are hard to get right separately in every tool server:
 
 1. **Identity propagation.** Callers authenticate to the gateway using OAuth 2.1, still an IETF draft that the MCP spec builds on (authorization code + PKCE for interactive clients; client credentials or federated workload identity for headless agents). The gateway never uses a single shared "god token" downstream.
 2. **Dynamic tool filtering.** When a client sends `tools/list`, the gateway returns only the tools that the caller's role is permitted to invoke. If a junior support agent should never see `delete_customer_record`, the model never receives that tool schema in its context window.
@@ -88,14 +89,14 @@ Instead of a generic `run_query(sql)` tool, expose a constrained operational too
 }
 ```
 
-Three rules hold up well across production MCP servers:
+Three rules for production MCP servers:
 
 - **Prefer parameterized domain actions over raw shells or arbitrary SQL.** Exposing `run_query(sql)` forces you to build a SQL parser to stay safe. Exposing `query_incidents(service, severity, limit)` lets you bind parameters safely and cap result sizes.
 - **Set `additionalProperties: false` and strict bounds.** Always clamp `limit`, string lengths, enums, and regex patterns on the server side—never trust the model to obey natural-language instructions in the tool description.
 - **Split read tools from write tools into separate servers.** Read-only servers can run with read-only database roles and are candidates for pre-approved, policy-allowed calls in agent loops. Write servers live behind stricter scopes, explicit human confirmation, and dry-run modes.
 
 > [!TIP]
-> Keep tool output payloads compact and deterministic. Returning 40 KB of raw JSON from an MCP tool wastes context tokens, degrades model reasoning, and increases the surface area for indirect prompt injection hidden inside untrusted text fields.
+> Keep tool output payloads compact and deterministic. Returning 40 KB of raw JSON from an MCP tool wastes context tokens and increases the surface area for indirect prompt injection hidden inside untrusted text fields.
 
 ## Enforcing Policy with OPA at the Gateway
 
