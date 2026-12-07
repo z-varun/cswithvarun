@@ -4,6 +4,8 @@ title: "Hardening a Static Site on Cloudflare Pages: What It Actually Took"
 date: 2026-11-22 10:00:00 +0530
 tags: [Cloudflare, Content Security Policy, HSTS, Web Security, DevSecOps]
 description: "A strict CSP with no unsafe-inline, HSTS that covers the redirect, security.txt, DNS hygiene and the account itself: how I hardened this site, with the config."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/hardening-static-site"
+quiz_title: "Hardening a static site"
 last_modified_at: 2026-12-08 09:00:00 +0530
 ---
 

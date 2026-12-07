@@ -4,6 +4,8 @@ title: "Retiring a Domain Without Leaving It Dangling"
 date: 2026-11-22 11:00:00 +0530
 tags: [Dangling DNS, DNS, GitHub Pages, Cloudflare, DevSecOps]
 description: "I retired my old portfolio site and almost repeated my own dangling-DNS incident. The safe order for shutting down a site, and the checklist I use now."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/retiring-a-domain"
+quiz_title: "Retiring a domain safely"
 last_modified_at: 2026-12-08 09:00:00 +0530
 series: dns
 ---

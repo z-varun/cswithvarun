@@ -5,6 +5,8 @@ date: 2026-11-18 09:00:00 +0530
 tags: [AI Engineering, Agents, Distributed Systems, SRE, Architecture]
 description: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
 excerpt: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/durable-agents"
+quiz_title: "Building durable AI agents"
 last_modified_at: 2026-12-08 09:00:00 +0530
 ---
 

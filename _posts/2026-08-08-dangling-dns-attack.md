@@ -6,6 +6,8 @@ categories: [Security, DNS, DevOps]
 tags: [DNS Takeover, Dangling DNS, GitHub Pages, Cloudflare Pages, Google Search Console]
 description: "How an abandoned GitHub Pages DNS record allowed an attacker to serve content from my domain and verify ownership in Google Search Console."
 excerpt: "How an abandoned GitHub Pages DNS record allowed an attacker to serve content from my domain and verify ownership in Google Search Console."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/dangling-dns-takeover"
+quiz_title: "How a dangling DNS record was exploited"
 last_modified_at: 2026-12-08 09:00:00 +0530
 series: dns
 ---
