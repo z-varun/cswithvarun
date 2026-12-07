@@ -100,6 +100,27 @@ layout: default
         {{ post_body }}
     </div>
 
+{%- comment -%}
+  "Test yourself": a post can name its quiz with quiz_url (an https address on
+  quiz.cswithvarun.com) and, optionally, quiz_title. Any other address shows nothing.
+{%- endcomment -%}
+{%- assign quiz_origin = page.quiz_url | slice: 0, 29 -%}
+{%- if quiz_origin == "https://quiz.cswithvarun.com/" %}
+    <aside class="quiz-cta post-quiz" aria-labelledby="post-quiz-heading" data-pagefind-ignore="all">
+        <div class="quiz-cta-icon" aria-hidden="true">{% include icon.html name="graduation-cap" %}</div>
+        <div class="quiz-cta-text">
+            <h2 class="quiz-cta-title" id="post-quiz-heading">Test yourself</h2>
+            {%- if page.quiz_title %}
+            <p class="post-quiz-name">{{ page.quiz_title | escape }}</p>
+            {%- endif %}
+            <p>Ten questions on this post. Every answer comes with an explanation.</p>
+        </div>
+        <a href="{{ page.quiz_url | escape }}" class="btn btn-primary quiz-cta-btn">
+            Start the quiz {% include icon.html name="arrow-right" %}
+        </a>
+    </aside>
+{%- endif %}
+
     <footer class="post-footer" data-pagefind-ignore="all">
         <p class="post-feedback">
             Spotted a mistake, or have a question? Email me at

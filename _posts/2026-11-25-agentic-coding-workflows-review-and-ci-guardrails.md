@@ -5,6 +5,8 @@ date: 2026-11-25 09:00:00 +0530
 tags: [AI Engineering, DevSecOps, Coding Agents, CI/CD, Security]
 description: "How engineering and security teams adopt autonomous coding agents safely—using ephemeral sandboxes, repository instruction files, stricter CI gates, and human review protocols."
 excerpt: "How engineering and security teams adopt autonomous coding agents safely—using ephemeral sandboxes, repository instruction files, stricter CI gates, and human review protocols."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/agentic-coding-teams"
+quiz_title: "Agentic coding in engineering teams"
 ---
 
 Coding assistance has crossed a clear inflection point. Inline autocomplete helped developers type faster. **Agentic coding workflows**—agents that read entire repositories, run test suites, edit ten files, open pull requests, and respond to CI failures—change the throughput of software delivery itself.

@@ -249,6 +249,22 @@
 }
 
 /* ==========================================
+   "Test yourself": a link to the post's quiz (quiz_url), after the content.
+   The card itself is .quiz-cta in components.css, shared with the home page.
+   ========================================== */
+
+.post-quiz {
+  max-width: none;
+  margin: 0;
+}
+
+.quiz-cta-text .post-quiz-name {
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==========================================
    Post footer
    ========================================== */
 
@@ -646,7 +662,7 @@
   .post::before {
     content: '';
     grid-column: 1;
-    grid-row: 1 / 4;
+    grid-row: 1 / 5;
     align-self: stretch;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -668,15 +684,20 @@
     margin-inline: var(--post-card-pad);
   }
 
-  .post > .post-footer {
+  .post > .post-quiz {
     grid-row: 3;
+    margin: 0 var(--post-card-pad);
+  }
+
+  .post > .post-footer {
+    grid-row: 4;
     margin: var(--spacing-2xl) var(--post-card-pad) var(--post-card-pad);
   }
 
   /* The sidebar is a card of its own, in the same style as the article's */
   .post > .post-sidebar {
     grid-column: 2;
-    grid-row: 1 / 4; /* starts level with the article card */
+    grid-row: 1 / 5; /* starts level with the article card */
     position: sticky;
     top: 7rem; /* clears the sticky navbar */
     max-height: calc(100vh - 9rem);

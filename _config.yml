@@ -131,6 +131,7 @@ include:
 # Exclude from processing
 exclude:
   - README.md
+  - HANDOFF.md
   - scripts
   - LICENSE
   - Gemfile

@@ -271,66 +271,6 @@
   margin-top: var(--spacing-2xl);
 }
 
-/* Quiz call-out at the end of the blog band */
-.quiz-cta {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-lg);
-  max-width: 900px;
-  margin: var(--spacing-3xl) auto 0;
-  padding: var(--spacing-xl);
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-lg);
-}
-
-.quiz-cta-icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: var(--border-radius-full);
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  font-size: 1.5rem;
-}
-
-.quiz-cta-text {
-  flex: 1;
-}
-
-.quiz-cta-title {
-  font-size: var(--font-size-xl);
-  margin-bottom: var(--spacing-xs);
-}
-
-.quiz-cta-text p {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.quiz-cta-btn {
-  flex-shrink: 0;
-}
-
-.quiz-cta-btn .icon {
-  transition: transform var(--transition-base);
-}
-
-.quiz-cta-btn:hover .icon {
-  transform: translateX(4px);
-}
-
-@media (width <= 768px) {
-  .quiz-cta {
-    flex-direction: column;
-    text-align: center;
-    padding: var(--spacing-xl) var(--spacing-lg);
-  }
-}
-
 /* The page ends with the tinted "Latest from the Blog" band and the footer is the same tint,
    so the footer's usual top margin would show a strip of page background between them. */
 .main-content + .site-footer {

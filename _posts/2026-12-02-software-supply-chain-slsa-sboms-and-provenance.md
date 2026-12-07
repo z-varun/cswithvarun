@@ -5,6 +5,8 @@ date: 2026-12-02 09:00:00 +0530
 tags: [Cybersecurity, Supply Chain, DevSecOps, CI/CD, Kubernetes]
 description: "Moving beyond checkbox SBOMs: how to enforce SLSA Build Level 2 provenance (Level 3 with an isolated reusable build workflow), keyless Cosign artifact signing, pinned CI actions, and Kubernetes admission verification end to end."
 excerpt: "Moving beyond checkbox SBOMs: how to enforce SLSA Build Level 2 provenance (Level 3 with an isolated reusable build workflow), keyless Cosign artifact signing, pinned CI actions, and Kubernetes admission verification end to end."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/supply-chain-hardening"
+quiz_title: "Supply chain hardening: provenance, signed artifacts and SBOMs"
 ---
 
 Modern attackers rarely waste time hunting for a remote zero-day in your hardened public API when they can compromise a single CI/CD action, hijack an unpinned transitive npm or PyPI dependency, or push a tampered container image into your registry.

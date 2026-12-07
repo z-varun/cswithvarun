@@ -5,6 +5,8 @@ date: 2026-11-27 09:00:00 +0530
 tags: [Cybersecurity, Post-Quantum Cryptography, TLS, Cloud Security, DevSecOps]
 description: "Why post-quantum migration is an operational engineering project right now, not a 2035 problem: building a cryptographic inventory, deploying hybrid ML-KEM TLS, and designing for crypto-agility."
 excerpt: "Why post-quantum migration is an operational engineering project right now, not a 2035 problem: building a cryptographic inventory, deploying hybrid ML-KEM TLS, and designing for crypto-agility."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/post-quantum-migration"
+quiz_title: "Post-quantum cryptography migration"
 ---
 
 For a decade, post-quantum cryptography (PQC) lived in research papers and conference keynotes. That changed once NIST finalized **FIPS 203 (ML-KEM)** for key encapsulation, **FIPS 204 (ML-DSA)** for digital signatures, and **FIPS 205 (SLH-DSA)** for stateless hash-based signatures—and governments and enterprise procurement frameworks began attaching hard deprecation dates to RSA and ECC.
