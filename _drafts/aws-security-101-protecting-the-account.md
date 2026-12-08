@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "AWS cloud security 101: Protecting the Account"
+title: "AWS Cloud Security 101: Protecting the Account"
 tags: [AWS, AWS Cloud Security 101, Cloud Security, MFA, AWS Organizations]
 description: "The first things to secure in an AWS account: the root user and why it is reserved for a short list of tasks, MFA for every person who signs in, account contacts, and what AWS Organizations and service control policies are (and what they are not)."
 excerpt: "The first things to secure in an AWS account: the root user and why it is reserved for a short list of tasks, MFA for every person who signs in, account contacts, and what AWS Organizations and service control policies are (and what they are not)."
 series: aws-security-101
 ---
 
-*Previously in this series: AWS cloud security 101: The Shared Responsibility Model, on what AWS secures and what stays with the customer.*
+*Previously in this series: AWS Cloud Security 101: The Shared Responsibility Model, on what AWS secures and what stays with the customer.*
 
 Everything else in an AWS account, from servers to buckets to logs, can be changed by whoever controls the account. So the first part of the customer's half of the model is the account itself: who can sign in, how strongly, and what limits apply even to administrators.
 
@@ -111,4 +111,4 @@ For several accounts, two more points apply: an SCP caps what a member account c
 
 **Go deeper:** the free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic covers what counts as MFA and why some factors resist phishing. The [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic (part of a paid plan) has questions on the root account and on separate accounts.
 
-**Next in this series:** *AWS cloud security 101: VPCs, Security Groups and Network ACLs*, on the network controls that decide which traffic reaches a server.
+**Next in this series:** *AWS Cloud Security 101: VPCs, Security Groups and Network ACLs*, on the network controls that decide which traffic reaches a server.

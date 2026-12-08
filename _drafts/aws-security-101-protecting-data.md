@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "AWS cloud security 101: Protecting Data at Rest and in Transit"
+title: "AWS Cloud Security 101: Protecting Data at Rest and in Transit"
 tags: [AWS, AWS Cloud Security 101, Cloud Security, Amazon S3, Encryption]
 description: "Encryption at rest and in transit on AWS, what AWS KMS is, how S3 encrypts new objects by default, and why the settings that decide who can read a bucket (Block Public Access and bucket policies) matter more than encryption when a bucket is exposed."
 excerpt: "Encryption at rest and in transit on AWS, what AWS KMS is, how S3 encrypts new objects by default, and why the settings that decide who can read a bucket (Block Public Access and bucket policies) matter more than encryption when a bucket is exposed."
 series: aws-security-101
 ---
 
-*Previously in this series: AWS cloud security 101: VPCs, Security Groups and Network ACLs, on the network filters that decide which traffic reaches a server.*
+*Previously in this series: AWS Cloud Security 101: VPCs, Security Groups and Network ACLs, on the network filters that decide which traffic reaches a server.*
 
 Post 1 left the customer responsible for "managing their data (including encryption options)" even on a managed service such as Amazon S3. This post looks at what that means in practice, using S3 as the example throughout.
 
@@ -123,4 +123,4 @@ Read in plain words: for anyone (`"Principal": "*"`), deny every S3 action (`"s3
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on public buckets and on managing encryption keys, and the [Cryptography](https://quiz.cswithvarun.com/#/cyber-security/cryptography) topic covers encryption itself.
 
-**Next in this series:** *AWS cloud security 101: Logging and Detection*, the last post, on how to see what happened in an account.
+**Next in this series:** *AWS Cloud Security 101: Logging and Detection*, the last post, on how to see what happened in an account.
