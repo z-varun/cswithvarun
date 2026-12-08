@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Penetration Testing 101: What a Pen Test Is, and What Makes It Legal"
+date: 2026-12-08 16:45:00 +0530
 tags: [Cybersecurity, Penetration Testing 101, Penetration Testing, Security Testing, Fundamentals]
 description: "What a penetration test is and what it is for, how it differs from a vulnerability scan, a red team exercise and a bug bounty, and why scope, written permission and rules of engagement come before any testing."
 excerpt: "What a penetration test is and what it is for, how it differs from a vulnerability scan, a red team exercise and a bug bounty, and why scope, written permission and rules of engagement come before any testing."
@@ -137,4 +138,4 @@ The standards agree. SP 800-115 §6.6 recommends that legal advisors "always be 
 
 **Go deeper** (part of a paid plan): the [Vulnerability management and penetration testing](https://quiz.cswithvarun.com/#/cyber-security/vulnerability-management) topic has practice questions on scans, red teams, rules of engagement and scope.
 
-**Next in this series:** *Penetration Testing 101: The Phases, From Planning to Report*, on how a test is organized from the first meeting to the final report.
+**Next in this series:** [*Penetration Testing 101: The Phases, From Planning to Report*](/blog/2026/12/08/pen-testing-101-the-phases/), on how a test is organized from the first meeting to the final report.

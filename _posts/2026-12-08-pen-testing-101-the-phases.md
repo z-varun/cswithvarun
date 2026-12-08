@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Penetration Testing 101: The Phases, From Planning to Report"
+date: 2026-12-08 16:55:00 +0530
 tags: [Cybersecurity, Penetration Testing 101, Penetration Testing, Security Testing, Fundamentals]
 description: "How a penetration test is organized: NIST's four phases (planning, discovery, attack and reporting), the finer seven-part split used by PTES, why the middle phases loop, and why reporting runs from the first day."
 excerpt: "How a penetration test is organized: NIST's four phases (planning, discovery, attack and reporting), the finer seven-part split used by PTES, why the middle phases loop, and why reporting runs from the first day."
 series: pen-testing-101
 ---
 
-*Previously in this series: Penetration Testing 101: What a Pen Test Is, and What Makes It Legal, on what a pen test is for and why scope, written permission and rules of engagement come first.*
+*Previously in this series: [Penetration Testing 101: What a Pen Test Is, and What Makes It Legal](/blog/2026/12/08/pen-testing-101-what-a-pen-test-is/), on what a pen test is for and why scope, written permission and rules of engagement come first.*
 
 A penetration test is not one long attempt to break in. It is a project with stages: an agreement, a period of learning about the target, a period of confirming what was found, and a report. Each stage has its own purpose and its own limits.
 
@@ -123,4 +124,4 @@ SP 800-53's "pretest analysis based on full knowledge of the system" is also a r
 
 **Go deeper** (part of a paid plan): the [Vulnerability management and penetration testing](https://quiz.cswithvarun.com/#/cyber-security/vulnerability-management) topic has practice questions on the phases and on what to do when a test turns up something unexpected.
 
-**Next in this series:** *Penetration Testing 101: Reconnaissance and Enumeration*, on what the discovery phase learns about a target, and what "passive" really means.
+**Next in this series:** [*Penetration Testing 101: Reconnaissance and Enumeration*](/blog/2026/12/08/pen-testing-101-reconnaissance-and-enumeration/), on what the discovery phase learns about a target, and what "passive" really means.

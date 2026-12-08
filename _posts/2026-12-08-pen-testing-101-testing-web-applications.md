@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Penetration Testing 101: Testing a Web Application"
+date: 2026-12-08 17:15:00 +0530
 tags: [Cybersecurity, Penetration Testing 101, Penetration Testing, Web Security, Fundamentals]
 description: "How testers approach a web application: the OWASP Web Security Testing Guide's categories, the common classes of weakness they look for (access control, authentication and sessions, input handling, configuration, cryptography and business logic), and why neither a scanner nor the OWASP Top 10 is a complete test."
 excerpt: "How testers approach a web application: the OWASP Web Security Testing Guide's categories, the common classes of weakness they look for (access control, authentication and sessions, input handling, configuration, cryptography and business logic), and why neither a scanner nor the OWASP Top 10 is a complete test."
 series: pen-testing-101
 ---
 
-*Previously in this series: Penetration Testing 101: Reconnaissance and Enumeration, on what a test learns about its target first, what "passive" means, and why systems found outside the scope are reported, not tested.*
+*Previously in this series: [Penetration Testing 101: Reconnaissance and Enumeration](/blog/2026/12/08/pen-testing-101-reconnaissance-and-enumeration/), on what a test learns about its target first, what "passive" means, and why systems found outside the scope are reported, not tested.*
 
 Much of what an organization exposes to the internet is web applications: a sign-in page, an account area, an API behind a mobile app. Testing one works differently from testing a network.
 
@@ -117,4 +118,4 @@ A header that is missing is a finding to weigh, not proof of a flaw: whether it 
 
 **Go deeper** (part of a paid plan): the [Web application security](https://quiz.cswithvarun.com/#/cyber-security/web-security) topic has practice questions on the defenses behind each of these classes. The free quiz [Hardening a static site](https://quiz.cswithvarun.com/#/blog/hardening-static-site) covers security headers on a real site.
 
-**Next in this series:** *Penetration Testing 101: Writing a Report That Gets Things Fixed*, the last post, on how findings become fixes.
+**Next in this series:** [*Penetration Testing 101: Writing a Report That Gets Things Fixed*](/blog/2026/12/08/pen-testing-101-writing-the-report/), the last post, on how findings become fixes.

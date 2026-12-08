@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Penetration Testing 101: Writing a Report That Gets Things Fixed"
+date: 2026-12-08 17:25:00 +0530
 tags: [Cybersecurity, Penetration Testing 101, Penetration Testing, Vulnerability Management, Fundamentals]
 description: "How a penetration test report turns findings into fixes: an executive summary for decision-makers, technical findings an engineer can reproduce and resolve, severity versus risk (and what a CVSS score does and does not say), root causes, limitations, and retesting."
 excerpt: "How a penetration test report turns findings into fixes: an executive summary for decision-makers, technical findings an engineer can reproduce and resolve, severity versus risk (and what a CVSS score does and does not say), root causes, limitations, and retesting."
 series: pen-testing-101
 ---
 
-*Previously in this series: Penetration Testing 101: Testing a Web Application, on the classes of weakness testers look for in a web application, and why neither a scanner nor the OWASP Top 10 is a complete test.*
+*Previously in this series: [Penetration Testing 101: Testing a Web Application](/blog/2026/12/08/pen-testing-101-testing-web-applications/), on the classes of weakness testers look for in a web application, and why neither a scanner nor the OWASP Top 10 is a complete test.*
 
 A penetration test ends with a document. Everything the testers did, in every phase covered in this series, reaches the client through that report, and the report decides whether anything gets fixed.
 

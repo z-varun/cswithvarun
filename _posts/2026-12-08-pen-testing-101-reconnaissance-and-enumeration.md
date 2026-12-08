@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Penetration Testing 101: Reconnaissance and Enumeration"
+date: 2026-12-08 17:05:00 +0530
 tags: [Cybersecurity, Penetration Testing 101, Penetration Testing, Reconnaissance, Fundamentals]
 description: "Why a penetration test starts by learning about its target: what reconnaissance collects, what 'passive' and 'active' mean (and why sources disagree), how enumeration turns a list of hosts into a list of services, and how scope limits every step."
 excerpt: "Why a penetration test starts by learning about its target: what reconnaissance collects, what 'passive' and 'active' mean (and why sources disagree), how enumeration turns a list of hosts into a list of services, and how scope limits every step."
 series: pen-testing-101
 ---
 
-*Previously in this series: Penetration Testing 101: The Phases, From Planning to Report, on NIST's four phases, the seven sections of PTES, and why reporting runs from the first day.*
+*Previously in this series: [Penetration Testing 101: The Phases, From Planning to Report](/blog/2026/12/08/pen-testing-101-the-phases/), on NIST's four phases, the seven sections of PTES, and why reporting runs from the first day.*
 
 Testers can't confirm a weakness in a system they don't know exists. So once planning is done, a penetration test starts by learning about its target: which names and addresses it uses, what services it offers, and what it says about itself in public.
 
@@ -102,4 +103,4 @@ The exercise is about your own exposure, so use a domain you own.
 
 **Go deeper** (part of a paid plan): the [Vulnerability management and penetration testing](https://quiz.cswithvarun.com/#/cyber-security/vulnerability-management) topic includes passive reconnaissance, and the story [From phishing email to breach](https://quiz.cswithvarun.com/#/story/phishing-breach) opens with an attacker's reconnaissance, done without anyone's permission, for contrast with a tester's. The free quiz [How a dangling DNS record was exploited](https://quiz.cswithvarun.com/#/blog/dangling-dns-takeover) shows what public DNS records can expose.
 
-**Next in this series:** *Penetration Testing 101: Testing a Web Application*, on the classes of weakness testers look for in a web application, and why neither a scanner nor the OWASP Top 10 is a complete test.
+**Next in this series:** [*Penetration Testing 101: Testing a Web Application*](/blog/2026/12/08/pen-testing-101-testing-web-applications/), on the classes of weakness testers look for in a web application, and why neither a scanner nor the OWASP Top 10 is a complete test.
