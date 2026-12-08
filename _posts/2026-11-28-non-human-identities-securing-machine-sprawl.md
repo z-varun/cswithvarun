@@ -64,7 +64,7 @@ Apply the exact same pattern everywhere workloads run:
 
 ## Step 2: Enforce Mandatory Ownership and Lifecycle Metadata
 
-Treat every NHI like a managed infrastructure resource declared in Terraform—never clicked into existence in a console without metadata. Enforce mandatory tags via SCPs, GCP Org Policies, or Terraform OPA checks:
+Treat every NHI like a managed infrastructure resource declared in Terraform—never clicked into existence in a console without metadata. Enforce mandatory tags with Terraform OPA checks; SCPs and GCP Org Policies can help enforce tagging:
 
 ```rego
 package terraform.nhi

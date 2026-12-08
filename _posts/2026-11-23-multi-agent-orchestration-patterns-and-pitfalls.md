@@ -17,7 +17,7 @@ Multi-agent architectures *do* solve real engineering problems—but only when y
 A single well-scoped agent with clean tools and structured compaction is often a better starting point than a multi-agent mesh. You should introduce multiple agents only when one of four concrete limits appears:
 
 1. **Context pollution.** A deep codebase search or log investigation can pull tens of thousands of tokens of intermediate noise into the context, which can degrade the main agent's decision-making. Splitting out a read-only researcher subagent keeps the parent window clean.
-2. **Tool overload.** Once a single agent holds more than roughly 20 tools (OpenAI's own soft guideline), tool selection gets less reliable and tool schemas eat thousands of tokens on every turn.
+2. **Tool overload.** Once a single agent holds more than roughly 20 tools (OpenAI's own soft guideline), tool selection can get less reliable, and the tool definitions are sent, and billed, on every turn.
 3. **Security / privilege boundaries.** An agent ingesting untrusted external input (emails, PR comments, web pages) should *never* hold write tools or production credentials. Splitting an untrusted **Reader** from a privileged **Executor** enforces least privilege.
 4. **True parallelism.** Reviewing 12 microservices or running independent security, performance, and API-compatibility checks in parallel can cut wall-clock time considerably.
 

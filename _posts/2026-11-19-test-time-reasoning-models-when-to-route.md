@@ -18,7 +18,7 @@ A costly mistake is treating a reasoning model as a drop-in replacement for ever
 
 Reasoning models bill differently in practice than standard models, even when the per-token list price looks similar:
 
-1. **Hidden thinking tokens are still output tokens.** A short 150-token JSON response might be preceded by 2,500 reasoning tokens. You pay for all 2,650 output tokens, and output tokens are typically 3× to 8× more expensive than input tokens.
+1. **Hidden thinking tokens are still output tokens.** A short 150-token JSON response might be preceded by 2,500 reasoning tokens. You pay for all 2,650 output tokens, and output tokens are often several times more expensive than input tokens.
 2. **Time-to-first-token (TTFT) spikes.** If you hide the reasoning, the user sees nothing until the model finishes thinking; streaming only the final answer does not help. Most APIs can stream thinking summaries, which you can surface as progress.
 3. **High variance in latency.** A simple prompt might finish in 1.2 seconds; a slightly ambiguous prompt can trigger a 25-second thinking chain. That tail latency can break synchronous web request timeouts unless you design for it.
 

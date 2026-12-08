@@ -92,9 +92,9 @@ When a single narrowly scoped prompt runs millions of times a month—for exampl
 
 **Model distillation** turns your expensive frontier model into a teacher rather than a permanent runtime dependency:
 
-1. Collect 5,000 to 20,000 diverse, real production inputs (scrubbed of PII).
+1. Collect a set of diverse, real production inputs (scrubbed of PII): for instance, 5,000 to 20,000 of them.
 2. Generate high-quality labeled outputs using your best reasoning model and filter them with deterministic validators plus spot human review.
-3. Fine-tune a compact 3B–14B open-weights model (or a provider's mini tier) on that curated dataset.
+3. Fine-tune a compact open-weights model, for example one in the 3B–14B range (or a provider's mini tier), on that curated dataset.
 4. Benchmark the distilled model against your golden eval set (`accuracy`, `latency`, `cost per 1M calls`) before shifting traffic via a canary rollout.
 
 On focused classification and extraction tasks, a distilled small model can come close to frontier accuracy at **a fraction of the cost and latency**; measure it on your own eval set.
