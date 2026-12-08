@@ -52,7 +52,7 @@ The first is the bucket policy. The page on [bucket policies](https://docs.aws.a
 
 The second is S3 Block Public Access. The page on [blocking public access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) explains how it fits with policies: "By default, new buckets, access points, and objects don't allow public access. However, users can modify bucket policies, access point policies, or object permissions to allow public access. S3 Block Public Access settings override these policies and permissions so that you can limit public access to these resources."
 
-The settings can be applied at several levels: "organization level (using AWS Organizations), account level, and bucket and access point level." When levels disagree, the stricter wins: "Amazon S3 applies the most restrictive combination of the access point, bucket, and account settings."
+The settings can be applied to a whole account or to individual buckets and access points. When levels disagree, the stricter wins: "Amazon S3 applies the most restrictive combination of the access point, bucket, and account settings."
 
 AWS's recommendation is in the page's "Important" box: "we recommend that you turn on all four settings for block public access for your account."
 

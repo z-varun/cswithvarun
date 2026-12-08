@@ -70,11 +70,11 @@ Two points about SCPs are often misread.
 
 **It doesn't apply everywhere.** "SCPs don't affect users or roles in the management account. They affect only the member accounts in your organization." The management account, the one that created the organization, is outside their reach. Inside a member account, though, they reach further than ordinary policies: "An SCP restricts permissions for IAM users and roles in member accounts, including the member account's root user." That is the exception mentioned earlier: in a member account, even the root user is capped.
 
-How an SCP is written, and how it combines with other policies, belongs to AWS IAM 101. Organizations can also manage root access for member accounts centrally, which is described on the root user page.
+How an SCP is written, and how it combines with other policies, belongs to AWS IAM 101.
 
 ## Account Contacts
 
-AWS sometimes needs to reach an account's owners about billing, operations or security. Besides the root user's email address, an account can have alternate contacts. The AWS Account Management Reference Guide's page on [alternate contacts](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-alternate.html) says this "allows AWS to contact up to three alternate contacts associated with the account": a "Billing contact", an "Operations contact" and a "Security contact".
+AWS sometimes needs to reach an account's owners about billing, operations or security. Besides the root user's email address, an account can have alternate contacts. The AWS Account Management Reference Guide's page on [alternate contacts](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-alternate.html) describes three kinds: a "Billing contact", an "Operations contact" and a "Security contact".
 
 They don't need to be individuals: "An alternate contact doesn't have to be a specific person. You could instead add an email distribution list if you have a team that manages billing, operations and security related issues." The Framework asks for both kinds to be kept current: "Update both the primary contact information used for account recovery and the alternate contacts used for security notifications."
 
