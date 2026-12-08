@@ -120,7 +120,7 @@ example.com.		263	IN	A	192.0.2.11
 ```
 
 - `status: NOERROR` means the name exists and the query succeeded; a name that doesn't exist gives `NXDOMAIN`.
-- In `flags`, `rd` is "recursion desired" (the stub asked the resolver to do the work) and `ra` is "recursion available" (the resolver agreed).
+- In `flags`, `rd` is "recursion desired" (the stub asked the resolver to do the work) and `ra` is "recursion available" (the server answering supports recursive queries; [RFC 1035 §4.1.1](https://www.rfc-editor.org/rfc/rfc1035.html#section-4.1.1)).
 - Each answer line is the name, the TTL in seconds, the class `IN` (internet), the type and the data. This name had two A records.
 - `SERVER` is the recursive resolver that answered.
 

@@ -81,7 +81,7 @@ Two details are easy to get wrong:
 Firewalls often allow or block traffic by port, and that is useful, but it has limits. A rule that blocks a port stops traffic reaching that port; it does not stop the program, which may listen elsewhere. [RFC 7605 §8](https://www.rfc-editor.org/rfc/rfc7605.html#section-8) warns against relying on port numbers alone "to manage firewall traffic".
 
 > [!WARNING]
-> "Port 443 means encrypted" is wrong. Encryption comes from TLS or QUIC, not from the number: anything can listen on 443, and HTTPS can run on other ports. RFC 7605 §8 says a port number "isn't a substitute for authentication, encryption, and integrity protection".
+> "Port 443 means encrypted" is wrong. Encryption comes from TLS or QUIC, not from the number: anything can listen on 443, and HTTPS can run on other ports. RFC 7605 §8 puts it this way: "Using assigned numbers for port filtering isn't a substitute for authentication, encryption, and integrity protection."
 
 ## Try It: nc and curl
 

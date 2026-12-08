@@ -40,7 +40,7 @@ Network  192.0.2.0       11000000 00000000 00000010 00000000
 
 The mask is configured alongside the address; it is not part of the address itself. [RFC 1122 §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122.html#page-29) describes "an address mask" associated with each of a host's local IP addresses. The same address with a different mask describes a different network.
 
-Older material describes networks as Class A, B or C, where the first bits of the address fixed the size of the network. That system is history: RFC 4632 §3 was written to "deprecate the Class A/B/C network address assignment system", and prefixes of any length are used instead. The terms still turn up, so it helps to recognize them.
+Older material describes networks as Class A, B or C, where the first bits of the address fixed the size of the network. That system is history: RFC 4632 §3 describes CIDR as the solution introduced to "deprecate the Class A/B/C network address assignment system" in favor of classless blocks, and prefixes of any length are used instead. The terms still turn up, so it helps to recognize them.
 
 Within a subnet, two host values are special. In `192.0.2.0/24`:
 

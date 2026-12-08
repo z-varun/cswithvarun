@@ -83,7 +83,7 @@ What differs is the format on the wire:
 - **HTTP/2** sends the same messages as binary frames, and many requests can share one TCP connection ([RFC 9113 §1](https://www.rfc-editor.org/rfc/rfc9113.html#section-1)).
 - **HTTP/3** does the same over QUIC, from post 4 ([RFC 9114 §1](https://www.rfc-editor.org/rfc/rfc9114.html#section-1)).
 
-In HTTP/2 and HTTP/3 there is no text request line and no `Host` line. Their place is taken by **pseudo-headers** such as `:method`, `:path` and `:authority` ([RFC 9113 §8.3](https://www.rfc-editor.org/rfc/rfc9113.html#section-8.3), [RFC 9114 §4.3](https://www.rfc-editor.org/rfc/rfc9114.html#section-4.3)). Same meanings, carried in a different format.
+In HTTP/2 and HTTP/3 there is no text request line and usually no `Host` line. Their place is taken by **pseudo-headers** such as `:method`, `:path` and `:authority` ([RFC 9113 §8.3](https://www.rfc-editor.org/rfc/rfc9113.html#section-8.3), [RFC 9114 §4.3](https://www.rfc-editor.org/rfc/rfc9114.html#section-4.3)). Same meanings, carried in a different format.
 
 ## HTTPS: What TLS Protects, and What It Doesn't
 
@@ -91,12 +91,12 @@ In HTTP/2 and HTTP/3 there is no text request line and no `Host` line. Their pla
 
 So HTTPS hides the path, query, headers and body; observers on the network can usually still see which site you connect to. [RFC 8744 §1](https://www.rfc-editor.org/rfc/rfc8744.html#section-1) lists how: by "looking at DNS requests, looking at IP addresses in packet headers, and looking at the data stream". The last refers to the **Server Name Indication (SNI)** ([RFC 6066 §3](https://www.rfc-editor.org/rfc/rfc6066.html#section-3)): to pick the right certificate, the browser names the site at the start of the TLS handshake, and, as RFC 8744 §1 puts it, that name "is transmitted in cleartext".
 
-**Encrypted Client Hello (ECH)**, standardized in [RFC 9849](https://www.rfc-editor.org/rfc/rfc9849.html#section-1) in March 2026, encrypts that first message, SNI included, so it can hide the name, where both the browser and the server support it. RFC 9849 itself notes that ECH "is not in itself sufficient to protect the identity of the server": plain DNS lookups and the server's IP address can still give it away.
+**Encrypted Client Hello (ECH)**, standardized in [RFC 9849](https://www.rfc-editor.org/rfc/rfc9849.html#section-1) in March 2026, can hide the name, where both the browser and the server support it. With ECH the browser builds two versions of its first handshake message, the ClientHello. The "inner" ClientHello, including the real server name, is encrypted and carried inside an "outer" ClientHello, which still shows a public name, usually the provider's ([RFC 9849 §3.2](https://www.rfc-editor.org/rfc/rfc9849.html#section-3.2) and [§6.1](https://www.rfc-editor.org/rfc/rfc9849.html#section-6.1)). From the handshake alone, an observer learns which provider you connect to, but not which of its sites. RFC 9849 itself notes that ECH "is not in itself sufficient to protect the identity of the server": plain DNS lookups and the server's IP address can still give it away.
 
 Two more common beliefs need correcting:
 
 - **The padlock.** The padlock means the connection is encrypted and the server proved it controls that name; a phishing site can have one too. It says nothing about whether the site is honest. (Even HSTS, which makes a browser insist on HTTPS, "is not a defense against phishing per se", as [RFC 6797 §2.3.2.1](https://www.rfc-editor.org/rfc/rfc6797.html#section-2.3.2.1) puts it.)
-- **"POST is more secure than GET."** Neither is encrypted without HTTPS. GET puts data in the URL, which ends up in logs and browser history, so send sensitive data in a POST body. RFC 9110 §17.9 puts it well: "URIs are intended to be shared, not secured."
+- **"POST is more secure than GET."** Neither is encrypted without HTTPS. GET puts data in the URL, which ends up in logs and browser history, so send sensitive data in a POST body. RFC 9110 §17.9 puts it well: "URIs are intended to be shared, not secured, even when they identify secure resources."
 
 > [!TIP]
 > **HSTS** (HTTP Strict Transport Security, [RFC 6797](https://www.rfc-editor.org/rfc/rfc6797.html#section-5.2)) is a response header that tells the browser to use only HTTPS for that host, for as long as the site says. After the browser has seen it once, it stops sending the plain `http://` requests that could be intercepted. The very first visit is still exposed unless the site is on the browser's built-in preload list ([RFC 6797 §14.6](https://www.rfc-editor.org/rfc/rfc6797.html#section-14.6)).
