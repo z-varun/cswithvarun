@@ -3,23 +3,24 @@ layout: post
 title: "Non-Human Identities: Taming Service Accounts, Workload Tokens, and Shadow Secrets"
 date: 2026-11-28 09:00:00 +0530
 tags: [Cybersecurity, IAM, Non-Human Identities, Cloud Security, DevSecOps]
-description: "Why machine identities now outnumber humans by more than 80 to 1 (CyberArk, 2025) and are a leading path into cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
-excerpt: "Why machine identities now outnumber humans by more than 80 to 1 (CyberArk, 2025) and are a leading path into cloud breaches—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
+description: "Why machine identities are a common target in cloud attacks—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
+excerpt: "Why machine identities are a common target in cloud attacks—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
+last_modified_at: 2026-12-08 08:30:00 +0530
 ---
 
 Most organizations have spent years hardening human authentication: hardware security keys, phishing-resistant MFA, conditional access, and automated offboarding when an employee leaves.
 
-Meanwhile, right beside those carefully guarded human accounts sit thousands of **Non-Human Identities (NHIs)**: cloud IAM service accounts, CI/CD OAuth apps, GitHub personal access tokens, Stripe and Slack API keys, Kubernetes service account tokens, database users, and AI agent credentials. Across large organizations, NHIs now outnumber human identities by **more than 80 to 1** (CyberArk's 2025 Identity Security Landscape survey)—and unlike humans, they rarely have MFA, rarely get offboarded when a microservice is retired, and frequently hold wildly over-privileged static keys.
+Meanwhile, right beside those carefully guarded human accounts sit thousands of **Non-Human Identities (NHIs)**: cloud IAM service accounts, CI/CD OAuth apps, GitHub personal access tokens, Stripe and Slack API keys, Kubernetes service account tokens, database users, and AI agent credentials. Unlike humans, NHIs usually can't use MFA, are often not offboarded when a microservice is retired, and can hold over-privileged static keys.
 
-Attackers know this. A growing share of cloud intrusions start with a leaked CI token, an exposed `.env` file, or an over-scoped service account—and move laterally entirely as machines.
+Attackers know this. A cloud intrusion can start with a leaked CI token, an exposed `.env` file, or an over-scoped service account, and move laterally entirely as machines.
 
 ## Why Traditional IAM Fails for Machine Identities
 
-Human IAM tooling assumes every identity maps to an HR record with a manager, a start date, a single device, and a termination date. NHIs break every one of those assumptions:
+Human IAM tooling assumes every identity maps to an HR record with a manager, a start date, a single device, and a termination date. NHIs break most of those assumptions:
 
-- **No clear owner.** A service account created three years ago for a data migration script has no `owner` tag. Nobody knows if deleting it will break production, so it stays alive forever.
+- **No clear owner.** A service account created three years ago for a data migration script has no `owner` tag. Often nobody knows if deleting it will break production, so it stays alive indefinitely.
 - **Static long-lived secrets.** Static AWS IAM access keys (`AKIA...`), GCP JSON service account keys, and classic PATs can live indefinitely unless someone explicitly rotates or expires them.
-- **Blast-radius creep.** Teams grant `AdministratorAccess` or `roles/editor` to a CI runner "temporarily to unblock the deploy" and never tighten it back down.
+- **Blast-radius creep.** Teams sometimes grant `AdministratorAccess` or `roles/editor` to a CI runner "temporarily to unblock the deploy" and never tighten it back down.
 - **Shadow sprawl across SaaS and AI tools.** Developers spin up OAuth integrations, webhook secrets, and MCP server tokens outside central IT visibility.
 
 > [!IMPORTANT]
@@ -27,7 +28,7 @@ Human IAM tooling assumes every identity maps to an HR record with a manager, a 
 
 ## Step 1: Kill Static Credentials with Workload Identity Federation
 
-The single highest-impact NHI security move is eliminating static keys wherever OIDC workload identity exists—starting with **CI/CD pipelines** and **Kubernetes workloads**.
+One of the highest-impact NHI security moves is eliminating static keys wherever OIDC workload identity exists, starting with **CI/CD pipelines** and **Kubernetes workloads**.
 
 Instead of storing an AWS access key pair in GitHub Actions secrets, authenticate GitHub Actions directly to AWS STS via OIDC with a tight subject (`sub`) condition locking the role to a single repository and branch:
 
@@ -84,7 +85,7 @@ Once every machine identity has a real `owner-team` and `service`, you can autom
 
 ## Step 3: Right-Size Permissions Using Actual Usage Logs
 
-Static IAM reviews fail because engineers guess what permissions a service might need and err on the side of wildcards. Cloud audit logs (`CloudTrail`, `GCP Cloud Audit Logs`, `Azure Activity Logs`) tell you *exactly* what each NHI actually called over the last 90 days.
+Static IAM reviews often fall short because engineers guess what permissions a service might need and err on the side of wildcards. Cloud audit logs (`CloudTrail`, `GCP Cloud Audit Logs`, `Azure Activity Logs`) show what each NHI called at the management level over the last 90 days. Data-level calls, such as reading S3 objects, are only logged if you turn them on, so check those separately before removing a permission.
 
 Run an automated least-privilege feedback loop:
 1. Pull 90-day observed API actions per role/service account (AWS IAM Access Analyzer policy generation or GCP IAM Recommender).
@@ -94,13 +95,13 @@ Run an automated least-privilege feedback loop:
 
 ## Step 4: Detect Machine Behavioral Anomalies
 
-Human accounts log in from known corporate devices during business hours. Machine identities are even more predictable—which makes anomalous machine behavior dramatically easier to detect if you actually monitor for it:
+Human accounts usually log in from known corporate devices during business hours. Machine identities are often even more predictable, which can make anomalous machine behavior easier to detect if you monitor for it:
 
 - **Unexpected source network:** A Kubernetes workload token used from a residential IP, Tor exit node, or unfamiliar AWS account.
 - **Unusual User-Agent or SDK fingerprint:** A Terraform CI role suddenly executing `aws-cli` reconnaissance calls (`iam:ListUsers`, `ec2:DescribeInstances`, `secretsmanager:ListSecrets`).
 - **Off-pattern burst or cross-service access:** A billing service account suddenly querying HR or analytics buckets it has never touched in 180 days.
 
-Correlating token issuance (where the token was minted) with token usage (where it was presented) catches credential theft and replay in seconds rather than weeks.
+Correlating token issuance (where the token was minted) with token usage (where it was presented) can catch credential theft and replay far sooner.
 
 ## NHI Hardening Checklist
 
@@ -110,4 +111,4 @@ Correlating token issuance (where the token was minted) with token usage (where 
 - Require owner, service, and environment tags on every NHI via IaC policy-as-code.
 - Auto-quarantine unused NHIs after 90 days of inactivity and alert on out-of-band token replay immediately.
 
-You cannot have zero trust if your humans authenticate with FIDO2 keys while 4,000 undocumented service accounts sit around with permanent static tokens. Fix the machine identity layer, and you close the single widest highway for cloud lateral movement.
+You cannot have zero trust if your humans authenticate with FIDO2 keys while 4,000 undocumented service accounts sit around with permanent static tokens. Fix the machine identity layer, and you close a major path for cloud lateral movement.
