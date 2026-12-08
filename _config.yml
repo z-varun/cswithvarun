@@ -101,14 +101,14 @@ knowsAbout:
 
 # Social links
 github_username: z-varun
-linkedin_username: varun-bhandari5
+linkedin_username: z-varun
 
 # Profiles for jekyll-seo-tag (emitted as schema.org sameAs)
 social:
   name: "Varun Bhandari"
   links:
     - https://github.com/z-varun
-    - https://www.linkedin.com/in/varun-bhandari5
+    - https://www.linkedin.com/in/z-varun
 
 # Site navigation
 navigation:
