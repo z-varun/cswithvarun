@@ -22,3 +22,5 @@ container-security-101:
   title: "Containers and Docker Security 101"
 threat-modeling-101:
   title: "Threat Modeling 101"
+incident-response-101:
+  title: "Incident Response 101"
