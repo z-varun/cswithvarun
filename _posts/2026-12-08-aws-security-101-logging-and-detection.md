@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS Cloud Security 101: Logging and Detection"
+date: 2026-12-08 13:36:00 +0530
 tags: [AWS, AWS Cloud Security 101, Cloud Security, AWS CloudTrail, Logging]
 description: "How to see what happened in an AWS account: CloudTrail's record of API activity, the difference between management and data events, event history versus trails, what VPC Flow Logs capture, where CloudWatch and GuardDuty fit, and why the logs themselves need protecting."
 excerpt: "How to see what happened in an AWS account: CloudTrail's record of API activity, the difference between management and data events, event history versus trails, what VPC Flow Logs capture, where CloudWatch and GuardDuty fit, and why the logs themselves need protecting."
 series: aws-security-101
 ---
 
-*Previously in this series: AWS Cloud Security 101: Protecting Data at Rest and in Transit, on encryption, AWS KMS and the settings that decide who can read a bucket.*
+*Previously in this series: [AWS Cloud Security 101: Protecting Data at Rest and in Transit](/blog/2026/12/08/aws-security-101-protecting-data/), on encryption, AWS KMS and the settings that decide who can read a bucket.*
 
 The first four posts were about prevention: protecting the account, filtering traffic, and controlling who can read data. When something goes wrong anyway, the first questions are what happened, and who did it.
 
@@ -135,4 +136,4 @@ Addresses, ports, the protocol number, how many packets and bytes, a start and e
 
 On the blog, [Identity-First Cloud Detection and Response](https://www.cswithvarun.com/blog/2026/12/06/identity-first-cloud-detection-and-response/) goes further into detecting misuse of cloud identities, and [Cloud Runtime Security with eBPF](https://www.cswithvarun.com/blog/2026/12/01/cloud-runtime-security-ebpf-and-attack-paths/) looks at what happens inside the workloads themselves. **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on audit logs and flow logs, [Security operations](https://quiz.cswithvarun.com/#/cyber-security/security-operations) covers log retention and integrity, and [Incident response](https://quiz.cswithvarun.com/#/cyber-security/incident-response) covers what to do once the logs show a problem.
 
-**Next:** this is the last post in AWS Cloud Security 101. The series box above lists all five posts, to go back over any of them. Permissions, the piece this series kept pointing away from, are covered in AWS IAM 101.
+**Next:** this is the last post in AWS Cloud Security 101. The series box above lists all five posts, to go back over any of them. Permissions, the piece this series kept pointing away from, are covered in [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/).

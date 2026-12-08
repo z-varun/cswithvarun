@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS Cloud Security 101: VPCs, Security Groups and Network ACLs"
+date: 2026-12-08 13:16:00 +0530
 tags: [AWS, AWS Cloud Security 101, Cloud Security, Amazon VPC, Network Security]
 description: "How traffic is allowed or blocked inside AWS: what a VPC and a subnet are, what makes a subnet public, and the two filters every beginner meets, stateful security groups on resources and stateless network ACLs on subnets."
 excerpt: "How traffic is allowed or blocked inside AWS: what a VPC and a subnet are, what makes a subnet public, and the two filters every beginner meets, stateful security groups on resources and stateless network ACLs on subnets."
 series: aws-security-101
 ---
 
-*Previously in this series: AWS Cloud Security 101: Protecting the Account, on the root user, MFA and guardrails across accounts.*
+*Previously in this series: [AWS Cloud Security 101: Protecting the Account](/blog/2026/12/08/aws-security-101-protecting-the-account/), on the root user, MFA and guardrails across accounts.*
 
 Post 1 listed "the configuration of the AWS-provided firewall (called a security group)" among the customer's jobs for every EC2 instance. This post explains what that firewall is, and the network around it.
 
@@ -144,8 +145,8 @@ To block one misbehaving range here, a deny rule would have to sit at a lower nu
   coarse second layer, and the only one of the two that can deny.
 ```
 
-Who may change these rules is a question of permissions, covered in AWS IAM 101. Logging the traffic they allow and reject is in post 5.
+Who may change these rules is a question of permissions, covered in [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/). Logging the traffic they allow and reject is in post 5.
 
 **Go deeper** (part of a paid plan): the story [From a browser to an EC2 instance behind a load balancer](https://quiz.cswithvarun.com/#/story/aws-alb-to-ec2) follows one request through network ACLs and security groups step by step. The [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on security groups and network ACLs, and [Firewalls, IDS/IPS and VPNs](https://quiz.cswithvarun.com/#/cyber-security/firewalls-ids-vpn) covers stateful and stateless filtering in general.
 
-**Next in this series:** *AWS Cloud Security 101: Protecting Data at Rest and in Transit*, on encryption, AWS KMS and the settings that decide who can read a bucket.
+**Next in this series:** [*AWS Cloud Security 101: Protecting Data at Rest and in Transit*](/blog/2026/12/08/aws-security-101-protecting-data/), on encryption, AWS KMS and the settings that decide who can read a bucket.

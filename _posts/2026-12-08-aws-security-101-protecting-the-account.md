@@ -1,17 +1,18 @@
 ---
 layout: post
 title: "AWS Cloud Security 101: Protecting the Account"
+date: 2026-12-08 13:06:00 +0530
 tags: [AWS, AWS Cloud Security 101, Cloud Security, MFA, AWS Organizations]
 description: "The first things to secure in an AWS account: the root user and why it is reserved for a short list of tasks, MFA for every person who signs in, account contacts, and what AWS Organizations and service control policies are (and what they are not)."
 excerpt: "The first things to secure in an AWS account: the root user and why it is reserved for a short list of tasks, MFA for every person who signs in, account contacts, and what AWS Organizations and service control policies are (and what they are not)."
 series: aws-security-101
 ---
 
-*Previously in this series: AWS Cloud Security 101: The Shared Responsibility Model, on what AWS secures and what stays with the customer.*
+*Previously in this series: [AWS Cloud Security 101: The Shared Responsibility Model](/blog/2026/12/08/aws-security-101-shared-responsibility-model/), on what AWS secures and what stays with the customer.*
 
 Everything else in an AWS account, from servers to buckets to logs, can be changed by whoever controls the account. So the first part of the customer's half of the model is the account itself: who can sign in, how strongly, and what limits apply even to administrators.
 
-This post covers the one identity every account starts with, the root user, and how to lock it down. It then covers MFA for everyone else, the contacts AWS uses to reach an account's owners, and the guardrails that AWS Organizations adds when there is more than one account. How IAM users, roles and policies work is the subject of the separate series AWS IAM 101; this post stays with protecting the account.
+This post covers the one identity every account starts with, the root user, and how to lock it down. It then covers MFA for everyone else, the contacts AWS uses to reach an account's owners, and the guardrails that AWS Organizations adds when there is more than one account. How IAM users, roles and policies work is the subject of the separate series [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/); this post stays with protecting the account.
 
 ## The Root User
 
@@ -52,7 +53,7 @@ The same reasoning applies to everyone else who signs in. The IAM User Guide's [
 
 Not all MFA is equal. The same section adds: "We recommend that you use phishing-resistant MFA such as passkeys and security keys wherever possible."
 
-AWS also recommends a different kind of sign-in for people in the first place: "Require your human users to use temporary credentials when accessing AWS." That usually means signing in through an identity provider or IAM Identity Center rather than as an IAM user with a long-term password. How that works is covered in AWS IAM 101.
+AWS also recommends a different kind of sign-in for people in the first place: "Require your human users to use temporary credentials when accessing AWS." That usually means signing in through an identity provider or IAM Identity Center rather than as an IAM user with a long-term password. How that works is covered in [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/).
 
 The Framework's best practice [Use strong sign-in mechanisms](https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp02.html) states the goal in one line. Its desired outcome is MFA "for all human identities accessing AWS, including root users, IAM users, IAM Identity Center users, and any third-party identity provider integrations."
 
@@ -70,7 +71,7 @@ Two points about SCPs are often misread.
 
 **It doesn't apply everywhere.** "SCPs don't affect users or roles in the management account. They affect only the member accounts in your organization." The management account, the one that created the organization, is outside their reach. Inside a member account, though, they reach further than ordinary policies: "An SCP restricts permissions for IAM users and roles in member accounts, including the member account's root user." That is the exception mentioned earlier: in a member account, even the root user is capped.
 
-How an SCP is written, and how it combines with other policies, belongs to AWS IAM 101.
+How an SCP is written, and how it combines with other policies, belongs to [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/).
 
 ## Account Contacts
 
@@ -111,4 +112,4 @@ For several accounts, two more points apply: an SCP caps what a member account c
 
 **Go deeper:** the free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic covers what counts as MFA and why some factors resist phishing. The [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic (part of a paid plan) has questions on the root account and on separate accounts.
 
-**Next in this series:** *AWS Cloud Security 101: VPCs, Security Groups and Network ACLs*, on the network controls that decide which traffic reaches a server.
+**Next in this series:** [*AWS Cloud Security 101: VPCs, Security Groups and Network ACLs*](/blog/2026/12/08/aws-security-101-vpc-security-groups-nacls/), on the network controls that decide which traffic reaches a server.

@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS Cloud Security 101: The Shared Responsibility Model"
+date: 2026-12-08 12:56:00 +0530
 tags: [AWS, AWS Cloud Security 101, Cloud Security, Shared Responsibility, Fundamentals]
 description: "What AWS secures and what you secure: 'security of the cloud' versus 'security in the cloud', why the split moves depending on whether you run a virtual server or use a managed service, and which controls are inherited, shared or yours alone."
 excerpt: "What AWS secures and what you secure: 'security of the cloud' versus 'security in the cloud', why the split moves depending on whether you run a virtual server or use a managed service, and which controls are inherited, shared or yours alone."
 series: aws-security-101
 ---
 
-*This is the first post in AWS Cloud Security 101, a five-part series for students and developers who are new to securing an AWS account. It starts with who is responsible for what; later posts cover protecting the account, network controls, protecting data, and logging. Identities, policies and roles have their own series, AWS IAM 101.*
+*This is the first post in AWS Cloud Security 101, a five-part series for students and developers who are new to securing an AWS account. It starts with who is responsible for what; later posts cover protecting the account, network controls, protecting data, and logging. Identities, policies and roles have their own series, [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/).*
 
 Moving a workload to AWS does not hand its security to AWS. It splits the work. Some of it AWS does for every customer, some of it only the customer can do, and the line between the two moves depending on which services are used.
 
@@ -102,7 +103,7 @@ Each of the next four posts takes one part of the customer's half:
 - **Post 4, the data:** encryption at rest and in transit, and the settings that decide who can read a bucket.
 - **Post 5, visibility:** the logs that show who did what, and services that watch them.
 
-Permissions themselves, meaning IAM users, roles and policies, are the subject of the separate series AWS IAM 101. This series points there whenever a control depends on them.
+Permissions themselves, meaning IAM users, roles and policies, are the subject of the separate series [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/). This series points there whenever a control depends on them.
 
 ## What to Take Away
 
@@ -119,4 +120,4 @@ Permissions themselves, meaning IAM users, roles and policies, are the subject o
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic opens with questions on shared responsibility across different kinds of cloud service.
 
-**Next in this series:** *AWS Cloud Security 101: Protecting the Account*, on the root user, MFA and the first things to secure in a new account.
+**Next in this series:** [*AWS Cloud Security 101: Protecting the Account*](/blog/2026/12/08/aws-security-101-protecting-the-account/), on the root user, MFA and the first things to secure in a new account.

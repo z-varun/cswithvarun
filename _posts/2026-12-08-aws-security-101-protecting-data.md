@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS Cloud Security 101: Protecting Data at Rest and in Transit"
+date: 2026-12-08 13:26:00 +0530
 tags: [AWS, AWS Cloud Security 101, Cloud Security, Amazon S3, Encryption]
 description: "Encryption at rest and in transit on AWS, what AWS KMS is, how S3 encrypts new objects by default, and why the settings that decide who can read a bucket (Block Public Access and bucket policies) matter more than encryption when a bucket is exposed."
 excerpt: "Encryption at rest and in transit on AWS, what AWS KMS is, how S3 encrypts new objects by default, and why the settings that decide who can read a bucket (Block Public Access and bucket policies) matter more than encryption when a bucket is exposed."
 series: aws-security-101
 ---
 
-*Previously in this series: AWS Cloud Security 101: VPCs, Security Groups and Network ACLs, on the network filters that decide which traffic reaches a server.*
+*Previously in this series: [AWS Cloud Security 101: VPCs, Security Groups and Network ACLs](/blog/2026/12/08/aws-security-101-vpc-security-groups-nacls/), on the network filters that decide which traffic reaches a server.*
 
 Post 1 left the customer responsible for "managing their data (including encryption options)" even on a managed service such as Amazon S3. This post looks at what that means in practice, using S3 as the example throughout.
 
@@ -48,7 +49,7 @@ The guide goes much further, into key types, rotation and how keys protect other
 
 Encryption decides how data is stored. A separate set of settings decides who may read it.
 
-The first is the bucket policy. The page on [bucket policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html) defines it: "A bucket policy is a resource-based policy that you can use to grant access permissions to your Amazon S3 bucket and the objects in it." Its language is IAM's: "Bucket policies use JSON-based AWS Identity and Access Management (IAM) policy language." How to read such a policy, and how AWS combines it with others, is the subject of AWS IAM 101.
+The first is the bucket policy. The page on [bucket policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html) defines it: "A bucket policy is a resource-based policy that you can use to grant access permissions to your Amazon S3 bucket and the objects in it." Its language is IAM's: "Bucket policies use JSON-based AWS Identity and Access Management (IAM) policy language." How to read such a policy, and how AWS combines it with others, is the subject of [AWS IAM 101](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/).
 
 The second is S3 Block Public Access. The page on [blocking public access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) explains how it fits with policies: "By default, new buckets, access points, and objects don't allow public access. However, users can modify bucket policies, access point policies, or object permissions to allow public access. S3 Block Public Access settings override these policies and permissions so that you can limit public access to these resources."
 
@@ -123,4 +124,4 @@ Read in plain words: for anyone (`"Principal": "*"`), deny every S3 action (`"s3
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on public buckets and on managing encryption keys, and the [Cryptography](https://quiz.cswithvarun.com/#/cyber-security/cryptography) topic covers encryption itself.
 
-**Next in this series:** *AWS Cloud Security 101: Logging and Detection*, the last post, on how to see what happened in an account.
+**Next in this series:** [*AWS Cloud Security 101: Logging and Detection*](/blog/2026/12/08/aws-security-101-logging-and-detection/), the last post, on how to see what happened in an account.
