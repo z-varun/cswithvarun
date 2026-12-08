@@ -60,7 +60,7 @@ So "the CVSS score is the risk" is wrong. A CVSS base score rates how severe a f
 Two practical rules follow from the specification:
 
 - **Label the score.** CVSS-B, CVSS-BT, CVSS-BE and CVSS-BTE say which metric groups were used, and "This nomenclature should be used wherever a numerical CVSS value is displayed or communicated."
-- **Show the vector.** Anyone who publishes CVSS data is asked to provide "both the score and the vector string so others can understand how the score was derived."
+- **Show the vector.** FIRST "requires as a condition of use" that anyone who publishes CVSS data provides "both the score and the vector string so others can understand how the score was derived."
 
 The specification also maps scores to the words None, Low, Medium, High and Critical, though using them is optional: "there is no requirement to include them".
 
