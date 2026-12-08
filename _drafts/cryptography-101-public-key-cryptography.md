@@ -145,21 +145,15 @@ One changed character, and the signature fails. Delete the `demo` files afterwar
 
 ## What to Take Away
 
-```text
 - Private key: kept secret. Public key: shared.
 - A public key needs integrity, not secrecy.
 - One key pair per party and purpose.
-- Public-key operations are slow: they set up
-  symmetric keys.
-- Key transport: one side picks the key.
-  Key agreement: both sides contribute.
-- Diffie-Hellman agrees on a key; it doesn't
-  encrypt or authenticate.
+- Public-key operations are slow: they set up symmetric keys.
+- Key transport: one side picks the key. Key agreement: both sides contribute.
+- Diffie-Hellman agrees on a key; it doesn't encrypt or authenticate.
 - Fresh key pairs per exchange: forward secrecy.
-- Anyone can verify a signature; only the private
-  key can make one.
+- Anyone can verify a signature; only the private key can make one.
 - Signing isn't "encrypting with the private key".
-```
 
 **Go deeper** (part of a paid plan): the story [How HTTPS keeps you safe](https://quiz.cswithvarun.com/#/story/https-safety) includes the key exchange as one of its steps, and the [Post-quantum cryptography](https://quiz.cswithvarun.com/#/cyber-security/post-quantum-cryptography) topic covers what comes after these algorithms.
 

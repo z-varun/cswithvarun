@@ -107,19 +107,11 @@ Walk through what the attacker tries, and which job stops it:
 
 ## What to Take Away
 
-```text
-- Cryptography gives confidentiality, integrity,
-  identity and source authentication, and support
-  for non-repudiation. Not availability.
-- Integrity checks detect changes; they don't
-  prevent them.
-- Encryption alone doesn't give integrity, and
-  doesn't hide sizes.
-- The standard attacker reads, drops, changes and
-  injects traffic, but the endpoints are trusted.
-- Security rests on a secret, unpredictable,
-  well-managed key, never on a secret algorithm.
-```
+- Cryptography gives confidentiality, integrity, identity and source authentication, and support for non-repudiation. Not availability.
+- Integrity checks detect changes; they don't prevent them.
+- Encryption alone doesn't give integrity, and doesn't hide sizes.
+- The standard attacker reads, drops, changes and injects traffic, but the endpoints are trusted.
+- Security rests on a secret, unpredictable, well-managed key, never on a secret algorithm.
 
 For the security goals in a wider setting, try the free topic [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) on the quiz site. **Go deeper** (part of a paid plan): the story [How HTTPS keeps you safe](https://quiz.cswithvarun.com/#/story/https-safety), which starts with an attacker on the same café Wi-Fi.
 

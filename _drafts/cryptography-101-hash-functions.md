@@ -19,7 +19,7 @@ NIST's guide to its cryptographic standards, [SP 800-175B Rev. 1 §3.1](https://
 
 SHA-256, for example, always produces 256 bits, written as 64 hexadecimal digits. The Secure Hash Standard, [FIPS 180-4](https://doi.org/10.6028/NIST.FIPS.180-4), says in its Explanation: "Any change to a message will, with a very high probability, result in a different message digest."
 
-NIST specifies two families: **SHA-2** (SHA-256 and its relatives) in FIPS 180-4, and **SHA-3** in [FIPS 202](https://doi.org/10.6028/NIST.FIPS.202), built on a different design that its §1 calls "the sponge construction".
+NIST's hash standards define two families: **SHA-2** (SHA-256 and its relatives) in FIPS 180-4, and **SHA-3** in [FIPS 202](https://doi.org/10.6028/NIST.FIPS.202), built on a different design that its §1 calls "the sponge construction". FIPS 180-4 also still contains the older SHA-1, covered below.
 
 Infinitely many inputs share each digest, because the output has a fixed size. A good hash makes finding any two of them infeasible.
 
@@ -135,18 +135,11 @@ Each key gives a different tag, and neither matches the plain digest. The built-
 
 ## What to Take Away
 
-```text
-- A hash maps any input to a fixed-size digest. It has no
-  key and can't be reversed.
-- Signatures need collision resistance, the weakest of the
-  three properties (L/2 bits for an L-bit hash).
-- A bare hash catches corruption, not tampering, unless the
-  digest comes by a path the attacker can't change.
-- HMAC adds a shared key: only key holders can make or check
-  a tag.
-- Passwords need a slow, salted password hashing scheme with
-  a cost that can be raised, never a plain hash.
-```
+- A hash maps any input to a fixed-size digest. It has no key and can't be reversed.
+- Signatures need collision resistance, the weakest of the three properties (L/2 bits for an L-bit hash).
+- A bare hash catches corruption, not tampering, unless the digest comes by a path the attacker can't change.
+- HMAC adds a shared key: only key holders can make or check a tag.
+- Passwords need a slow, salted password hashing scheme with a cost that can be raised, never a plain hash.
 
 The free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic covers password storage and the rest of password policy. **Go deeper** (part of a paid plan): the [Cryptography](https://quiz.cswithvarun.com/#/cyber-security/cryptography) topic has practice questions on hash properties, HMAC and password hashing.
 

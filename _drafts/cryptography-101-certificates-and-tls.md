@@ -115,36 +115,13 @@ Match each to a row of the table:
 Verify return code: 0 (ok)
 ```
 
-That `0 (ok)` covers the chain: signatures up to a trust anchor and validity periods. It does not mean the name was checked. Here OpenSSL checked the name only when asked, with `-verify_hostname` (macOS's built-in `openssl` printed `unknown option -verify_hostname`). Told to expect a name the certificate doesn't hold, the same connection reported:
-
-```bash
-openssl s_client -connect example.com:443 \
-  -servername example.com \
-  -verify_hostname not-example.org < /dev/null
-```
-
-```text
-Verify return code: 62 (hostname mismatch)
-```
-
-Same chain, still reaching a trust anchor; only the name check failed.
-
 ## What to Take Away
 
-```text
-- A certificate is a CA's signature over a name, a
-  public key and a validity period.
-- Anyone can copy a certificate; only the private key
-  holder can use it.
-- A client checks signatures up to a trust anchor,
-  validity periods and, separately, the name.
-- TLS 1.3: key exchange, a transcript hash, HKDF, a
-  signature in CertificateVerify, a MAC in Finished,
-  AEAD for every record.
-- The certificate's key signs; it doesn't encrypt the
-  traffic, so stealing it later doesn't open old
-  sessions.
-```
+- A certificate is a CA's signature over a name, a public key and a validity period.
+- Anyone can copy a certificate; only the private key holder can use it.
+- A client checks signatures up to a trust anchor, validity periods and, separately, the name.
+- TLS 1.3: key exchange, a transcript hash, HKDF, a signature in CertificateVerify, a MAC in Finished, AEAD for every record.
+- The certificate's key signs; it doesn't encrypt the traffic, so stealing it later doesn't open old sessions.
 
 **Go deeper** (part of a paid plan): [The TLS handshake, step by step](https://quiz.cswithvarun.com/#/story/tls-handshake) follows the handshake message by message; [How PKI works: the chain of trust](https://quiz.cswithvarun.com/#/story/pki-chain-of-trust) and the [PKI, TLS and certificates](https://quiz.cswithvarun.com/#/cyber-security/pki-tls) topic cover how a CA issues a certificate, revocation and Certificate Transparency.
 

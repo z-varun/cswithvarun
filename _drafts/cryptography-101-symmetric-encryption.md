@@ -121,20 +121,15 @@ Here the two lines differ, and both change on every run, because each run starts
 
 ## What to Take Away
 
-```text
 - Symmetric: one shared key encrypts and decrypts.
 - n parties talking pairwise need n(n-1)/2 keys.
-- Keys come from a random generator; a password
-  needs a salted key derivation function first.
+- Keys come from a random generator; a password needs a salted key derivation function first.
 - AES: 128-bit blocks; keys of 128, 192 or 256 bits.
 - A block cipher alone, and ECB, show repeated blocks.
-- IVs and nonces are public; their rules are not
-  optional (unpredictable for CBC, unique for CTR/GCM).
+- IVs and nonces are public; their rules are not optional (unpredictable for CBC, unique for CTR/GCM).
 - Encryption alone decrypts tampered data silently.
-- AEAD (GCM, ChaCha20-Poly1305) returns plaintext
-  or FAIL, and authenticates associated data too.
+- AEAD (GCM, ChaCha20-Poly1305) returns plaintext or FAIL, and authenticates associated data too.
 - GCM needs a new nonce for every message under a key.
-```
 
 **Go deeper** (part of a paid plan): the story [How HTTPS keeps you safe](https://quiz.cswithvarun.com/#/story/https-safety) includes a step on the symmetric encryption that protects each HTTPS record, and the [Cryptography](https://quiz.cswithvarun.com/#/cyber-security/cryptography) topic has practice questions on ciphers, modes and nonces.
 
