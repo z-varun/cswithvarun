@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Cryptography 101: Symmetric Encryption, From Block Ciphers to Authenticated Encryption"
+date: 2026-12-08 22:16:00 +0530
 tags: [Cryptography, Cryptography 101, Encryption, AES, Cybersecurity]
 description: "How one shared key encrypts and decrypts, what a block cipher such as AES does on its own, why modes of operation and IVs exist, why encryption without integrity can be changed undetected, and how authenticated encryption (AEAD) fixes that."
 excerpt: "How one shared key encrypts and decrypts, what a block cipher such as AES does on its own, why modes of operation and IVs exist, why encryption without integrity can be changed undetected, and how authenticated encryption (AEAD) fixes that."
 series: cryptography-101
 ---
 
-*Previously in this series: Cryptography 101: Hash Functions, What They Guarantee and What They Don't, on what a hash proves, how HMAC adds a key, and why passwords need a slow, salted scheme.*
+*Previously in this series: [Cryptography 101: Hash Functions, What They Guarantee and What They Don't](/blog/2026/12/08/cryptography-101-hash-functions/), on what a hash proves, how HMAC adds a key, and why passwords need a slow, salted scheme.*
 
 Hash functions and HMAC check that data hasn't changed. They don't hide it. Hiding it, **confidentiality**, is the job of encryption. For the data itself, that usually means a **symmetric** cipher: one shared key that both locks and unlocks. [NIST SP 800-175B Rev. 1 §4.5](https://doi.org/10.6028/NIST.SP.800-175Br1) notes that symmetric-key algorithms are used for encryption "especially those involving the protection of large amounts of data".
 
@@ -133,4 +134,4 @@ Here the two lines differ, and both change on every run, because each run starts
 
 **Go deeper** (part of a paid plan): the story [How HTTPS keeps you safe](https://quiz.cswithvarun.com/#/story/https-safety) includes a step on the symmetric encryption that protects each HTTPS record, and the [Cryptography](https://quiz.cswithvarun.com/#/cyber-security/cryptography) topic has practice questions on ciphers, modes and nonces.
 
-**Next in this series:** *Cryptography 101: Public-Key Cryptography, Key Pairs, Key Exchange and Signatures*, on how two parties agree on a key in public, and what a digital signature proves.
+**Next in this series:** [*Cryptography 101: Public-Key Cryptography, Key Pairs, Key Exchange and Signatures*](/blog/2026/12/08/cryptography-101-public-key-cryptography/), on how two parties agree on a key in public, and what a digital signature proves.

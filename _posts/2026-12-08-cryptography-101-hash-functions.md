@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Cryptography 101: Hash Functions, What They Guarantee and What They Don't"
+date: 2026-12-08 22:06:00 +0530
 tags: [Cryptography, Cryptography 101, Hash Functions, HMAC, Password Storage]
 description: "What a cryptographic hash function is, the three resistance properties and what each one protects, why a bare hash doesn't prove who sent a file, how HMAC adds a key, and why passwords need a slow, salted hashing scheme instead of a plain hash."
 excerpt: "What a cryptographic hash function is, the three resistance properties and what each one protects, why a bare hash doesn't prove who sent a file, how HMAC adds a key, and why passwords need a slow, salted hashing scheme instead of a plain hash."
 series: cryptography-101
 ---
 
-*Previously in this series: Cryptography 101: What Cryptography Protects, and the Attacker It Assumes, which named the jobs cryptography does and the attacker that Internet protocols are designed against.*
+*Previously in this series: [Cryptography 101: What Cryptography Protects, and the Attacker It Assumes](/blog/2026/12/08/cryptography-101-what-cryptography-protects/), which named the jobs cryptography does and the attacker that Internet protocols are designed against.*
 
 Data integrity was one of those jobs: noticing when data has been changed. The simplest tool for it is the hash function, found next to downloads, inside digital signatures and in password databases.
 
@@ -143,4 +144,4 @@ Each key gives a different tag, and neither matches the plain digest. The built-
 
 The free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic covers password storage and the rest of password policy. **Go deeper** (part of a paid plan): the [Cryptography](https://quiz.cswithvarun.com/#/cyber-security/cryptography) topic has practice questions on hash properties, HMAC and password hashing.
 
-**Next in this series:** *Cryptography 101: Symmetric Encryption, From Block Ciphers to Authenticated Encryption*, on how one shared key keeps data secret, and why encryption also needs a keyed check like the one HMAC gives.
+**Next in this series:** [*Cryptography 101: Symmetric Encryption, From Block Ciphers to Authenticated Encryption*](/blog/2026/12/08/cryptography-101-symmetric-encryption/), on how one shared key keeps data secret, and why encryption also needs a keyed check like the one HMAC gives.

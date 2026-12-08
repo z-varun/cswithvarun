@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Cryptography 101: Putting It Together, Certificates and How TLS Uses Them"
+date: 2026-12-08 22:36:00 +0530
 tags: [Cryptography, Cryptography 101, TLS, PKI, Certificates]
 description: "How a certificate binds a name to a public key, how a client checks a chain of signatures back to a trust anchor, and how one TLS 1.3 connection uses every tool from this series: key exchange, signatures, hashing, key derivation and authenticated encryption."
 excerpt: "How a certificate binds a name to a public key, how a client checks a chain of signatures back to a trust anchor, and how one TLS 1.3 connection uses every tool from this series: key exchange, signatures, hashing, key derivation and authenticated encryption."
 series: cryptography-101
 ---
 
-*Previously in this series: Cryptography 101: Public-Key Cryptography, Key Pairs, Key Exchange and Signatures, on key pairs, Diffie-Hellman and what a digital signature proves.*
+*Previously in this series: [Cryptography 101: Public-Key Cryptography, Key Pairs, Key Exchange and Signatures](/blog/2026/12/08/cryptography-101-public-key-cryptography/), on key pairs, Diffie-Hellman and what a digital signature proves.*
 
 The first four posts each added one kind of tool: hashes and MACs, symmetric and authenticated encryption, key pairs, key agreement and signatures. This last post shows them working together, in the place most people meet cryptography every day: a TLS connection.
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Cryptography 101: What Cryptography Protects, and the Attacker It Assumes"
+date: 2026-12-08 21:56:00 +0530
 tags: [Cryptography, Cryptography 101, Security, Fundamentals]
 description: "The jobs cryptography does (confidentiality, integrity, authentication and support for non-repudiation), what it can't do, the attacker every Internet protocol is designed against, and why security rests on the key, not on a secret algorithm."
 excerpt: "The jobs cryptography does (confidentiality, integrity, authentication and support for non-repudiation), what it can't do, the attacker every Internet protocol is designed against, and why security rests on the key, not on a secret algorithm."
@@ -115,4 +116,4 @@ Walk through what the attacker tries, and which job stops it:
 
 For the security goals in a wider setting, try the free topic [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) on the quiz site. **Go deeper** (part of a paid plan): the story [How HTTPS keeps you safe](https://quiz.cswithvarun.com/#/story/https-safety), which starts with an attacker on the same café Wi-Fi.
 
-**Next in this series:** *Cryptography 101: Hash Functions, What They Guarantee and What They Don't*, on fingerprints for data, keyed checks, and why stored passwords need a different kind of hash.
+**Next in this series:** [*Cryptography 101: Hash Functions, What They Guarantee and What They Don't*](/blog/2026/12/08/cryptography-101-hash-functions/), on fingerprints for data, keyed checks, and why stored passwords need a different kind of hash.

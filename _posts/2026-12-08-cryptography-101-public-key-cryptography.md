@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Cryptography 101: Public-Key Cryptography, Key Pairs, Key Exchange and Signatures"
+date: 2026-12-08 22:26:00 +0530
 tags: [Cybersecurity, Cryptography, Cryptography 101, Public-Key Cryptography, Digital Signatures]
 description: "How a key pair splits one secret into a private half and a public half, how two parties agree on a key in public with Diffie-Hellman, what a digital signature proves, why signing isn't 'encrypting with the private key', and why public keys still need protecting."
 excerpt: "How a key pair splits one secret into a private half and a public half, how two parties agree on a key in public with Diffie-Hellman, what a digital signature proves, why signing isn't 'encrypting with the private key', and why public keys still need protecting."
 series: cryptography-101
 ---
 
-*Previously in this series: Cryptography 101: Symmetric Encryption, From Block Ciphers to Authenticated Encryption, on keeping data secret and detecting changes with one shared key.*
+*Previously in this series: [Cryptography 101: Symmetric Encryption, From Block Ciphers to Authenticated Encryption](/blog/2026/12/08/cryptography-101-symmetric-encryption/), on keeping data secret and detecting changes with one shared key.*
 
 Symmetric encryption leaves two problems open. Both sides must already hold the same secret key, so something has to deliver it without anyone else seeing it. And every pair of parties needs its own key, so the number of keys grows quickly.
 
@@ -157,4 +158,4 @@ One changed character, and the signature fails. Delete the `demo` files afterwar
 
 **Go deeper** (part of a paid plan): the story [How HTTPS keeps you safe](https://quiz.cswithvarun.com/#/story/https-safety) includes the key exchange as one of its steps, and the [Post-quantum cryptography](https://quiz.cswithvarun.com/#/cyber-security/post-quantum-cryptography) topic covers what comes after these algorithms.
 
-**Next in this series:** *Cryptography 101: Putting It Together, Certificates and How TLS Uses Them*, on how a certificate vouches for a public key and how one TLS connection uses everything in this series.
+**Next in this series:** [*Cryptography 101: Putting It Together, Certificates and How TLS Uses Them*](/blog/2026/12/08/cryptography-101-certificates-and-tls/), on how a certificate vouches for a public key and how one TLS connection uses everything in this series.
