@@ -10,3 +10,5 @@ aws-security-101:
   title: "AWS Cloud Security 101"
 pen-testing-101:
   title: "Penetration Testing 101"
+cryptography-101:
+  title: "Cryptography 101"
