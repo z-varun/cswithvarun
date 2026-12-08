@@ -62,7 +62,7 @@ AWS uses three overlapping words for these types, and the [IAM Identities](https
 
 The third word is the one policies use. The IAM roles page defines it: "Principals are entities in AWS that can perform actions and access resources. A principal can be an AWS account root user, an IAM user, or a role."
 
-| Type | Identity | Entity | Can be a principal |
+| Type | IAM identity | Entity | Can be a principal |
 | --- | --- | --- | --- |
 | Root user | – | – | yes |
 | IAM user | yes | yes | yes |

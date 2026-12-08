@@ -96,7 +96,7 @@ The EC2 roles page prints this trust policy for a role used by an EC2 instance:
 }
 ```
 
-It has a `Principal`, so it is a resource-based policy, attached to the role itself. The principal is the EC2 service, the action is `sts:AssumeRole`, and there is no `Resource` element: the resource is the role the policy is attached to. Nothing in it says what the role can do; that is the permissions policy's job.
+It has a `Principal`, so it is a resource-based policy, attached to the role itself. The principal is the EC2 service, the action is `sts:AssumeRole`, and there is no `Resource` element: in effect, the resource is the role the policy is attached to. Nothing in it says what the role can do; that is the permissions policy's job.
 
 The AWS CLI reference for [`sts get-caller-identity`](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) shows the command called with an IAM user's credentials:
 

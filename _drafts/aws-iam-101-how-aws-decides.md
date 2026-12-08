@@ -61,7 +61,7 @@ A boundary is a ceiling. A user whose boundary allows S3 still can't use S3 unti
 
 SCPs can limit even the root user of a member account. "An SCP restricts permissions for IAM users and roles in member accounts, including the member account's root user." So in a standalone account the root user has full access, but in a member account of an organization, SCPs limit the root user too. They have limits of their own: "SCPs don't affect users or roles in the management account", and they "do not affect any service-linked role."
 
-**Session policies.** A session policy can be passed when temporary credentials are requested, which post 4 covers. The [policies page](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) says "Session policies limit permissions for a created session, but do not grant permissions." The session gets "the intersection of the identity-based policies for the IAM entity (user or role) used to create the session and the session policies."
+**Session policies.** A session policy can be passed when temporary credentials are requested. The [policies page](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) says "Session policies limit permissions for a created session, but do not grant permissions." The session gets "the intersection of the identity-based policies for the IAM entity (user or role) used to create the session and the session policies."
 
 A boundary caps what identity-based policies can grant, and an explicit Deny in it blocks the action outright. Within one account, a resource-based policy that names a user directly is a documented exception to the cap; the boundaries page has the details.
 
