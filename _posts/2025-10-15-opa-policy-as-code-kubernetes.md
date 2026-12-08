@@ -4,6 +4,7 @@ title: "Demystifying OPA: Using Open Policy Agent for Policy-as-Code in Kubernet
 date: 2025-10-15 14:30:00 +0530
 tags: [Kubernetes, OPA, Policy-as-Code, Cloud Security, DevSecOps]
 excerpt: "A practical guide to enforcing security policies in Kubernetes using Open Policy Agent and Rego."
+last_modified_at: 2026-12-08 10:10:00 +0530
 ---
 
 ## Introduction
@@ -22,15 +23,15 @@ Open Policy Agent is an open-source, graduated CNCF project that decouples **pol
 
 - **Policy**: A set of rules written in Rego that define what is allowed or denied
 - **Query**: A request sent to OPA to evaluate whether an action complies with a policy
-- **Decision**: OPA's response indicating whether the action is permitted, denied, or requires modification
+- **Decision**: OPA's answer to a query: any structured data, such as allow/deny, a list of violation messages, or values to apply
 
 ### Why OPA for Kubernetes?
 
-Kubernetes admission controllers intercept API requests before resources are created. OPA integrates with Kubernetes as a **validating admission webhook**, allowing you to:
+Kubernetes admission controllers intercept API requests before resources are created. OPA integrates with Kubernetes through Gatekeeper, which runs admission webhooks and an audit controller, allowing you to:
 
-- **Reject** non-compliant deployments before they reach the cluster
-- **Mutate** resources to apply default security settings automatically
-- **Audit** existing resources for policy violations
+- **Reject** non-compliant deployments before they reach the cluster (validating webhook)
+- **Mutate** resources to apply default security settings automatically (a separate mutation webhook, configured with mutator resources rather than Rego)
+- **Audit** existing resources for policy violations (a periodic audit, not a webhook)
 
 ---
 
@@ -38,11 +39,11 @@ Kubernetes admission controllers intercept API requests before resources are cre
 
 | Feature | OPA | Kyverno | PodSecurityPolicy (Deprecated) |
 |---------|-----|---------|-------------------------------|
-| **Language** | Rego (declarative) | YAML-based policies | YAML-based |
-| **Scope** | Multi-system (K8s, Terraform, etc.) | Kubernetes-specific | Kubernetes-specific |
-| **Mutation Support** | Yes (via Gatekeeper) | Yes | No |
+| **Language** | Rego (declarative) | YAML and CEL | YAML-based |
+| **Scope** | Multi-system (K8s, Terraform, etc.) | Kubernetes-first; also JSON payloads and a CLI | Kubernetes-specific |
+| **Mutation Support** | Yes (via Gatekeeper) | Yes | Limited (defaults only) |
 | **Learning Curve** | Moderate | Low | Low |
-| **Community** | Large (CNCF Graduated) | Growing | Deprecated in K8s 1.25 |
+| **Community** | Large (CNCF Graduated) | Large (CNCF Graduated) | Deprecated in K8s 1.21, removed in 1.25 |
 
 While Kyverno offers an easier learning curve for Kubernetes-only use cases, OPA's flexibility makes it ideal for organizations standardizing policy enforcement across multiple platforms.
 
@@ -80,7 +81,7 @@ When a user attempts to create a Deployment, the API server forwards the request
 
 ### Prerequisites
 
-- A running Kubernetes cluster (v1.16+)
+- A running Kubernetes cluster on a supported Kubernetes version (see the [Gatekeeper install docs](https://open-policy-agent.github.io/gatekeeper/website/docs/install))
 - `kubectl` configured to access the cluster
 
 ### Installation
@@ -101,7 +102,7 @@ You should see pods like `gatekeeper-controller-manager` running.
 
 ## Writing Your First Rego Policy
 
-Let's create a policy that ensures all Kubernetes Deployments have **CPU and memory resource limits** defined. This prevents resource exhaustion and improves cluster stability.
+Let's create a policy that ensures all Kubernetes Deployments have **CPU and memory resource limits** defined. This helps prevent resource exhaustion and improves cluster stability.
 
 ### Step 1: Create a ConstraintTemplate
 
@@ -307,6 +308,8 @@ This allows security teams to identify non-compliant resources without disruptin
 
 ## Advanced OPA Use Cases
 
+These snippets use the Rego v0 syntax that Gatekeeper's `rego:` field expects. In OPA 1.0 and later, and in a ConstraintTemplate that opts in to Rego v1 (under `code`, with `engine: Rego` and `version: "v1"` in its `source`), write `violation contains {"msg": msg} if { ... }` instead.
+
 ### 1. Enforcing Image Registry Restrictions
 
 Prevent deployment of images from untrusted registries:
@@ -362,7 +365,7 @@ violation[{"msg": msg}] {
 
 ## Conclusion
 
-Open Policy Agent transforms Kubernetes security from reactive to proactive. By codifying security requirements as Rego policies, you ensure that compliance is **automated**, **auditable**, and **enforced consistently** across all clusters.
+Open Policy Agent helps move Kubernetes security from reactive to proactive. Codifying security requirements as Rego policies makes compliance **automated**, **auditable**, and **consistent** across the clusters where the policies are installed.
 
 Whether you're preventing resource exhaustion, enforcing image registry restrictions, or requiring security labels, OPA Gatekeeper provides a flexible, scalable solution for Policy-as-Code in Kubernetes.
 

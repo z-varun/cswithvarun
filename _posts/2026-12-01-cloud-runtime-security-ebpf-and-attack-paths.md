@@ -3,11 +3,12 @@ layout: post
 title: "Cloud Runtime Security with eBPF: Cutting Alert Noise with Real Execution Context"
 date: 2026-12-01 09:00:00 +0530
 tags: [Cybersecurity, Cloud Security, Kubernetes, eBPF, Runtime Security]
-description: "Why static container scans drown security teams in thousands of unexploitable CVEs, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."
-excerpt: "Why static container scans drown security teams in thousands of unexploitable CVEs, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."
+description: "Why static container scans drown security teams in thousands of CVEs, most of them in packages never loaded at runtime, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."
+excerpt: "Why static container scans drown security teams in thousands of CVEs, most of them in packages never loaded at runtime, and how eBPF-based runtime observability and attack-path correlation turn visibility into surgical action."
+last_modified_at: 2026-12-08 10:10:00 +0530
 ---
 
-Open any enterprise container vulnerability dashboard and you will see the same demoralizing picture: **thousands of high and critical CVEs** across production images. Most security teams know the uncomfortable truth—Sysdig's 2023 Cloud-Native Security and Usage Report found that only 15% of critical and high vulnerabilities with an available fix sit in packages actually loaded at runtime, and many of the rest live in non-routable internal containers behind strict network policies.
+Open any enterprise container vulnerability dashboard and you will see the same demoralizing picture: **thousands of high and critical CVEs** across production images. Most security teams know the uncomfortable truth—Sysdig's 2023 Cloud-Native Security and Usage Report found that only 15% of critical and high vulnerabilities with an available fix sit in packages actually loaded at runtime. Many of the rest may also sit in internal containers that can't be reached from outside.
 
 Static scanning at build time is still necessary, but by itself it creates **alert fatigue without risk reduction**. That is why cloud-native security has shifted heavily toward **runtime context powered by eBPF**—correlating what is *actually executing in the kernel* with cloud identity and network exposure to surface the handful of attack paths that genuinely matter.
 
@@ -27,7 +28,7 @@ Kernel Space:  [Syscalls / Sockets / File Open / Process Exec]   │
                      └──────────► [eBPF Programs + Ring Buffer] ─┘
 ```
 
-Because eBPF observes directly inside the kernel, it sees **every process execution, file read, DNS lookup, TCP connection, and privilege change** across every container on the node—even for distroless images, statically linked Go binaries, or containers spawned five seconds ago.
+Because eBPF observes directly inside the kernel, it can see **process executions, file opens, DNS lookups, TCP connections, and privilege changes** across every container on the node, depending on which hooks the agent attaches—even for distroless images, statically linked Go binaries, or containers spawned five seconds ago.
 
 ## Using Runtime Context to Cut Most of the CVE Noise
 
@@ -37,7 +38,7 @@ The biggest quick win from runtime eBPF telemetry isn't even threat detection—
 2. Runtime eBPF tracks which shared libraries (`.so`), JARs, Python modules, and binaries are actually `open()`ed and mapped into memory over a 7-day observation window.
 3. Cloud posture metadata (CNAPP) overlays whether the workload is internet-facing and what IAM permissions its service account holds.
 
-Suddenly, 42 theoretical CVEs collapse down to **3 actively loaded, internet-reachable vulnerabilities on workloads holding sensitive IAM roles**. Developers stop ignoring security tickets because every ticket they receive is demonstrably real and exploitable.
+Suddenly, 42 theoretical CVEs collapse down to **3 actively loaded, internet-reachable vulnerabilities on workloads holding sensitive IAM roles**. Developers are more likely to act on security tickets because each one points at code that is actually loaded and reachable.
 
 > [!TIP]
 > Never delete build-time scanning when you add runtime reachability—keep build gates for newly introduced critical CVEs and supply chain checks, and use runtime reachability to prioritize your existing backlog without burning out engineering teams.
@@ -83,7 +84,7 @@ spec:
             - action: Sigkill
 ```
 
-Look how surgical that is: a legitimate application binary written in Go or Java can still read its own projected service account token if needed, while an attacker who pops a shell or runs `curl` inside the container gets killed immediately when attempting to read the Kubernetes service account token or `/etc/shadow`. One catch: Tetragon resolves symlinks, so list the real binary paths (`readlink -f /bin/sh`) for your base images—on Debian-based images `/bin/sh` is really `/usr/bin/dash`, and on Alpine it is `/bin/busybox`.
+Look how targeted that is: a legitimate application binary written in Go or Java can still read its own projected service account token if needed, while a shell, `curl` or `wget` that tries to open the Kubernetes service account token or `/etc/shadow` is killed. That alone doesn't stop a shell from running `cat` or `python3` to read the file, because `matchBinaries` checks only the process that opens it. Add `followChildren: true` to the `matchBinaries` entry to cover programs the shell starts too, but first check that no legitimate process in the pod is started through `sh -c` (an entrypoint script, for example), or it will be killed too. One catch: Tetragon resolves symlinks, so list the real binary paths (`readlink -f /bin/sh`) for your base images—on Debian-based images `/bin/sh` is really `/usr/bin/dash`, and on Alpine it is `/bin/busybox`.
 
 ## Five High-Signal Runtime Detections Worth Starting With
 
@@ -100,12 +101,12 @@ Avoid turning on 200 noisy default rules on day one—you will drown your SOC in
 
 ## Correlating Runtime Events with Cloud Attack Paths
 
-A single runtime alert ("`curl` executed in pod `worker-7f9b`") becomes 10× more actionable when enriched automatically with Kubernetes and cloud context before hitting the SOC:
+A single runtime alert ("`curl` executed in pod `worker-7f9b`") becomes far more actionable when enriched automatically with Kubernetes and cloud context before hitting the SOC:
 - **Pod & Image:** `namespace=billing`, `image=registry.internal/billing/worker@sha256:...`
 - **Identity:** `ServiceAccount=billing-worker` → IAM Role `arn:aws:iam::...:role/billing-s3-read`
 - **Network Exposure:** Internal only, egress allowed to `s3.amazonaws.com`
 - **Process Tree:** `java (PID 1)` → `sh (PID 412)` → `curl http://169.254.169.254/... (PID 413)`
 
-That single enriched event tells an on-call responder *everything*: probable RCE inside the JVM, immediate credential-theft attempt, exact IAM role to revoke, and exact container image to isolate.
+That single enriched event tells an on-call responder most of what they need: probable RCE inside the JVM, immediate credential-theft attempt, exact IAM role to revoke, and exact container image to isolate.
 
 Cloud security doesn't suffer from a shortage of findings anymore—it suffers from a shortage of context. Pairing eBPF runtime telemetry with cloud identity and exposure graphs turns thousands of noisy alerts into a short list of surgical actions.

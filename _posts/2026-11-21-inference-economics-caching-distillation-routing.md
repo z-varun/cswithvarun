@@ -5,7 +5,7 @@ date: 2026-11-21 09:00:00 +0530
 tags: [AI Engineering, FinOps, Inference, Cloud Architecture, Performance]
 description: "A practical FinOps playbook for production AI workloads: structuring prompts for cache hits, tiering models by difficulty, batching offline jobs, and distilling high-volume paths."
 excerpt: "A practical FinOps playbook for production AI workloads: structuring prompts for cache hits, tiering models by difficulty, batching offline jobs, and distilling high-volume paths."
-last_modified_at: 2026-12-08 08:30:00 +0530
+last_modified_at: 2026-12-08 10:10:00 +0530
 ---
 
 When teams launch their first AI feature, inference cost rarely shows up as a blocker. A handful of engineers testing a workflow may spend very little. Then the feature rolls out to production, runs on every pull request or customer ticket, and inference can quickly become one of the fastest-growing line items on the cloud bill.
@@ -16,7 +16,7 @@ The good news is that production LLM bills often carry **avoidable waste**, freq
 
 Before optimizing anything, break down your monthly bill along four dimensions:
 
-- **Input tokens vs. output tokens.** Output tokens typically cost 3× to 8× more than input tokens—and reasoning tokens count as output.
+- **Input tokens vs. output tokens.** Output tokens often cost several times more than input tokens—and reasoning tokens count as output.
 - **Uncached vs. cached input tokens.** Prompt caching typically bills cache hits at 5% to 10% of the normal input price (some models go lower), though some providers charge a premium on the first cache write, and it cuts time-to-first-token noticeably.
 - **Synchronous vs. asynchronous workloads.** Offline indexing, nightly classification, and bulk evaluation do not need real-time latency.
 - **Cost per feature and per user.** A single runaway agent workflow can account for a large share of total spend.

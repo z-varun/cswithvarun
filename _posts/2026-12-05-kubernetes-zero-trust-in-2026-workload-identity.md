@@ -5,6 +5,7 @@ date: 2026-12-05 09:00:00 +0530
 tags: [Cybersecurity, Kubernetes, Zero Trust, DevSecOps, Cloud Security]
 description: "Building practical zero-trust inside production Kubernetes clusters: cryptographic workload identity with SPIFFE, L3/L4/L7 Cilium network policies, Pod Security Standards, and admission guardrails."
 excerpt: "Building practical zero-trust inside production Kubernetes clusters: cryptographic workload identity with SPIFFE, L3/L4/L7 Cilium network policies, Pod Security Standards, and admission guardrails."
+last_modified_at: 2026-12-08 10:10:00 +0530
 ---
 
 By default, a Kubernetes cluster is a flat, trusting network. Any pod in `namespace-a` can open a TCP connection to any pod in `namespace-b`, scrape internal metrics endpoints, probe unauthenticated Redis caches, or query the cloud metadata service—and many teams still ship containers running as `root` with broad Linux capabilities and auto-mounted service account tokens they never use.
@@ -15,20 +16,20 @@ By default, a Kubernetes cluster is a flat, trusting network. Any pod in `namesp
 
 IP addresses inside Kubernetes are ephemeral and meaningless as a security boundary. A pod that owned `10.24.3.18` ten seconds ago may be replaced by a completely different workload ten seconds later.
 
-Zero trust starts by giving every workload a **short-lived, cryptographically verifiable identity**—an X.509 certificate or JWT issued via **SPIFFE/SPIRE** (or integrated directly into a mesh like Istio/Cilium) carrying a structured SPIFFE ID:
+Zero trust starts by giving every workload a **short-lived, cryptographically verifiable identity**—an X.509 certificate or JWT issued via **SPIFFE/SPIRE** (or built into a mesh such as Istio; Cilium's SPIFFE-based mutual authentication is in beta) carrying a structured SPIFFE ID:
 
 ```text
 spiffe://prod.acme.internal/ns/payments/sa/checkout-api
 ```
 
 Why this matters in practice:
-- **Automatic mTLS everywhere.** With a mesh or SPIFFE-aware clients, services authenticate *both* sides of every east-west connection using short-lived, automatically rotated certificates (SPIRE defaults to 1-hour SVIDs, Istio to 24-hour workload certificates)—no static TLS secrets to rotate by hand.
+- **Automatic mTLS.** With a mesh or SPIFFE-aware clients, services can authenticate both sides of east-west connections using short-lived, automatically rotated certificates (SPIRE defaults to 1-hour SVIDs, Istio to 24-hour workload certificates)—no static TLS secrets to rotate by hand.
 - **Zero static cloud secrets.** Workloads exchange their projected service account token or SPIFFE JWT for short-lived cloud IAM credentials (AWS IRSA or EKS Pod Identity, Workload Identity Federation for GKE, Vault JWT auth).
-- **Disable unused API tokens by default.** Most application pods never talk to the Kubernetes API server. Set `automountServiceAccountToken: false` on every pod spec (and on the default ServiceAccount) unless the workload genuinely requires API access.
+- **Disable unused API tokens by default.** Many application pods never talk to the Kubernetes API server. Set `automountServiceAccountToken: false` on pod specs (and on the default ServiceAccount) unless the workload genuinely requires API access.
 
 ## Layer 2: Default-Deny, Identity-Aware Networking with Cilium
 
-Traditional `iptables`-based `NetworkPolicy` enforcement scales poorly at high pod churn and stops at Layer 4 (IP + port). **Cilium** enforces policies directly in the kernel via eBPF using **pod identity labels**—and supports Layer 7 (HTTP method/path, gRPC, DNS FQDN) rules where needed.
+The standard `NetworkPolicy` API stops at Layer 4 (IP + port), and iptables-based enforcement can struggle to scale with high pod churn. **Cilium** enforces Layer 3/4 policies in the kernel via eBPF using **pod identity labels**, and supports Layer 7 rules (HTTP method/path, gRPC, DNS names), which it applies through a node-local Envoy proxy.
 
 Start every production namespace with a **default-deny baseline** (blocking all unexpected ingress and egress except cluster DNS), then layer explicit per-service policies:
 
@@ -83,11 +84,11 @@ Look at what that single policy shuts down:
 - Even internal ingress is restricted to `POST /v1/checkout` and `GET /healthz` exclusively from `envoy-gateway`.
 
 > [!TIP]
-> Use **Hubble** (Cilium's eBPF flow observability layer) to observe live traffic flows in staging and production for a week before locking down a namespace. Generating baseline `CiliumNetworkPolicy` drafts from observed flows prevents accidental outages and turns network hardening into a low-friction PR for service owners.
+> Use **Hubble** (Cilium's eBPF flow observability layer) to observe live traffic flows in staging and production for a week before locking down a namespace. Writing baseline `CiliumNetworkPolicy` drafts from the observed flows (Cilium's policy audit mode logs what a policy would drop without dropping it) helps prevent accidental outages and turns network hardening into a low-friction PR for service owners.
 
 ## Layer 3: Enforce Kubernetes Pod Security Standards (Restricted)
 
-Skip custom mutating hacks for basic container hygiene—Kubernetes ships **Pod Security Admission (PSA)** built directly into the API server. Labeling production namespaces with the `restricted` profile immediately blocks privileged containers, hostPath mounts, hostNetwork/hostPID sharing, running as root, and unneeded Linux capabilities:
+Skip custom mutating hacks for basic container hygiene—Kubernetes ships **Pod Security Admission (PSA)** built directly into the API server. Labeling production namespaces with the `restricted` profile makes the API server reject new pods that use privileged containers, hostPath mounts, hostNetwork/hostPID sharing, running as root, or unneeded Linux capabilities. Pods already running are not stopped: adding the label only warns about them, so roll each workload to bring it into line.
 
 ```yaml
 apiVersion: v1
@@ -153,4 +154,4 @@ Workload zero trust collapses if anyone can read `etcd` or hold cluster-admin RB
 - Encrypt Kubernetes Secrets at rest in `etcd` with a cloud KMS provider—better yet, mount secrets at runtime with the Secrets Store CSI Driver (e.g. the Vault provider, without `secretObjects` sync) so they never land in `etcd`. External Secrets Operator removes hand-managed secrets but still writes Kubernetes Secrets.
 - Audit RBAC bindings continuously: eliminate `cluster-admin` for daily engineering work, use short-lived JIT elevation for incident debugging, and forbid `pods/exec` and `secrets` read in production namespaces by default.
 
-Zero-trust Kubernetes isn't a single switch—it is four clear layers working together: SPIFFE/mTLS identity, Cilium default-deny networking, `restricted` Pod Security Standards, and fast CEL/Cosign admission guardrails. Roll them out namespace by namespace in audit mode first, and you get genuine defense-in-depth without slowing down deployments.
+Zero-trust Kubernetes isn't a single switch—it is four clear layers working together: SPIFFE/mTLS identity, Cilium default-deny networking, `restricted` Pod Security Standards, and CEL and signature-verification admission guardrails. Roll them out namespace by namespace in audit mode first, and you get defense in depth with little friction for deployments.
