@@ -1,9 +1,12 @@
 ---
 layout: post
 title: "Passkeys Explained: How They Work and Why They Resist Phishing"
+date: 2026-12-08 20:41:00 +0530
 tags: [Cybersecurity, Passkeys, Authentication, WebAuthn, FIDO2]
 description: "What a passkey is, how it signs a person in with a key pair instead of a password, how FIDO2 and WebAuthn fit together, why a passkey can't be used on a lookalike site, the difference between synced and device-bound passkeys, and the account risks that remain."
 excerpt: "What a passkey is, how it signs a person in with a key pair instead of a password, how FIDO2 and WebAuthn fit together, why a passkey can't be used on a lookalike site, the difference between synced and device-bound passkeys, and the account risks that remain."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/passkeys-explained"
+quiz_title: "Passkeys explained"
 ---
 
 A password is a shared secret. The person knows it, the website checks it, and anyone else who learns it can use it. That is what makes phishing work: a convincing copy of a sign-in page asks for the secret, and the person types it in.

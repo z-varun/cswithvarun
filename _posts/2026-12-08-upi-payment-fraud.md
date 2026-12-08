@@ -1,9 +1,12 @@
 ---
 layout: post
 title: "UPI Payment Fraud: How Common Scams Work and How to Report Them"
+date: 2026-12-08 20:51:00 +0530
 tags: [Cybersecurity, UPI, Payments, Fraud, Fundamentals]
 description: "How the most common UPI scams work, from requests to approve a payment and QR codes to screen-sharing apps and fake customer support, the one rule that defeats most of them (a UPI PIN is only ever entered to pay), and how to report a fraud."
 excerpt: "How the most common UPI scams work, from requests to approve a payment and QR codes to screen-sharing apps and fake customer support, the one rule that defeats most of them (a UPI PIN is only ever entered to pay), and how to report a fraud."
+quiz_url: "https://quiz.cswithvarun.com/#/blog/upi-payment-fraud"
+quiz_title: "UPI payment fraud"
 ---
 
 UPI, the Unified Payments Interface run by the National Payments Corporation of India (NPCI), moves money between bank accounts from a phone. The scams below don't break into anything. They persuade the account holder to approve a payment, or to hand over what approves one.
