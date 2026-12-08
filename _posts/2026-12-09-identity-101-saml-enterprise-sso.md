@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Identity 101: SAML and Enterprise Single Sign-On"
+date: 2026-12-09 01:04:00 +0530
 tags: [Identity, Identity 101, SAML, Single Sign-On, Federation]
 description: "What single sign-on and federation mean, how SAML 2.0 carries a signed assertion from an identity provider to an application through the browser, what the application must check before it trusts one, why the identity provider's signing key is so valuable, and why turning off an account at the identity provider doesn't end every session at once."
 excerpt: "What single sign-on and federation mean, how SAML 2.0 carries a signed assertion from an identity provider to an application through the browser, what the application must check before it trusts one, why the identity provider's signing key is so valuable, and why turning off an account at the identity provider doesn't end every session at once."
 series: identity-101
 ---
 
-*Previously in this series: Identity 101: OpenID Connect, Signing In with Someone Else's Account, on how an ID token adds sign-in to OAuth 2.0 and how an app must check it.*
+*Previously in this series: [Identity 101: OpenID Connect, Signing In with Someone Else's Account](/blog/2026/12/09/identity-101-openid-connect/), on how an ID token adds sign-in to OAuth 2.0 and how an app must check it.*
 
 Post 1 split sign-in into roles: a verifier that checks the user's authenticators, and a relying party that acts on the result. In a company, one identity provider often signs everyone in, and many applications accept its word instead of keeping passwords of their own.
 

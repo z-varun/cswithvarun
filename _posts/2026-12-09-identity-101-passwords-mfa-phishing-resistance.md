@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Identity 101: Passwords, MFA and What Makes Sign-In Phishing-Resistant"
+date: 2026-12-09 00:34:00 +0530
 tags: [Identity, Identity 101, MFA, Phishing Resistance, Passwords]
 description: "What a password can and can't prove, what counts as more than one factor, how one-time codes and push approvals work, why a code typed into a page can be relayed by a phishing site, and the two ways a sign-in method can be bound to the real site so that relaying fails."
 excerpt: "What a password can and can't prove, what counts as more than one factor, how one-time codes and push approvals work, why a code typed into a page can be relayed by a phishing site, and the two ways a sign-in method can be bound to the real site so that relaying fails."
 series: identity-101
 ---
 
-*Previously in this series: Identity 101: Identification, Authentication and Authorization, which separated the three questions every sign-in answers and named the roles in a digital identity system, including the verifier that checks a claimant's proof.*
+*Previously in this series: [Identity 101: Identification, Authentication and Authorization](/blog/2026/12/09/identity-101-identification-authentication-authorization/), which separated the three questions every sign-in answers and named the roles in a digital identity system, including the verifier that checks a claimant's proof.*
 
 This post is about that proof: what a password can't prove, what a second factor adds, and why only some methods stop a fake site from relaying what the user types.
 
@@ -164,4 +165,4 @@ The code depends only on the key and the time. Nothing names the website, so a c
 
 The free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic covers password guidance, factors and MFA, and the free [Passkeys explained](https://quiz.cswithvarun.com/#/blog/passkeys-explained) quiz covers the passkeys post. **Go deeper** (part of a paid plan): the story [From phishing email to breach](https://quiz.cswithvarun.com/#/story/phishing-breach), whose steps include a fake login page and an MFA fatigue attack, and the [Passkeys and passwordless sign-in](https://quiz.cswithvarun.com/#/cyber-security/passkeys) topic.
 
-**Next in this series:** *Identity 101: OAuth 2.0, Letting an App Act for You Without Your Password*, on giving an app limited access to an account without handing it the password.
+**Next in this series:** [*Identity 101: OAuth 2.0, Letting an App Act for You Without Your Password*](/blog/2026/12/09/identity-101-oauth-2/), on giving an app limited access to an account without handing it the password.

@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Identity 101: OpenID Connect, Signing In with Someone Else's Account"
+date: 2026-12-09 00:54:00 +0530
 tags: [Cybersecurity, Identity, Identity 101, OpenID Connect, JWT]
 description: "How OpenID Connect adds sign-in to OAuth 2.0, what an ID token says and how an app must check it, why the issuer and subject together are the only stable user identifier, how an ID token differs from an access token, and why a JWT is signed but not secret."
 excerpt: "How OpenID Connect adds sign-in to OAuth 2.0, what an ID token says and how an app must check it, why the issuer and subject together are the only stable user identifier, how an ID token differs from an access token, and why a JWT is signed but not secret."
 series: identity-101
 ---
 
-*Previously in this series: Identity 101: OAuth 2.0, Letting an App Act for You Without Your Password, on how an app gets a limited key to some of your data without ever seeing your password.*
+*Previously in this series: [Identity 101: OAuth 2.0, Letting an App Act for You Without Your Password](/blog/2026/12/09/identity-101-oauth-2/), on how an app gets a limited key to some of your data without ever seeing your password.*
 
 OAuth 2.0 gives an app an access token so it can call an API on a user's behalf. It does not tell the app who the user is. The OpenID Connect specification says so in its introduction: "without profiling OAuth 2.0, it is incapable of providing information about the authentication of an End-User."
 
@@ -188,4 +189,4 @@ For OpenID Connect tokens used by CI pipelines and workloads instead of people, 
 
 **Go deeper** (part of a paid plan): the [Identity and access management](https://quiz.cswithvarun.com/#/cyber-security/identity-access) topic includes questions on OpenID Connect, and the blog topic [Non-human identities](https://quiz.cswithvarun.com/#/blog/non-human-identities) covers OIDC tokens in CI.
 
-**Next in this series:** *Identity 101: SAML and Enterprise Single Sign-On*, on how SAML carries a signed assertion from an identity provider to an app, what the app must check, and why disabling an account doesn't end every session at once.
+**Next in this series:** [*Identity 101: SAML and Enterprise Single Sign-On*](/blog/2026/12/09/identity-101-saml-enterprise-sso/), on how SAML carries a signed assertion from an identity provider to an app, what the app must check, and why disabling an account doesn't end every session at once.

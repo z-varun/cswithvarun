@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Identity 101: OAuth 2.0, Letting an App Act for You Without Your Password"
+date: 2026-12-09 00:44:00 +0530
 tags: [Identity, Identity 101, OAuth, PKCE, Authorization]
 description: "The problem OAuth 2.0 solves, its four roles, what access tokens, scopes and refresh tokens are, how the authorization code flow with PKCE works, which older flows current guidance rules out, and why OAuth on its own is not a way to log a user in."
 excerpt: "The problem OAuth 2.0 solves, its four roles, what access tokens, scopes and refresh tokens are, how the authorization code flow with PKCE works, which older flows current guidance rules out, and why OAuth on its own is not a way to log a user in."
 series: identity-101
 ---
 
-*Previously in this series: Identity 101: Passwords, MFA and What Makes Sign-In Phishing-Resistant, on what each sign-in method proves and which methods a fake site can't relay.*
+*Previously in this series: [Identity 101: Passwords, MFA and What Makes Sign-In Phishing-Resistant](/blog/2026/12/09/identity-101-passwords-mfa-phishing-resistance/), on what each sign-in method proves and which methods a fake site can't relay.*
 
 The first two posts were about a person proving who they are to a service. This post adds a third party: a calendar app that wants to read your tasks from a project tool, or a printing service that wants your photos. The app needs some access to your account, and it should not get your password.
 
@@ -150,4 +151,4 @@ openssl rand 32 | base64 | tr '+/' '-_' \
 
 Workload identities and the tokens they use are covered in [Non-Human Identities: Taming Service Accounts, Workload Tokens, and Shadow Secrets](/blog/2026/11/28/non-human-identities-securing-machine-sprawl/). The free [Securing AI agents and MCP servers](https://quiz.cswithvarun.com/#/blog/securing-agents-mcp) topic asks about tokens an agent uses on a user's behalf. **Go deeper** (part of a paid plan): the [Identity and access management](https://quiz.cswithvarun.com/#/cyber-security/identity-access) topic has practice questions on OAuth roles, grants, PKCE and scopes.
 
-**Next in this series:** *Identity 101: OpenID Connect, Signing In with Someone Else's Account*, on how OpenID Connect adds sign-in on top of OAuth 2.0, and the checks an app must make on the ID token it receives.
+**Next in this series:** [*Identity 101: OpenID Connect, Signing In with Someone Else's Account*](/blog/2026/12/09/identity-101-openid-connect/), on how OpenID Connect adds sign-in on top of OAuth 2.0, and the checks an app must make on the ID token it receives.

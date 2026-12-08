@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Identity 101: Identification, Authentication and Authorization"
+date: 2026-12-09 00:24:00 +0530
 tags: [Identity, Identity 101, Authentication, Authorization, Security]
 description: "The three questions every sign-in answers (who do you claim to be, can you prove it, what may you do), the roles NIST names in a digital identity system, why proving who someone is in real life is a separate step from logging in, what a session carries afterward, and why authorization must be checked on every request."
 excerpt: "The three questions every sign-in answers (who do you claim to be, can you prove it, what may you do), the roles NIST names in a digital identity system, why proving who someone is in real life is a separate step from logging in, what a session carries afterward, and why authorization must be checked on every request."
@@ -133,4 +134,4 @@ What happened:
 
 For authentication versus authorization in a wider setting, try the free topic [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) on the quiz site. **Go deeper** (part of a paid plan): the topic [Identity and access management](https://quiz.cswithvarun.com/#/cyber-security/identity-access), on access-control models, account life cycles, OAuth, OpenID Connect and SAML.
 
-**Next in this series:** *Identity 101: Passwords, MFA and What Makes Sign-In Phishing-Resistant*, on what a password can and can't prove, what counts as a second factor, and why some sign-in methods can't be relayed by a fake site.
+**Next in this series:** [*Identity 101: Passwords, MFA and What Makes Sign-In Phishing-Resistant*](/blog/2026/12/09/identity-101-passwords-mfa-phishing-resistance/), on what a password can and can't prove, what counts as a second factor, and why some sign-in methods can't be relayed by a fake site.
