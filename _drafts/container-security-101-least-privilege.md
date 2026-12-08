@@ -26,9 +26,9 @@ Two further steps exist for when that isn't enough. User namespace remapping mak
 
 ## Capabilities: Root Split Into Pieces
 
-Root's power isn't one switch. The [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) man page explains: "Linux divides the privileges traditionally associated with superuser into distinct units, known as capabilities, which can be independently enabled and disabled." `CAP_CHOWN` changes file owners; `CAP_NET_BIND_SERVICE` binds ports below 1024; and so on.
+Root's power isn't one switch. The [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) man page explains: "Linux divides the privileges traditionally associated with superuser into distinct units, known as capabilities, which can be independently enabled and disabled." `CAP_CHOWN` changes file owners; `CAP_KILL` bypasses the permission checks for sending signals; and so on.
 
-Docker starts each container with a reduced set of capabilities, which is why its root is weaker than the host's. Its security page advises going further: "The best practice for users would be to remove all capabilities except those explicitly required for their processes." In practice that means `--cap-drop ALL`, then `--cap-add` for the one capability a failing operation names. A web server that must bind port 80 needs `NET_BIND_SERVICE` and nothing more.
+Docker starts each container with a reduced set of capabilities, which is why its root is weaker than the host's. Its security page advises going further: "The best practice for users would be to remove all capabilities except those explicitly required for their processes." In practice that means `--cap-drop ALL`, then `--cap-add` for the one capability a failing operation names. A start-up script that only changes file owners needs `CHOWN` and nothing more, as the example below shows.
 
 One capability deserves its own warning. Many unrelated kernel checks rely on `CAP_SYS_ADMIN`, and capabilities(7) says it "can plausibly be called "the new root"".
 
