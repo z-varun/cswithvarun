@@ -18,3 +18,5 @@ identity-101:
   title: "Identity 101"
 kubernetes-101:
   title: "Kubernetes 101"
+container-security-101:
+  title: "Containers and Docker Security 101"
