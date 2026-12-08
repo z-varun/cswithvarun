@@ -16,3 +16,5 @@ web-security-101:
   title: "Web Security 101"
 identity-101:
   title: "Identity 101"
+kubernetes-101:
+  title: "Kubernetes 101"
