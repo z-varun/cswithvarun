@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS IAM 101: Roles and Temporary Credentials"
+date: 2026-12-08 12:36:00 +0530
 tags: [AWS, AWS IAM 101, IAM, IAM Roles, AWS STS]
 description: "How a role is used: the trust policy that says who may assume it, the permissions policy that says what it can do, AssumeRole and STS, credentials that expire on their own, instance profiles for EC2, and why all of this beats a long-term access key. Plus how aws sts get-caller-identity shows who AWS thinks you are."
 excerpt: "How a role is used: the trust policy that says who may assume it, the permissions policy that says what it can do, AssumeRole and STS, credentials that expire on their own, instance profiles for EC2, and why all of this beats a long-term access key. Plus how aws sts get-caller-identity shows who AWS thinks you are."
 series: aws-iam-101
 ---
 
-*Previously in this series: AWS IAM 101: How AWS Decides to Allow or Deny a Request, on implicit and explicit deny and how policy types combine.*
+*Previously in this series: [AWS IAM 101: How AWS Decides to Allow or Deny a Request](/blog/2026/12/08/aws-iam-101-how-aws-decides/), on implicit and explicit deny and how policy types combine.*
 
 Post 1 described a role as an identity with no password and no access keys of its own, which anyone allowed can assume. That raises practical questions. Who is allowed? What does assuming it actually return? And how does code running on a server get a role's credentials without anyone pasting a key into it?
 
@@ -136,4 +137,4 @@ The service in the ARN is now `sts`, not `iam`, the resource type is `assumed-ro
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on attached roles versus long-lived keys and on instance metadata. On the blog, [Non-Human Identities: Taming Service Accounts, Workload Tokens, and Shadow Secrets](https://www.cswithvarun.com/blog/2026/11/28/non-human-identities-securing-machine-sprawl/) shows a trust policy that lets a CI pipeline assume a role through OIDC instead of storing keys, and [Identity-First Cloud Detection and Response](https://www.cswithvarun.com/blog/2026/12/06/identity-first-cloud-detection-and-response/) covers detecting misuse of cloud identities.
 
-**Next in this series:** *AWS IAM 101: Least Privilege in Practice*, the last post, on narrowing permissions to what a task needs.
+**Next in this series:** [*AWS IAM 101: Least Privilege in Practice*](/blog/2026/12/08/aws-iam-101-least-privilege/), the last post, on narrowing permissions to what a task needs.

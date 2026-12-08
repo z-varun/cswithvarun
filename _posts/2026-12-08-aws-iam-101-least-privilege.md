@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS IAM 101: Least Privilege in Practice"
+date: 2026-12-08 12:46:00 +0530
 tags: [AWS, AWS IAM 101, IAM, Least Privilege, Cloud Security]
 description: "Granting only what a task needs, step by step: start from AWS managed policies and narrow them, use conditions, read what IAM's last accessed information and IAM Access Analyzer's policy generation tell you, remove unused credentials, and require MFA."
 excerpt: "Granting only what a task needs, step by step: start from AWS managed policies and narrow them, use conditions, read what IAM's last accessed information and IAM Access Analyzer's policy generation tell you, remove unused credentials, and require MFA."
 series: aws-iam-101
 ---
 
-*Previously in this series: AWS IAM 101: Roles and Temporary Credentials, on trust policies, AssumeRole and credentials that expire on their own.*
+*Previously in this series: [AWS IAM 101: Roles and Temporary Credentials](/blog/2026/12/08/aws-iam-101-roles-temporary-credentials/), on trust policies, AssumeRole and credentials that expire on their own.*
 
 The first four posts explained how IAM works: who can act, how a policy reads, how AWS decides, and how roles hand out credentials. This last post is about using that knowledge to grant less.
 

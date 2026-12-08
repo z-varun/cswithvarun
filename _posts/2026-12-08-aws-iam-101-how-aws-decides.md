@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS IAM 101: How AWS Decides to Allow or Deny a Request"
+date: 2026-12-08 12:26:00 +0530
 tags: [AWS, AWS IAM 101, IAM, IAM Policies, Cloud Security]
 description: "What happens when a request reaches AWS: everything starts denied, an Allow opens it, and a single explicit Deny closes it again. How identity policies, resource policies, permissions boundaries, SCPs and session policies combine, and why a request to another account must be allowed on both sides."
 excerpt: "What happens when a request reaches AWS: everything starts denied, an Allow opens it, and a single explicit Deny closes it again. How identity policies, resource policies, permissions boundaries, SCPs and session policies combine, and why a request to another account must be allowed on both sides."
 series: aws-iam-101
 ---
 
-*Previously in this series: AWS IAM 101: Reading a Policy, on the elements of a policy statement and the ARNs inside it.*
+*Previously in this series: [AWS IAM 101: Reading a Policy](/blog/2026/12/08/aws-iam-101-reading-a-policy/), on the elements of a policy statement and the ARNs inside it.*
 
 A single request can be covered by several policies at once: a user's own policy, the policies of the groups the user is in, a bucket policy on the resource, and perhaps limits set for the whole organization. Some of them may allow the request and one may deny it.
 
@@ -134,4 +135,4 @@ A second example, from the boundaries page, shows a ceiling with nothing under i
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic includes an organization-wide guardrail, and the [Firewalls, IDS/IPS and VPNs](https://quiz.cswithvarun.com/#/cyber-security/firewalls-ids-vpn) topic shows implicit deny in another setting.
 
-**Next in this series:** *AWS IAM 101: Roles and Temporary Credentials*, on how a role is assumed and where its short-lived credentials come from.
+**Next in this series:** [*AWS IAM 101: Roles and Temporary Credentials*](/blog/2026/12/08/aws-iam-101-roles-temporary-credentials/), on how a role is assumed and where its short-lived credentials come from.

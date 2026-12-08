@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "AWS IAM 101: Reading a Policy"
+date: 2026-12-08 12:16:00 +0530
 tags: [AWS, AWS IAM 101, IAM, IAM Policies, Cloud Security]
 description: "How to read an IAM policy line by line: Version, Statement, Effect, Action, Resource, Condition and Principal; how ARNs name things; the difference between identity-based and resource-based policies; and AWS managed, customer managed and inline policies."
 excerpt: "How to read an IAM policy line by line: Version, Statement, Effect, Action, Resource, Condition and Principal; how ARNs name things; the difference between identity-based and resource-based policies; and AWS managed, customer managed and inline policies."
 series: aws-iam-101
 ---
 
-*Previously in this series: AWS IAM 101: Users, Groups, Roles and the Root User, on the identities that can act in an AWS account.*
+*Previously in this series: [AWS IAM 101: Users, Groups, Roles and the Root User](/blog/2026/12/08/aws-iam-101-users-groups-roles-root/), on the identities that can act in an AWS account.*
 
 Post 1 ended with identities that, on their own, can do nothing: a new IAM user has no permissions, and a role is only as useful as what it is allowed to do. Permissions come from policies.
 
@@ -175,4 +176,4 @@ For contrast, the same page's resource-based bucket policy allows `s3:*` on a bu
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic includes questions on spotting a problem in a policy statement.
 
-**Next in this series:** *AWS IAM 101: How AWS Decides to Allow or Deny a Request*, on how several policies combine into one answer.
+**Next in this series:** [*AWS IAM 101: How AWS Decides to Allow or Deny a Request*](/blog/2026/12/08/aws-iam-101-how-aws-decides/), on how several policies combine into one answer.

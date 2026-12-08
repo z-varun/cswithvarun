@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "AWS IAM 101: Users, Groups, Roles and the Root User"
+date: 2026-12-08 12:06:00 +0530
 tags: [AWS, AWS IAM 101, IAM, Cloud Security, Fundamentals]
 description: "Who can act in an AWS account: the root user and the few tasks only it can do, IAM users and their long-term credentials, groups as a way to share permissions, and roles that hand out temporary credentials. Plus what 'principal' means and why a group isn't one."
 excerpt: "Who can act in an AWS account: the root user and the few tasks only it can do, IAM users and their long-term credentials, groups as a way to share permissions, and roles that hand out temporary credentials. Plus what 'principal' means and why a group isn't one."
@@ -105,4 +106,4 @@ Two things stand out. The group has an ARN like the user and the role, yet it st
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on handling the root account, and [Identity and access management](https://quiz.cswithvarun.com/#/cyber-security/identity-access) covers groups and roles in general. The free [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) topic covers least privilege as a principle.
 
-**Next in this series:** *AWS IAM 101: Reading a Policy*, on the JSON documents that give these identities their permissions, line by line.
+**Next in this series:** [*AWS IAM 101: Reading a Policy*](/blog/2026/12/08/aws-iam-101-reading-a-policy/), on the JSON documents that give these identities their permissions, line by line.
