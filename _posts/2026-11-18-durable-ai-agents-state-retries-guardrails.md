@@ -7,7 +7,7 @@ description: "Why naive while-loops fail in production AI agents, and how durabl
 excerpt: "Why naive while-loops fail in production AI agents, and how durable execution, explicit state machines, idempotent tools, and hard budgets keep autonomous workflows reliable."
 quiz_url: "https://quiz.cswithvarun.com/#/blog/durable-agents"
 quiz_title: "Building durable AI agents"
-last_modified_at: 2026-12-08 09:00:00 +0530
+last_modified_at: 2026-12-08 07:03:00 +0530
 ---
 
 Many AI agent tutorials start with a short `while True` loop that calls a model, executes whatever tool call comes back, appends the result to a `messages` array in memory, and repeats until the model stops asking for tools.

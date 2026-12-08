@@ -8,7 +8,7 @@ description: "How an abandoned GitHub Pages DNS record allowed an attacker to se
 excerpt: "How an abandoned GitHub Pages DNS record allowed an attacker to serve content from my domain and verify ownership in Google Search Console."
 quiz_url: "https://quiz.cswithvarun.com/#/blog/dangling-dns-takeover"
 quiz_title: "How a dangling DNS record was exploited"
-last_modified_at: 2026-12-08 09:00:00 +0530
+last_modified_at: 2026-12-08 07:03:00 +0530
 series: dns
 ---
 
@@ -157,9 +157,7 @@ GSC verification file uploaded
       ↓
 Search Console ownership obtained
       ↓
-Custom domain removed
-      ↓
-Verification file disappears
+Verification file no longer served (custom domain most likely removed)
       ↓
 Googlebot receives 404
 ```

@@ -7,7 +7,7 @@ description: "Why large context windows don't eliminate retrieval or state disci
 excerpt: "Why large context windows don't eliminate retrieval or state discipline, and how structured context assembly, compaction, and tool-output pruning keep models accurate and cheap."
 quiz_url: "https://quiz.cswithvarun.com/#/blog/context-engineering"
 quiz_title: "Context engineering"
-last_modified_at: 2026-12-08 09:00:00 +0530
+last_modified_at: 2026-12-08 07:03:00 +0530
 ---
 
 A couple of years ago, a lot of effort went into the wording of system prompts—"You are a world-class engineer," "Be concise," "Never hallucinate." Many production failures now have little to do with phrasing: they happen because the model was handed the wrong context, too much stale context, or noisy tool dumps that drowned out the two facts that actually mattered.
