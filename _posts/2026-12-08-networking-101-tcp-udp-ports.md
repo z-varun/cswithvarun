@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Networking 101: TCP, UDP and Ports"
+date: 2026-12-08 09:30:00 +0530
 tags: [Networking, Networking 101, TCP, UDP, QUIC]
 description: "How the transport layer gets data to the right program: port numbers, TCP's handshake and reliable byte stream, UDP's minimal datagrams, and why QUIC builds a reliable transport on top of UDP."
 excerpt: "How the transport layer gets data to the right program: port numbers, TCP's handshake and reliable byte stream, UDP's minimal datagrams, and why QUIC builds a reliable transport on top of UDP."
 series: networking-101
 ---
 
-*Previously in this series: Networking 101: DNS, From a Name to an Address, on how a name such as example.com becomes an IP address.*
+*Previously in this series: [Networking 101: DNS, From a Name to an Address](/blog/2026/12/08/networking-101-dns-from-name-to-address/), on how a name such as example.com becomes an IP address.*
 
 An IP address gets a packet to the right computer, or more exactly to the right network interface. But a computer runs many programs at once: a browser with a dozen tabs, a mail client, a chat app, background updates. Something has to deliver each piece of data to the right one.
 
@@ -122,4 +123,4 @@ The name resolved to both IPv6 and IPv4 addresses, curl tried one, and "Connecte
 
 The free story [What happens when you enter a URL](https://quiz.cswithvarun.com/#/story/url-journey) includes the TCP connection as one step of a whole request. **Go deeper** (part of a paid plan): the story [A TCP connection, start to finish](https://quiz.cswithvarun.com/#/story/tcp-connection) covers the handshake, acknowledgments and closing in detail, [UDP, and a QUIC connection on top of it](https://quiz.cswithvarun.com/#/story/udp-and-quic) covers QUIC, and the [Firewalls, IDS/IPS and VPNs](https://quiz.cswithvarun.com/#/cyber-security/firewalls-ids-vpn) topic has practice questions on filtering by port.
 
-**Next in this series:** *Networking 101: HTTP and HTTPS, What a Request Carries*, the last post, on what travels inside that connection.
+**Next in this series:** [*Networking 101: HTTP and HTTPS, What a Request Carries*](/blog/2026/12/08/networking-101-http-and-https/), the last post, on what travels inside that connection.

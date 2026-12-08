@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Networking 101: HTTP and HTTPS, What a Request Carries"
+date: 2026-12-08 09:40:00 +0530
 tags: [Networking, Networking 101, HTTP, HTTPS, TLS]
 description: "What travels in a web request and its response: the parts of a URL, the request line and headers, methods and status codes, cookies, and what HTTPS protects and what it still reveals."
 excerpt: "What travels in a web request and its response: the parts of a URL, the request line and headers, methods and status codes, cookies, and what HTTPS protects and what it still reveals."
 series: networking-101
 ---
 
-*Previously in this series: Networking 101: TCP, UDP and Ports, on how port numbers and TCP get data reliably to the right program.*
+*Previously in this series: [Networking 101: TCP, UDP and Ports](/blog/2026/12/08/networking-101-tcp-udp-ports/), on how port numbers and TCP get data reliably to the right program.*
 
 The last four posts built the road: layers and addresses, subnets and NAT, DNS, and a TCP connection to port 443. This final post is about what travels on it when a browser loads a page.
 

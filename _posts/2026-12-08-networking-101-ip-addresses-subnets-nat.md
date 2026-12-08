@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Networking 101: IP Addresses, Subnets and NAT"
+date: 2026-12-08 09:10:00 +0530
 tags: [Networking, Networking 101, IP Addressing, NAT, IPv6]
 description: "How an IPv4 address splits into a network part and a host part, how to read a prefix such as /24, which address ranges are private, and how NAT lets many devices share one public address. Plus a first look at IPv6."
 excerpt: "How an IPv4 address splits into a network part and a host part, how to read a prefix such as /24, which address ranges are private, and how NAT lets many devices share one public address. Plus a first look at IPv6."
 series: networking-101
 ---
 
-*Previously in this series: Networking 101: How Data Moves: Layers, Packets and Addresses, which followed a packet through the layers and showed how a host decides whether a destination is local or must go through the gateway.*
+*Previously in this series: [Networking 101: How Data Moves: Layers, Packets and Addresses](/blog/2026/12/08/networking-101-how-data-moves/), which followed a packet through the layers and showed how a host decides whether a destination is local or must go through the gateway.*
 
 That decision depends on something the first post only mentioned: the subnet mask. This post looks inside an IPv4 address, shows how a prefix such as `/24` splits it into a network part and a host part, and explains why so many networks use the same few private ranges.
 
@@ -131,4 +132,4 @@ From either one, work out the network address and broadcast address for your own
 
 The free story [What happens when you enter a URL](https://quiz.cswithvarun.com/#/story/url-journey) shows where addressing fits in a whole request. **Go deeper** (part of a paid plan): the story [A packet through NAT](https://quiz.cswithvarun.com/#/story/nat-translation) follows one packet through the translation table, [Joining a network: a DHCP lease](https://quiz.cswithvarun.com/#/story/dhcp-lease) shows how a laptop gets its address and mask in the first place, and the [Network security](https://quiz.cswithvarun.com/#/cyber-security/network-security) topic has practice questions.
 
-**Next in this series:** *Networking 101: DNS, From a Name to an Address*, on how a name such as example.com becomes the address that `ping` printed in post 1.
+**Next in this series:** [*Networking 101: DNS, From a Name to an Address*](/blog/2026/12/08/networking-101-dns-from-name-to-address/), on how a name such as example.com becomes the address that `ping` printed in post 1.

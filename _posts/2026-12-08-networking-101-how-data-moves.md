@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Networking 101: How Data Moves: Layers, Packets and Addresses"
+date: 2026-12-08 09:00:00 +0530
 tags: [Networking, Networking 101, TCP/IP, Fundamentals]
 description: "What happens to a message between two computers: the four layers of the Internet's protocol suite, how each wraps the data in its own header, and how MAC and IP addresses each get a packet one step closer."
 excerpt: "What happens to a message between two computers: the four layers of the Internet's protocol suite, how each wraps the data in its own header, and how MAC and IP addresses each get a packet one step closer."
@@ -129,4 +130,4 @@ Each numbered line is one hop, usually tried three times. Hop 1 is typically the
 
 To follow a whole request from the address bar to the page, try the free story [What happens when you enter a URL](https://quiz.cswithvarun.com/#/story/url-journey) on the quiz site. **Go deeper:** the story [From IP to Ethernet: ARP and local delivery](https://quiz.cswithvarun.com/#/story/arp-local-delivery) (part of a paid plan) steps through ARP and the local-or-gateway decision.
 
-**Next in this series:** *Networking 101: IP Addresses, Subnets and NAT*, on how an address splits into network and host parts, which ranges are private, and how many devices share one public address.
+**Next in this series:** [*Networking 101: IP Addresses, Subnets and NAT*](/blog/2026/12/08/networking-101-ip-addresses-subnets-nat/), on how an address splits into network and host parts, which ranges are private, and how many devices share one public address.

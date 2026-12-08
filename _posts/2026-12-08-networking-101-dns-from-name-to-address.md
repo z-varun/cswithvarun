@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Networking 101: DNS, From a Name to an Address"
+date: 2026-12-08 09:20:00 +0530
 tags: [Networking, Networking 101, DNS, Fundamentals]
 description: "How a name such as example.com becomes an IP address: the tree of zones, stub and recursive resolvers, referrals down to the authoritative servers, the common record types, and why caching and TTLs explain most of DNS's surprises."
 excerpt: "How a name such as example.com becomes an IP address: the tree of zones, stub and recursive resolvers, referrals down to the authoritative servers, the common record types, and why caching and TTLs explain most of DNS's surprises."
 series: networking-101
 ---
 
-*Previously in this series: Networking 101: IP Addresses, Subnets and NAT, on how an IPv4 address splits into network and host parts and how NAT lets many devices share one public address.*
+*Previously in this series: [Networking 101: IP Addresses, Subnets and NAT](/blog/2026/12/08/networking-101-ip-addresses-subnets-nat/), on how an IPv4 address splits into network and host parts and how NAT lets many devices share one public address.*
 
 Packets travel to IP addresses, but people type names. When `ping example.com` printed an address in the first post, something had already turned the name into that address. That something is the **Domain Name System (DNS)**.
 
@@ -139,4 +140,4 @@ Run it again a few seconds later, and the TTL has gone down: on a second run thr
 
 The free story [What happens when you enter a URL](https://quiz.cswithvarun.com/#/story/url-journey) includes the lookup as one step of a whole request. **Go deeper** (part of a paid plan): the story [How DNS resolution works](https://quiz.cswithvarun.com/#/story/dns-resolution) follows a lookup step by step. For what goes wrong when records point at things that no longer exist, see the earlier posts [How a Dangling DNS Record Led to a Google Search Console Takeover](/blog/2026/08/08/dangling-dns-attack/) and [Retiring a Domain Without Leaving It Dangling](/blog/2026/11/22/retiring-a-domain-without-dangling-dns/).
 
-**Next in this series:** *Networking 101: TCP, UDP and Ports*, on how data reaches the right program once it reaches the right computer.
+**Next in this series:** [*Networking 101: TCP, UDP and Ports*](/blog/2026/12/08/networking-101-tcp-udp-ports/), on how data reaches the right program once it reaches the right computer.
