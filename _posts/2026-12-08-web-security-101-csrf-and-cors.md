@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Web Security 101: Cross-Site Request Forgery and CORS"
+date: 2026-12-08 23:29:00 +0530
 tags: [Web Security, Web Security 101, CSRF, CORS, Browsers]
 description: "Why a browser will send a request to your site, cookies included, when another site asks it to; how CSRF tokens, SameSite cookies, Origin checks and Fetch Metadata stop forged requests; and what CORS actually does: lets another origin read a response, never stops one being sent."
 excerpt: "Why a browser will send a request to your site, cookies included, when another site asks it to; how CSRF tokens, SameSite cookies, Origin checks and Fetch Metadata stop forged requests; and what CORS actually does: lets another origin read a response, never stops one being sent."
 series: web-security-101
 ---
 
-*Previously in this series: Web Security 101: Cross-Site Scripting and Output Encoding, on how untrusted data ends up running as code inside a page, and how encoding for the place it lands stops it.*
+*Previously in this series: [Web Security 101: Cross-Site Scripting and Output Encoding](/blog/2026/12/08/web-security-101-cross-site-scripting/), on how untrusted data ends up running as code inside a page, and how encoding for the place it lands stops it.*
 
 Post 1 drew a line between two things a page can do with another origin: send to it, and read from it. The same-origin policy blocks the reading. It mostly leaves the sending alone. Post 2 showed that cookies are attached by where a request goes, not by which page asked for it.
 
@@ -129,4 +130,4 @@ The server built and sent its answer to a request naming another origin. Whether
 
 **Go deeper** (part of a paid plan): the [Web application security](https://quiz.cswithvarun.com/#/cyber-security/web-security) topic has practice questions on CSRF, SameSite and CORS, and the [Identity and access management](https://quiz.cswithvarun.com/#/cyber-security/identity-access) topic covers login CSRF and the OAuth `state` parameter. For which methods HTTP calls safe, see [Networking 101: HTTP and HTTPS, What a Request Carries](/blog/2026/12/08/networking-101-http-and-https/).
 
-**Next in this series:** *Web Security 101: Security Headers, CSP, HSTS and the Rest*, on the response headers that tell the browser to limit what a page can load, frame and send, and what none of them can fix.
+**Next in this series:** [*Web Security 101: Security Headers, CSP, HSTS and the Rest*](/blog/2026/12/08/web-security-101-security-headers/), on the response headers that tell the browser to limit what a page can load, frame and send, and what none of them can fix.

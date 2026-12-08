@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Web Security 101: Cookies and Sessions"
+date: 2026-12-08 23:09:00 +0530
 tags: [Cybersecurity, Web Security, Web Security 101, Cookies, Sessions]
 description: "How a site keeps you signed in with a session cookie, what the Domain, Path, Secure, HttpOnly and SameSite attributes each limit, why cookies don't follow the same-origin policy, and what a server must do when a session starts, changes privilege and ends."
 excerpt: "How a site keeps you signed in with a session cookie, what the Domain, Path, Secure, HttpOnly and SameSite attributes each limit, why cookies don't follow the same-origin policy, and what a server must do when a session starts, changes privilege and ends."
 series: web-security-101
 ---
 
-*Previously in this series: Web Security 101: Origins and the Same-Origin Policy, on what an origin is and what the same-origin policy blocks and allows.*
+*Previously in this series: [Web Security 101: Origins and the Same-Origin Policy](/blog/2026/12/08/web-security-101-origins-same-origin-policy/), on what an origin is and what the same-origin policy blocks and allows.*
 
 HTTP keeps no memory between requests, yet a site knows it is still you on the next page after you sign in. The usual way is a **session cookie**: a value the server hands to the browser once and the browser sends back with every later request.
 
@@ -152,4 +153,4 @@ On a site of your own, a browser's developer tools list each stored cookie with 
 
 The free story [What happens when you enter a URL](https://quiz.cswithvarun.com/#/story/url-journey) includes a request carrying a Secure, HttpOnly session cookie. **Go deeper** (part of a paid plan): the [Web application security](https://quiz.cswithvarun.com/#/cyber-security/web-security) topic.
 
-**Next in this series:** *Web Security 101: Cross-Site Scripting and Output Encoding*, on how untrusted data ends up running as code inside a page, and how encoding for the right context stops it.
+**Next in this series:** [*Web Security 101: Cross-Site Scripting and Output Encoding*](/blog/2026/12/08/web-security-101-cross-site-scripting/), on how untrusted data ends up running as code inside a page, and how encoding for the right context stops it.

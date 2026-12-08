@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web Security 101: Origins and the Same-Origin Policy"
+date: 2026-12-08 22:59:00 +0530
 tags: [Web Security, Web Security 101, Security, Browsers, Fundamentals]
 description: "What a browser means by an origin (scheme, host and port), why two pages from different origins can't read each other's data, what the same-origin policy still lets through (links, images, scripts and form posts), and how a site differs from an origin."
 excerpt: "What a browser means by an origin (scheme, host and port), why two pages from different origins can't read each other's data, what the same-origin policy still lets through (links, images, scripts and form posts), and how a site differs from an origin."
@@ -133,4 +134,4 @@ In a browser, typing `location.origin` in the developer console shows the origin
 
 To follow a whole request from the address bar to the page, try the free story [What happens when you enter a URL](https://quiz.cswithvarun.com/#/story/url-journey) on the quiz site. **Go deeper** (part of a paid plan): the topic [Web application security](https://quiz.cswithvarun.com/#/cyber-security/web-security).
 
-**Next in this series:** *Web Security 101: Cookies and Sessions*, on how a session cookie keeps you signed in, why cookies follow different rules from origins, and the attributes that limit where a cookie travels.
+**Next in this series:** [*Web Security 101: Cookies and Sessions*](/blog/2026/12/08/web-security-101-cookies-and-sessions/), on how a session cookie keeps you signed in, why cookies follow different rules from origins, and the attributes that limit where a cookie travels.

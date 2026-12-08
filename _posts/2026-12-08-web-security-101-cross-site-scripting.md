@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Web Security 101: Cross-Site Scripting and Output Encoding"
+date: 2026-12-08 23:19:00 +0530
 tags: [Web Security, Web Security 101, XSS, Output Encoding, OWASP]
 description: "What cross-site scripting is (untrusted data that a browser ends up running as code), the stored, reflected and DOM-based forms, why the fix is encoding for the place the data lands rather than filtering input, and where safe DOM APIs, sanitizers and CSP fit."
 excerpt: "What cross-site scripting is (untrusted data that a browser ends up running as code), the stored, reflected and DOM-based forms, why the fix is encoding for the place the data lands rather than filtering input, and where safe DOM APIs, sanitizers and CSP fit."
 series: web-security-101
 ---
 
-*Previously in this series: Web Security 101: Cookies and Sessions, on how a session cookie keeps a visitor signed in and what each cookie attribute limits.*
+*Previously in this series: [Web Security 101: Cookies and Sessions](/blog/2026/12/08/web-security-101-cookies-and-sessions/), on how a session cookie keeps a visitor signed in and what each cookie attribute limits.*
 
 The first two posts built walls. The same-origin policy keeps one origin's scripts away from another origin's data, and cookie attributes limit where a session cookie travels and who can read it. Both assume that the scripts running inside an origin are the ones the site meant to run.
 
@@ -131,4 +132,4 @@ In a browser, `element.textContent = comment` has the same visible effect as the
 
 **Go deeper** (part of a paid plan): the [Web application security](https://quiz.cswithvarun.com/#/cyber-security/web-security) topic has practice questions on XSS types, output encoding and sanitizing.
 
-**Next in this series:** *Web Security 101: Cross-Site Request Forgery and CORS*, on why a browser sends a request to your site when another site asks it to, and what CORS does and doesn't control.
+**Next in this series:** [*Web Security 101: Cross-Site Request Forgery and CORS*](/blog/2026/12/08/web-security-101-csrf-and-cors/), on why a browser sends a request to your site when another site asks it to, and what CORS does and doesn't control.

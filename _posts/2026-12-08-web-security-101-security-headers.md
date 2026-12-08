@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Web Security 101: Security Headers, CSP, HSTS and the Rest"
+date: 2026-12-08 23:39:00 +0530
 tags: [Web Security, Web Security 101, HTTP Headers, CSP, HSTS]
 description: "What the main security response headers each tell the browser to do: Content-Security-Policy, Strict-Transport-Security, frame-ancestors and X-Frame-Options against clickjacking, X-Content-Type-Options, Referrer-Policy and Permissions-Policy, and what none of them can fix."
 excerpt: "What the main security response headers each tell the browser to do: Content-Security-Policy, Strict-Transport-Security, frame-ancestors and X-Frame-Options against clickjacking, X-Content-Type-Options, Referrer-Policy and Permissions-Policy, and what none of them can fix."
 series: web-security-101
 ---
 
-*Previously in this series: Web Security 101: Cross-Site Request Forgery and CORS, on why another site can make the browser send a request but not read the answer, and how a site refuses the requests it didn't ask for.*
+*Previously in this series: [Web Security 101: Cross-Site Request Forgery and CORS](/blog/2026/12/08/web-security-101-csrf-and-cors/), on why another site can make the browser send a request but not read the answer, and how a site refuses the requests it didn't ask for.*
 
 Posts 2 to 4 covered mistakes that live in a site's own code: a session cookie that travels too freely, untrusted text that lands in a page as markup, a request the server can't tell apart from a forged one. Each has a fix in the code. This last post is about a second layer: response headers that tell the browser to limit what the page may do, so that a mistake that slips through does less harm.
 
