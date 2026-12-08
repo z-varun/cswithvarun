@@ -5,7 +5,7 @@ date: 2026-11-30 09:00:00 +0530
 tags: [Cybersecurity, AI-SPM, Cloud Security, DevSecOps, Governance]
 description: "How cloud security teams gain visibility and control over enterprise AI stacks: discovering shadow AI services, securing RAG and training data stores, scanning model artifacts, and enforcing runtime guardrails."
 excerpt: "How cloud security teams gain visibility and control over enterprise AI stacks: discovering shadow AI services, securing RAG and training data stores, scanning model artifacts, and enforcing runtime guardrails."
-last_modified_at: 2026-12-08 08:30:00 +0530
+last_modified_at: 2026-12-08 11:29:00 +0530
 ---
 
 Many cloud teams remember the early days of CSPM (Cloud Security Posture Management): discovering that someone had left an unencrypted S3 bucket public or spun up an untagged EC2 cluster in `ap-southeast-1` with port 22 open to `0.0.0.0/0`.
@@ -68,11 +68,13 @@ deny contains msg if {
   rc := input.resource_changes[_]
   rc.type == "aws_sagemaker_endpoint_configuration"
   not "delete" in rc.change.actions
-  not rc.change.after.kms_key_arn
+  object.get(rc.change.after, "kms_key_arn", null) == null
   not rc.change.after_unknown.kms_key_arn
   msg := sprintf("%s must specify a customer-managed KMS key for encryption at rest.", [rc.address])
 }
 ```
+
+A Terraform plan writes an attribute you left unset as `null`, so the rule compares `kms_key_arn` with `null` (a plain `not` check would never fire on it). It checks that a key is set, not which key; it skips configs whose key is only known after apply, and configs being deleted.
 
 (On Nitro GPU instances with local NVMe storage, that volume is hardware-encrypted and `kms_key_arn` does not apply to it.)
 

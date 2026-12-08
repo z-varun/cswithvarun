@@ -4,7 +4,7 @@ title: "Demystifying OPA: Using Open Policy Agent for Policy-as-Code in Kubernet
 date: 2025-10-15 14:30:00 +0530
 tags: [Kubernetes, OPA, Policy-as-Code, Cloud Security, DevSecOps]
 excerpt: "A practical guide to enforcing security policies in Kubernetes using Open Policy Agent and Rego."
-last_modified_at: 2026-12-08 10:10:00 +0530
+last_modified_at: 2026-12-08 11:29:00 +0530
 ---
 
 ## Introduction
@@ -133,27 +133,23 @@ spec:
       rego: |
         package k8srequiredresourcelimits
 
-        # Violation occurs if any container lacks resource limits
+        # Violation occurs if a container that is not exempt lacks a CPU limit
         violation[{"msg": msg}] {
           container := input.review.object.spec.template.spec.containers[_]
+          not exempt_image(container.image)
           not container.resources.limits.cpu
           msg := sprintf("Container '%s' must define CPU limits", [container.name])
         }
 
+        # Violation occurs if a container that is not exempt lacks a memory limit
         violation[{"msg": msg}] {
           container := input.review.object.spec.template.spec.containers[_]
+          not exempt_image(container.image)
           not container.resources.limits.memory
           msg := sprintf("Container '%s' must define memory limits", [container.name])
         }
 
-        # Allow exemptions for specific images (e.g., monitoring agents)
-        violation[{"msg": msg}] {
-          container := input.review.object.spec.template.spec.containers[_]
-          not exempt_image(container.image)
-          not container.resources.limits
-          msg := sprintf("Container '%s' must define resource limits", [container.name])
-        }
-
+        # An image is exempt if it starts with one of the exemptImages parameters
         exempt_image(image) {
           exempt := input.parameters.exemptImages[_]
           startswith(image, exempt)
@@ -166,7 +162,7 @@ spec:
 - **`input.review.object`**: Contains the Kubernetes resource being evaluated
 - **`container := input.review.object.spec.template.spec.containers[_]`**: Iterates over all containers in the Deployment
 - **`not container.resources.limits.cpu`**: Checks if CPU limits are missing
-- **`exempt_image(image)`**: Allows certain images (e.g., Prometheus exporters) to bypass the policy
+- **`exempt_image(image)`**: True when the container's image starts with one of the `exemptImages` parameters; both rules skip such containers, so exempt images (e.g., Prometheus exporters) need no limits
 
 ### Step 2: Apply the ConstraintTemplate
 
@@ -193,14 +189,15 @@ spec:
       - "staging"
   parameters:
     exemptImages:
-      - "prometheus/node-exporter"
+      - "quay.io/prometheus/node-exporter"
+      - "prom/node-exporter"
       - "fluent/fluent-bit"
 ```
 
 This constraint:
 
 - Applies only to **Deployments** in `production` and `staging` namespaces
-- Exempts monitoring containers from the policy
+- Exempts containers whose image starts with one of the listed monitoring images (the Prometheus node exporter, from either of its official registries, and Fluent Bit), matched as a prefix of the image name
 
 ```bash
 kubectl apply -f constraint.yaml
@@ -234,13 +231,13 @@ spec:
           # Missing resources.limits
 ```
 
-Attempting to deploy this will result in:
+Attempting to deploy this will result in an error like this (Gatekeeper lists each violation, prefixed with the Constraint's name):
 
 ```console
 $ kubectl apply -f bad-deployment.yaml
 Error from server ([require-deployment-limits] Container 'web' must define CPU limits
-[require-deployment-limits] Container 'web' must define memory limits):
-error when creating "bad-deployment.yaml": admission webhook "validation.gatekeeper.sh" denied the request
+[require-deployment-limits] Container 'web' must define memory limits): error when creating "bad-deployment.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [require-deployment-limits] Container 'web' must define CPU limits
+[require-deployment-limits] Container 'web' must define memory limits
 ```
 
 ### Deploying a Compliant Resource

@@ -5,7 +5,7 @@ date: 2026-11-28 09:00:00 +0530
 tags: [Cybersecurity, IAM, Non-Human Identities, Cloud Security, DevSecOps]
 description: "Why machine identities are a common target in cloud attacks—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
 excerpt: "Why machine identities are a common target in cloud attacks—and how to eliminate static keys with OIDC federation, SPIFFE, and automated lifecycle governance."
-last_modified_at: 2026-12-08 08:30:00 +0530
+last_modified_at: 2026-12-08 11:29:00 +0530
 ---
 
 Most organizations have spent years hardening human authentication: hardware security keys, phishing-resistant MFA, conditional access, and automated offboarding when an employee leaves.
@@ -73,13 +73,15 @@ deny contains msg if {
   resource := input.resource_changes[_]
   resource.type in {"aws_iam_role", "aws_iam_user"}
   resource.change.actions[_] in {"create", "update"}
-  tags := object.get(resource.change.after, "tags", {})
+  tags := object.get(resource.change.after, "tags_all", {})
   required := {"owner-team", "service", "environment", "data-classification"}
   missing := required - {k | tags[k]}
   count(missing) > 0
   msg := sprintf("%s is missing mandatory NHI tags: %v", [resource.address, missing])
 }
 ```
+
+The rule reads `tags_all`, which in a Terraform plan holds the resource's own `tags` together with any set through the AWS provider's `default_tags`, so tags applied either way count. It uses OPA 1.0 syntax; on an older OPA, add `import rego.v1` below the `package` line.
 
 Once every machine identity has a real `owner-team` and `service`, you can automate quarterly ownership attestations and auto-disable identities that have recorded zero API activity for 90 days.
 

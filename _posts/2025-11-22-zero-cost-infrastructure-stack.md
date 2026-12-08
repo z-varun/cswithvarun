@@ -4,7 +4,7 @@ title: "Stop Paying for Hosting: The Best Free Tier Platforms for Your Personal 
 date: 2025-11-22 09:00:00 +0530
 tags: [Personal Branding, Web Development, Free Resources, Students]
 excerpt: "Building a portfolio or a blog? Most of these don't need a credit card. Here are the best platforms to get your personal site online for $0."
-last_modified_at: 2026-12-08 10:10:00 +0530
+last_modified_at: 2026-12-08 11:29:00 +0530
 ---
 
 ## Introduction
@@ -13,7 +13,7 @@ Whether you are a student building a portfolio, a developer testing a side proje
 
 Many people think they need to buy expensive hosting plans from GoDaddy or Bluehost just to get a simple website online. The truth? Many good hosting platforms have free tiers that work well for personal use.
 
-In this series, we are going to explore how to run your personal websites completely for free. Today, we’ll look at **where** you can host them.
+This post looks at **where** you can host a personal website for free.
 
 ---
 
@@ -76,4 +76,4 @@ You now know that you don't need a budget to start building. You just need to pi
 * **Running a small web app or API?** Try Render.
 * **Need a serious server?** Check out Oracle Cloud.
 
-In the next posts of this series, we will stop talking and start building. I will show you step-by-step **how** to deploy your first site to these platforms in minutes.
+Pick the platform that fits what you are building, check its free-tier page for the current limits, and your site can be online without a hosting bill.
