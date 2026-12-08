@@ -113,7 +113,7 @@ Every activity described in the rest of this series has to trace back to a line 
 
 India's [Information Technology Act, 2000](https://indiacode.gov.in/handle/123456789/496511), as amended, starts section 43 with the condition: "If any person without permission of the owner or any other person who is in charge of a computer, computer system or computer network,–". Clause (a) follows: "accesses or secures access to such computer, computer system or computer network or computer resource". The section ends: "he shall be liable to pay damages by way of compensation to the person so affected." Section 66 makes the same acts an offense when they are done "dishonestly or fraudulently".
 
-Two points follow from that wording. First, section 43(a) turns on access without permission; it does not require damage. "Pen testing is legal as long as you don't cause damage" is wrong. What separates a pen test from an offense is permission from someone entitled to give it, for those systems and those activities.
+Two points follow from that wording. First, section 43(a) turns on access without permission; it does not require damage. "Pen testing is legal as long as you don't cause damage" is wrong. What separates a pen test from unlawful access is permission from someone entitled to give it, for those systems and those activities.
 
 Second, "it's public on the internet, so testing it is fine" is also wrong. Being reachable is not permission. Under section 43, only the owner, or a person in charge of the system, can give it.
 
