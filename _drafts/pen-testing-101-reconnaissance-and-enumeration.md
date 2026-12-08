@@ -63,7 +63,7 @@ A common misreading is "an open port is a vulnerability". An open port shows tha
 Reconnaissance often finds more than the scope lists: a forgotten subdomain, an address range on a neighboring network, a partner's system. Three rules apply.
 
 - **Ownership is checked before anything is touched.** NIST says assessors should verify that public addresses "are under the organization's purview before testing begins", and that registration information such as WHOIS "can be used to determine owners of address spaces" (§5.2.2, footnote 20). PTES asks testers to "validate that they are in fact owned by the customer".
-- **Found is not the same as authorized.** The assessment plan identifies "which systems and networks are authorized to be examined and tested" (§6.5). PTES says anything "not explicitly covered within the scope of the engagement should be handled very carefully". So "if recon finds it, you can test it" is wrong: systems the scope doesn't list are reported to the client, not tested, unless the scope is changed in writing.
+- **Found is not the same as authorized.** The assessment plan identifies "which systems and networks are authorized to be examined and tested" (§6.5). A system that recon turns up is not on that list just because it was found. So "if recon finds it, you can test it" is wrong: systems the scope doesn't list are reported to the client, not tested, unless the scope is changed in writing.
 - **What is collected is sensitive.** SP 800-115 Appendix B says test results "identify vulnerabilities that an adversary can exploit, and should be considered sensitive." A list of an organization's hosts, services and staff is exactly that kind of result.
 
 ## Example: What Your Own Domain Shows
