@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Detection Engineering 101: Tuning, False Positives, False Negatives and Alert Fatigue"
+date: 2026-12-09 06:54:00 +0530
 tags: [Cybersecurity, Detection Engineering, Detection Engineering 101, False Positives, Security Operations]
 description: "The four outcomes of any rule, why cutting false positives tends to raise false negatives, why too many alerts is a security failure and not just an annoyance, and how to tune with narrow filters, thresholds and severity without blinding the rule."
 excerpt: "The four outcomes of any rule, why cutting false positives tends to raise false negatives, why too many alerts is a security failure and not just an annoyance, and how to tune with narrow filters, thresholds and severity without blinding the rule."
 series: detection-engineering-101
 ---
 
-*Previously in this series: Detection Engineering 101: Writing Detection Rules With Sigma and MITRE ATT&CK, on reading a small Sigma rule and what tagging it with an ATT&CK technique does and doesn't claim.*
+*Previously in this series: [Detection Engineering 101: Writing Detection Rules With Sigma and MITRE ATT&CK](/blog/2026/12/09/detection-engineering-101-writing-detection-rules/), on reading a small Sigma rule and what tagging it with an ATT&CK technique does and doesn't claim.*
 
 A new rule meets real logs for the first time, and two things go wrong at once. It fires on things nobody needs to see, and it stays quiet about some things it was meant to catch. The first problem fills the queue; the second is invisible.
 
@@ -156,4 +157,4 @@ For runtime detections in containers, where execution context cuts noise, see [C
 
 **Go deeper** (part of a paid plan): the [Firewalls, IDS/IPS and VPNs](https://quiz.cswithvarun.com/#/cyber-security/firewalls-ids-vpn) topic covers false positives and tuning in intrusion detection systems, and the [Security operations and monitoring](https://quiz.cswithvarun.com/#/cyber-security/security-operations) topic covers alert fatigue and the work of a security operations center.
 
-**Next in this series:** *Detection Engineering 101: Testing and Maintaining Detections as Code*, on testing a rule with events that should and shouldn't match, and keeping rules working as everything around them changes.
+**Next in this series:** [*Detection Engineering 101: Testing and Maintaining Detections as Code*](/blog/2026/12/09/detection-engineering-101-detections-as-code/), on testing a rule with events that should and shouldn't match, and keeping rules working as everything around them changes.

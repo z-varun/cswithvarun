@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Detection Engineering 101: From Logs to Alerts"
+date: 2026-12-09 06:24:00 +0530
 tags: [Detection Engineering, Detection Engineering 101, Security, Logging, Fundamentals]
 description: "What detection engineering is, how an event becomes a log entry, a correlated finding and finally an alert, why an alert is a question rather than an incident, and the two basic ways of detecting: matching known patterns and spotting departures from normal."
 excerpt: "What detection engineering is, how an event becomes a log entry, a correlated finding and finally an alert, why an alert is a question rather than an incident, and the two basic ways of detecting: matching known patterns and spotting departures from normal."
@@ -142,4 +143,4 @@ That is the whole path in miniature. The `logger` command was the event; the JSO
 
 **Go deeper** (part of a paid plan): the story [From phishing email to breach](https://quiz.cswithvarun.com/#/story/phishing-breach), whose detection step correlates two sign-ins and a mailbox rule into one alert, and the topic [Security operations and monitoring](https://quiz.cswithvarun.com/#/cyber-security/security-operations).
 
-**Next in this series:** *Detection Engineering 101: Log Sources and What They Can Show*, on the main kinds of logs, what each can and can't show, and why clocks and log protection matter before any rule is written.
+**Next in this series:** [*Detection Engineering 101: Log Sources and What They Can Show*](/blog/2026/12/09/detection-engineering-101-log-sources/), on the main kinds of logs, what each can and can't show, and why clocks and log protection matter before any rule is written.

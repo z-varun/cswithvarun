@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Detection Engineering 101: Writing Detection Rules With Sigma and MITRE ATT&CK"
+date: 2026-12-09 06:44:00 +0530
 tags: [Detection Engineering, Detection Engineering 101, Sigma, MITRE ATT&CK, Security Operations]
 description: "What a detection rule has to say, how the open Sigma format writes it once for many log tools, how to read a small Sigma rule line by line, and how tagging it with a MITRE ATT&CK technique says what behavior it covers and what it doesn't."
 excerpt: "What a detection rule has to say, how the open Sigma format writes it once for many log tools, how to read a small Sigma rule line by line, and how tagging it with a MITRE ATT&CK technique says what behavior it covers and what it doesn't."
 series: detection-engineering-101
 ---
 
-*Previously in this series: Detection Engineering 101: Log Sources and What They Can Show, which asked what each kind of log can and can't show, and why a useful field may stay empty until someone turns it on.*
+*Previously in this series: [Detection Engineering 101: Log Sources and What They Can Show](/blog/2026/12/09/detection-engineering-101-log-sources/), which asked what each kind of log can and can't show, and why a useful field may stay empty until someone turns it on.*
 
 Once the right events reach one place, someone has to say which of them deserve a person's attention. That statement is a detection rule. It can live as a saved search inside one tool, or as a file that a team writes, reviews and shares like code.
 
@@ -166,4 +167,4 @@ The two task names are made up. `\Updater` is not matched by the filter, so the 
 
 For a further step, "[Identity-First Cloud Detection and Response](/blog/2026/12/06/identity-first-cloud-detection-and-response/)" writes five identity detections as code. **Go deeper** (part of a paid plan): the [Security operations and monitoring](https://quiz.cswithvarun.com/#/cyber-security/security-operations) topic covers ATT&CK, behaviors and indicators, and the [Identity-first cloud detection and response](https://quiz.cswithvarun.com/#/blog/identity-first-cdr) quiz covers that post's detections.
 
-**Next in this series:** *Detection Engineering 101: Tuning, False Positives, False Negatives and Alert Fatigue*, on what happens when this rule meets real logs: the four outcomes of a rule, and how to quiet it without blinding it.
+**Next in this series:** [*Detection Engineering 101: Tuning, False Positives, False Negatives and Alert Fatigue*](/blog/2026/12/09/detection-engineering-101-tuning/), on what happens when this rule meets real logs: the four outcomes of a rule, and how to quiet it without blinding it.

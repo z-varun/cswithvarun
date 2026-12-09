@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Detection Engineering 101: Testing and Maintaining Detections as Code"
+date: 2026-12-09 07:04:00 +0530
 tags: [Detection Engineering, Detection Engineering 101, Sigma, Security Testing, Logging]
 description: "Why detections stop working without anyone noticing, how keeping rules as reviewed files in version control helps, how to test a rule with events that should and shouldn't match, how authorized emulation checks the whole pipeline, and how to retire a rule cleanly."
 excerpt: "Why detections stop working without anyone noticing, how keeping rules as reviewed files in version control helps, how to test a rule with events that should and shouldn't match, how authorized emulation checks the whole pipeline, and how to retire a rule cleanly."
 series: detection-engineering-101
 ---
 
-*Previously in this series: Detection Engineering 101: Tuning, False Positives, False Negatives and Alert Fatigue, on the four outcomes of a rule and how to tune one without blinding it.*
+*Previously in this series: [Detection Engineering 101: Tuning, False Positives, False Negatives and Alert Fatigue](/blog/2026/12/09/detection-engineering-101-tuning/), on the four outcomes of a rule and how to tune one without blinding it.*
 
 Post 1 noted that a quiet console can mean nothing happened, or that the rule never saw the log it needed. The console looks the same either way. Posts 2 to 4 chose the logs, wrote the scheduled-task rule in Sigma and tuned it. This last post is about keeping that rule working after the day it was written.
 

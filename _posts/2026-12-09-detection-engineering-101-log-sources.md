@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Detection Engineering 101: Log Sources and What They Can Show"
+date: 2026-12-09 06:34:00 +0530
 tags: [Detection Engineering, Detection Engineering 101, Logging, Security Monitoring, MITRE ATT&CK]
 description: "The main kinds of logs (security tools, operating systems, applications and network devices), what each one can and can't show, why some useful fields are off by default, how ATT&CK's data components help choose sources, and why clocks and log protection matter before any rule is written."
 excerpt: "The main kinds of logs (security tools, operating systems, applications and network devices), what each one can and can't show, why some useful fields are off by default, how ATT&CK's data components help choose sources, and why clocks and log protection matter before any rule is written."
 series: detection-engineering-101
 ---
 
-*Previously in this series: Detection Engineering 101: From Logs to Alerts, on how an event becomes a log entry and then an alert, and the two basic ways of detecting.*
+*Previously in this series: [Detection Engineering 101: From Logs to Alerts](/blog/2026/12/09/detection-engineering-101-from-logs-to-alerts/), on how an event becomes a log entry and then an alert, and the two basic ways of detecting.*
 
 A rule can only match what was written down. If the log that would show a behavior is never collected, or the field a rule depends on is always empty, the rule stays quiet, and a quiet rule looks the same as a healthy one.
 
@@ -131,4 +132,4 @@ last -5
 
 The free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic includes reading a password-spraying pattern from logs. **Go deeper** (part of a paid plan): the [AWS Cloud Security 101: Logging and detection on AWS](https://quiz.cswithvarun.com/#/blog/aws-logging-detection) quiz has practice questions on one cloud provider's audit and flow logs.
 
-**Next in this series:** *Detection Engineering 101: Writing Detection Rules With Sigma and MITRE ATT&CK*, on what a detection rule has to say and how a small Sigma rule says it.
+**Next in this series:** [*Detection Engineering 101: Writing Detection Rules With Sigma and MITRE ATT&CK*](/blog/2026/12/09/detection-engineering-101-writing-detection-rules/), on what a detection rule has to say and how a small Sigma rule says it.
