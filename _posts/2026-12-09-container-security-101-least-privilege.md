@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Containers and Docker Security 101: Running Containers With Least Privilege"
+date: 2026-12-09 05:52:00 +0530
 tags: [Cybersecurity, Containers, Docker, Containers and Docker Security 101, Least Privilege]
 description: "Root in a container is the host's root with some powers removed. How a non-root user, dropped capabilities, no-new-privileges, the default seccomp profile, a read-only root filesystem and resource limits each take away a different power, and which flags give them all back."
 excerpt: "Root in a container is the host's root with some powers removed. How a non-root user, dropped capabilities, no-new-privileges, the default seccomp profile, a read-only root filesystem and resource limits each take away a different power, and which flags give them all back."
 series: container-security-101
 ---
 
-*Previously in this series: Containers and Docker Security 101: Building Safer Images, on what goes into an image and how to pin it by digest.*
+*Previously in this series: [Containers and Docker Security 101: Building Safer Images](/blog/2026/12/09/container-security-101-building-safer-images/), on what goes into an image and how to pin it by digest.*
 
 A well-built image is half the job. The other half is how it runs. The same image can start as a process that can barely touch its own files, or as one that can do almost anything the host can. The difference is a handful of `docker run` options.
 
@@ -179,4 +180,4 @@ The app gets `/tmp`; the image's files stay as built.
 
 The free [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) topic has practice questions on least privilege. **Go deeper** (part of a paid plan): the [Endpoint and OS hardening](https://quiz.cswithvarun.com/#/cyber-security/endpoint-hardening) topic covers setuid programs and `sudo` on hosts, and the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has questions on running containers and Pods safely.
 
-**Next in this series:** *Containers and Docker Security 101: Image Scanning, SBOMs and Signing*, on checking an image between build and run.
+**Next in this series:** [*Containers and Docker Security 101: Image Scanning, SBOMs and Signing*](/blog/2026/12/09/container-security-101-scanning-sboms-signing/), on checking an image between build and run.

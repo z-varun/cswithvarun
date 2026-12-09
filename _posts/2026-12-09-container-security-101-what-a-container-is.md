@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Containers and Docker Security 101: What a Container Really Is"
+date: 2026-12-09 05:32:00 +0530
 tags: [Containers, Docker, Containers and Docker Security 101, Security, Fundamentals]
 description: "A container is an ordinary Linux process that the kernel shows a narrowed view of the system (namespaces) and holds to a resource budget (cgroups), started from an image of stacked file layers. What that means for security, and why a container is not a small virtual machine."
 excerpt: "A container is an ordinary Linux process that the kernel shows a narrowed view of the system (namespaces) and holds to a resource budget (cgroups), started from an image of stacked file layers. What that means for security, and why a container is not a small virtual machine."
@@ -216,4 +217,4 @@ The script prints only "same" and "different" on purpose: the namespace numbers 
 
 For least privilege and defense in depth in general, try the free topic [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) on the quiz site. **Go deeper** (part of a paid plan): the topic [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security), which includes questions on images and containers.
 
-**Next in this series:** *Containers and Docker Security 101: Building Safer Images*, on why every package in an image needs patching, how small base images and multi-stage builds cut that down, and why a deleted secret can still be in an image.
+**Next in this series:** [*Containers and Docker Security 101: Building Safer Images*](/blog/2026/12/09/container-security-101-building-safer-images/), on why every package in an image needs patching, how small base images and multi-stage builds cut that down, and why a deleted secret can still be in an image.

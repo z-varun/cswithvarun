@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Containers and Docker Security 101: Image Scanning, SBOMs and Signing"
+date: 2026-12-09 06:02:00 +0530
 tags: [Cybersecurity, Containers, Docker, Containers and Docker Security 101, Supply Chain Security]
 description: "Three different questions about an image: what known vulnerabilities it carries (a scan), what it is made of (an SBOM), and who produced it and whether it changed since (a signature over its digest). What each one answers, what it can't, and where in the pipeline each check belongs."
 excerpt: "Three different questions about an image: what known vulnerabilities it carries (a scan), what it is made of (an SBOM), and who produced it and whether it changed since (a signature over its digest). What each one answers, what it can't, and where in the pipeline each check belongs."
 series: container-security-101
 ---
 
-*Previously in this series: Containers and Docker Security 101: Running Containers With Least Privilege, on the run-time options that take powers away from a container, and the flags that give them back.*
+*Previously in this series: [Containers and Docker Security 101: Running Containers With Least Privilege](/blog/2026/12/09/container-security-101-least-privilege/), on the run-time options that take powers away from a container, and the flags that give them back.*
 
 Posts 2 and 3 covered building an image well and running it with as little power as possible. In between, the image sits in a registry and is pulled by machines that didn't build it. Before it runs, someone should be able to answer a few questions about it.
 
@@ -200,4 +201,4 @@ Afterward, remove the image (`docker image rm c101-p4-app:1`), the two tool imag
 
 The free [Supply chain hardening](https://quiz.cswithvarun.com/#/blog/supply-chain-hardening) quiz practices signing, digests and SBOMs. **Go deeper** (part of a paid plan): the [Software supply-chain security](https://quiz.cswithvarun.com/#/cyber-security/supply-chain-security) topic covers SBOMs, signatures, provenance and transparency logs, and the [Vulnerability management and penetration testing](https://quiz.cswithvarun.com/#/cyber-security/vulnerability-management) topic covers CVE, CVSS and what scanners miss.
 
-**Next in this series:** *Containers and Docker Security 101: Runtime Security and the Limits of Isolation*, on why a shared kernel is a weaker boundary than a virtual machine, how containers escape, and how to watch them while they run.
+**Next in this series:** [*Containers and Docker Security 101: Runtime Security and the Limits of Isolation*](/blog/2026/12/09/container-security-101-runtime-security/), on why a shared kernel is a weaker boundary than a virtual machine, how containers escape, and how to watch them while they run.

@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Containers and Docker Security 101: Building Safer Images"
+date: 2026-12-09 05:42:00 +0530
 tags: [Containers, Docker, Containers and Docker Security 101, Container Images, Secrets Management]
 description: "Why every package in an image is something to patch, how a trusted and small base image, a multi-stage build and a non-root USER cut that down, why a secret deleted in a later layer is still in the image, and how tags and digests decide which image you actually get."
 excerpt: "Why every package in an image is something to patch, how a trusted and small base image, a multi-stage build and a non-root USER cut that down, why a secret deleted in a later layer is still in the image, and how tags and digests decide which image you actually get."
 series: container-security-101
 ---
 
-*Previously in this series: Containers and Docker Security 101: What a Container Really Is, which showed that a container is an ordinary Linux process with a narrowed view of the system, started from an image made of stacked file layers.*
+*Previously in this series: [Containers and Docker Security 101: What a Container Really Is](/blog/2026/12/09/container-security-101-what-a-container-is/), which showed that a container is an ordinary Linux process with a narrowed view of the system, started from an image made of stacked file layers.*
 
 Those layers are where most container security work starts. Whatever goes into an image ships with every container started from it: its packages and their flaws, the user it runs as, and any file someone copied in by mistake.
 
@@ -249,4 +250,4 @@ rm -rf img img.tar
 
 The free [Supply chain hardening](https://quiz.cswithvarun.com/#/blog/supply-chain-hardening) quiz practices signing, digests and SBOMs, from the post [Software Supply Chain Hardening: SLSA Provenance, Signed Artifacts, and Useful SBOMs](/blog/2026/12/02/software-supply-chain-slsa-sboms-and-provenance/). **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has practice questions on minimal images, digest pinning, non-root containers and secrets left in layers.
 
-**Next in this series:** *Containers and Docker Security 101: Running Containers With Least Privilege*, on the run-time side: a non-root user, dropped capabilities, read-only filesystems and resource limits, and the flags that give them back.
+**Next in this series:** [*Containers and Docker Security 101: Running Containers With Least Privilege*](/blog/2026/12/09/container-security-101-least-privilege/), on the run-time side: a non-root user, dropped capabilities, read-only filesystems and resource limits, and the flags that give them back.

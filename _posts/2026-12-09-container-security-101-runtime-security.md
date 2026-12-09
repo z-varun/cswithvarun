@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Containers and Docker Security 101: Runtime Security and the Limits of Isolation"
+date: 2026-12-09 06:12:00 +0530
 tags: [Containers, Containers and Docker Security 101, Docker, Runtime Security, Isolation]
 description: "Why a container is a weaker boundary than a virtual machine, the usual causes of a container escape (privileged settings, host mounts and sockets, kernel and runtime flaws), what runtime monitoring watches for, and when to add a sandbox, a VM or a separate host instead."
 excerpt: "Why a container is a weaker boundary than a virtual machine, the usual causes of a container escape (privileged settings, host mounts and sockets, kernel and runtime flaws), what runtime monitoring watches for, and when to add a sandbox, a VM or a separate host instead."
 series: container-security-101
 ---
 
-*Previously in this series: Containers and Docker Security 101: Image Scanning, SBOMs and Signing, on what a scan, an SBOM and a signature each answer about an image before it runs.*
+*Previously in this series: [Containers and Docker Security 101: Image Scanning, SBOMs and Signing](/blog/2026/12/09/container-security-101-scanning-sboms-signing/), on what a scan, an SBOM and a signature each answer about an image before it runs.*
 
 The first four posts built up the controls a container gets before and as it starts: a small image, a non-root user, dropped capabilities, seccomp, a read-only root filesystem, and checks on what the image contains and who produced it. This last post is about what happens after the container is running, and about where all of that stops.
 
