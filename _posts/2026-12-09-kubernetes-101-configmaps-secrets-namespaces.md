@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Kubernetes 101: ConfigMaps, Secrets and Namespaces"
+date: 2026-12-09 05:46:00 +0530
 tags: [Kubernetes, Kubernetes 101, Secrets, Configuration, Cloud Security]
 description: "How to keep configuration out of container images with ConfigMaps, what a Kubernetes Secret does and doesn't protect (base64 is not encryption), and what namespaces are for: a scope for names and policies, not a wall."
 excerpt: "How to keep configuration out of container images with ConfigMaps, what a Kubernetes Secret does and doesn't protect (base64 is not encryption), and what namespaces are for: a scope for names and policies, not a wall."
 series: kubernetes-101
 ---
 
-*Previously in this series: Kubernetes 101: Services, Ingress and Cluster Networking, on how Pods reach each other, how a Service gives them one stable name, and how a DNS name like `data.prod` crosses namespaces.*
+*Previously in this series: [Kubernetes 101: Services, Ingress and Cluster Networking](/blog/2026/12/09/kubernetes-101-services-ingress-networking/), on how Pods reach each other, how a Service gives them one stable name, and how a DNS name like `data.prod` crosses namespaces.*
 
 An application needs settings: a log level, a feature flag, the address of a database. Some of them are harmless, and some, like the database password, must stay private. Baking either kind into the container image means one image per environment, and a password in every copy of the image.
 
@@ -199,4 +200,4 @@ Anyone who can read the object, or a manifest holding it, can do the same. What 
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has practice questions on Secrets and Kubernetes hardening, and the [Zero-trust Kubernetes](https://quiz.cswithvarun.com/#/blog/zero-trust-kubernetes) quiz covers keeping Secrets out of etcd. The post behind that quiz, [Zero-Trust Kubernetes](/blog/2026/12/05/kubernetes-zero-trust-in-2026-workload-identity/), goes further on encrypting Secrets at rest and keeping them out of etcd.
 
-**Next in this series:** *Kubernetes 101: RBAC and Service Accounts*, on how the API server decides who may do what, and which permissions quietly give away more than they seem to.
+**Next in this series:** [*Kubernetes 101: RBAC and Service Accounts*](/blog/2026/12/09/kubernetes-101-rbac-service-accounts/), on how the API server decides who may do what, and which permissions quietly give away more than they seem to.

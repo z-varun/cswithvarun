@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Kubernetes 101: What Kubernetes Does, the Control Plane and Nodes"
+date: 2026-12-09 05:16:00 +0530
 tags: [Kubernetes, Kubernetes 101, Containers, Cloud Native, Fundamentals]
 description: "What Kubernetes is for and what it leaves to you, how a cluster splits into a control plane and worker nodes, what each component does, and the idea that runs through all of it: you declare a desired state and controllers keep working to reach it."
 excerpt: "What Kubernetes is for and what it leaves to you, how a cluster splits into a control plane and worker nodes, what each component does, and the idea that runs through all of it: you declare a desired state and controllers keep working to reach it."
@@ -202,4 +203,4 @@ The Pod is stored, but filtering left no feasible node, so it stays `Pending`. N
 
 **Go deeper** (part of a paid plan): the topic [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) on the quiz site, which includes Kubernetes questions. For what runs on a node from a defender's point of view, see [Cloud Runtime Security with eBPF](/blog/2026/12/01/cloud-runtime-security-ebpf-and-attack-paths/).
 
-**Next in this series:** *Kubernetes 101: Pods, Deployments and ReplicaSets*, on why Kubernetes runs Pods rather than bare containers, and how a Deployment keeps the right number running and rolls out a new version.
+**Next in this series:** [*Kubernetes 101: Pods, Deployments and ReplicaSets*](/blog/2026/12/09/kubernetes-101-pods-deployments-replicasets/), on why Kubernetes runs Pods rather than bare containers, and how a Deployment keeps the right number running and rolls out a new version.

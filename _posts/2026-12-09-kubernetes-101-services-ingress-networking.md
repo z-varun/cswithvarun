@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Kubernetes 101: Services, Ingress and Cluster Networking"
+date: 2026-12-09 05:36:00 +0530
 tags: [Kubernetes, Kubernetes 101, Networking, Ingress, NetworkPolicy]
 description: "How Pods talk to each other in a cluster, why a Service gives changing Pods one stable name and address, the Service types, how cluster DNS finds a Service, and how Ingress or Gateway brings outside HTTP traffic in. Plus what NetworkPolicy does, and why it needs a plugin that supports it."
 excerpt: "How Pods talk to each other in a cluster, why a Service gives changing Pods one stable name and address, the Service types, how cluster DNS finds a Service, and how Ingress or Gateway brings outside HTTP traffic in. Plus what NetworkPolicy does, and why it needs a plugin that supports it."
 series: kubernetes-101
 ---
 
-*Previously in this series: Kubernetes 101: Pods, Deployments and ReplicaSets, on how a Deployment keeps the right number of Pods running and replaces them as needed.*
+*Previously in this series: [Kubernetes 101: Pods, Deployments and ReplicaSets](/blog/2026/12/09/kubernetes-101-pods-deployments-replicasets/), on how a Deployment keeps the right number of Pods running and replaces them as needed.*
 
 A Deployment keeps Pods running, but it also keeps replacing them: on a rollout, after a crash, when a node goes away. Every replacement Pod is a new Pod with a new address. Something has to give clients a fixed place to send requests while the Pods behind it come and go.
 
@@ -250,4 +251,4 @@ On a throwaway local cluster (never one that matters), with `KUBECONFIG` pointin
 
 **Go deeper** (part of a paid plan): the story [A request through a load balancer](https://quiz.cswithvarun.com/#/story/load-balancer-request) follows how a load balancer spreads requests, and the [Zero-trust Kubernetes](https://quiz.cswithvarun.com/#/blog/zero-trust-kubernetes) quiz covers network policy and identity in more depth. For ports and protocols, see [Networking 101: TCP, UDP and Ports](/blog/2026/12/08/networking-101-tcp-udp-ports/).
 
-**Next in this series:** *Kubernetes 101: ConfigMaps, Secrets and Namespaces*, on how Pods get their configuration and credentials, and what a Namespace really separates.
+**Next in this series:** [*Kubernetes 101: ConfigMaps, Secrets and Namespaces*](/blog/2026/12/09/kubernetes-101-configmaps-secrets-namespaces/), on how Pods get their configuration and credentials, and what a Namespace really separates.

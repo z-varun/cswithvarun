@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Kubernetes 101: RBAC and Service Accounts"
+date: 2026-12-09 05:56:00 +0530
 tags: [Kubernetes, Kubernetes 101, RBAC, Access Control, Service Accounts]
 description: "How the API server decides who may do what: users who aren't Kubernetes objects, Roles and ClusterRoles that only ever allow, bindings that grant them in one namespace or everywhere, the service accounts Pods run as, and the permissions that quietly give away more than they seem to."
 excerpt: "How the API server decides who may do what: users who aren't Kubernetes objects, Roles and ClusterRoles that only ever allow, bindings that grant them in one namespace or everywhere, the service accounts Pods run as, and the permissions that quietly give away more than they seem to."
 series: kubernetes-101
 ---
 
-*Previously in this series: Kubernetes 101: ConfigMaps, Secrets and Namespaces, on keeping configuration out of images, what a Secret does and doesn't protect, and namespaces as a scope for names and policies.*
+*Previously in this series: [Kubernetes 101: ConfigMaps, Secrets and Namespaces](/blog/2026/12/09/kubernetes-101-configmaps-secrets-namespaces/), on keeping configuration out of images, what a Secret does and doesn't protect, and namespaces as a scope for names and policies.*
 
 Every change in this series, from scaling a Deployment to creating a Secret, was a request to the API server. This last post is about how the API server decides whether to accept it: who is asking, and whether that identity is allowed to do this thing, here.
 

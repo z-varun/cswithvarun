@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Kubernetes 101: Pods, Deployments and ReplicaSets"
+date: 2026-12-09 05:26:00 +0530
 tags: [Kubernetes, Kubernetes 101, Pods, Deployments, Containers]
 description: "Why Kubernetes runs Pods rather than bare containers, why Pods are disposable, and how a Deployment uses ReplicaSets to keep the right number running, roll out a new version a few Pods at a time, and roll back."
 excerpt: "Why Kubernetes runs Pods rather than bare containers, why Pods are disposable, and how a Deployment uses ReplicaSets to keep the right number running, roll out a new version a few Pods at a time, and roll back."
 series: kubernetes-101
 ---
 
-*Previously in this series: Kubernetes 101: What Kubernetes Does, the Control Plane and Nodes, on the parts of a cluster and the idea that you declare a desired state and controllers work to reach it.*
+*Previously in this series: [Kubernetes 101: What Kubernetes Does, the Control Plane and Nodes](/blog/2026/12/09/kubernetes-101-control-plane-and-nodes/), on the parts of a cluster and the idea that you declare a desired state and controllers work to reach it.*
 
 That idea gets concrete here. An application doesn't run in Kubernetes as a bare container. It runs in a **Pod**, and Pods are usually created and replaced by controllers rather than by hand.
 
@@ -206,4 +207,4 @@ Cleaning up is one command, `kubectl delete namespace post2`, which removes the 
 
 **Go deeper** (part of a paid plan): the [Cloud security](https://quiz.cswithvarun.com/#/cyber-security/cloud-security) topic has practice questions on Kubernetes and containers. To harden the Pods a Deployment creates, see [Zero-Trust Kubernetes: SPIFFE Workload Identity, Cilium Policies, and Admission Guardrails](/blog/2026/12/05/kubernetes-zero-trust-in-2026-workload-identity/).
 
-**Next in this series:** *Kubernetes 101: Services, Ingress and Cluster Networking*, on how other Pods and the outside world reach Pods whose names and addresses keep changing.
+**Next in this series:** [*Kubernetes 101: Services, Ingress and Cluster Networking*](/blog/2026/12/09/kubernetes-101-services-ingress-networking/), on how other Pods and the outside world reach Pods whose names and addresses keep changing.
