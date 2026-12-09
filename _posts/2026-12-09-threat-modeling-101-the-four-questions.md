@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Threat Modeling 101: What Threat Modeling Is, and the Four Questions"
+date: 2026-12-09 05:48:00 +0530
 tags: [Threat Modeling, Threat Modeling 101, Security, Secure Design, Fundamentals]
 description: "What threat modeling is and isn't, the four questions every method answers, the difference between a threat, a vulnerability and a risk, and who should take part and when."
 excerpt: "What threat modeling is and isn't, the four questions every method answers, the difference between a threat, a vulnerability and a risk, and who should take part and when."
@@ -134,4 +135,4 @@ This first pass is rough on purpose. Post 2 draws this system properly, with its
 
 For threats, vulnerabilities and risk in a wider setting, try the free topic [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) on the quiz site. **Go deeper** (part of a paid plan): the topic [Secure software development](https://quiz.cswithvarun.com/#/cyber-security/secure-development), on building security in from requirements onward.
 
-**Next in this series:** *Threat Modeling 101: Data Flow Diagrams and Trust Boundaries*, on answering "what are we working on?" with a diagram, and finding where trust changes.
+**Next in this series:** [*Threat Modeling 101: Data Flow Diagrams and Trust Boundaries*](/blog/2026/12/09/threat-modeling-101-data-flow-diagrams/), on answering "what are we working on?" with a diagram, and finding where trust changes.

@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Threat Modeling 101: Making It Part of How a Team Builds Software"
+date: 2026-12-09 06:28:00 +0530
 tags: [Threat Modeling, Threat Modeling 101, DevSecOps, Secure Development, AppSec]
 description: "How threat modeling fits into development: where it sits in a secure development framework, small and frequent sessions instead of one big document, what should trigger an update, how threats become tests and review focus, and who takes part."
 excerpt: "How threat modeling fits into development: where it sits in a secure development framework, small and frequent sessions instead of one big document, what should trigger an update, how threats become tests and review focus, and who takes part."
 series: threat-modeling-101
 ---
 
-*Previously in this series: Threat Modeling 101: Ranking Threats and Deciding What to Do, on ranking the reset-password threats, choosing a response for each and checking the work.*
+*Previously in this series: [Threat Modeling 101: Ranking Threats and Deciding What to Do](/blog/2026/12/09/threat-modeling-101-ranking-and-responding/), on ranking the reset-password threats, choosing a response for each and checking the work.*
 
 The first four posts walked one feature, a "reset password by email" flow in a small web app, through the four questions: what are we working on, what can go wrong, what are we going to do about it, and did we do a good enough job. The result was a diagram, a list of threats, a response and an owner for each, and a check that the model matched what was built.
 

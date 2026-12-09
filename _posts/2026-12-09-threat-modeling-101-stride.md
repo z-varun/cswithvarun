@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Threat Modeling 101: Finding Threats With STRIDE"
+date: 2026-12-09 06:08:00 +0530
 tags: [Threat Modeling, Threat Modeling 101, STRIDE, Secure Design, Application Security]
 description: "How to answer 'what can go wrong?': the six STRIDE categories and the security property each one breaks, which categories apply to which diagram element, how to walk a diagram with them, and when another technique fits better."
 excerpt: "How to answer 'what can go wrong?': the six STRIDE categories and the security property each one breaks, which categories apply to which diagram element, how to walk a diagram with them, and when another technique fits better."
 series: threat-modeling-101
 ---
 
-*Previously in this series: Threat Modeling 101: Data Flow Diagrams and Trust Boundaries, which drew the reset-password feature as a data flow diagram and marked where the level of trust changes.*
+*Previously in this series: [Threat Modeling 101: Data Flow Diagrams and Trust Boundaries](/blog/2026/12/09/threat-modeling-101-data-flow-diagrams/), which drew the reset-password feature as a data flow diagram and marked where the level of trust changes.*
 
 A diagram answers the first of the four questions, "What are we working on?". The second is "What can go wrong?", and staring at a diagram rarely answers it on its own. A team needs prompts that turn each box and arrow into specific questions.
 
@@ -159,4 +160,4 @@ Each line fits Microsoft's element table. Six lines is not the whole model: a pa
 
 The free [Passwords and authentication](https://quiz.cswithvarun.com/#/cyber-security/passwords-authentication) topic covers spoofing's defense, authentication, in practice. **Go deeper** (part of a paid plan): the [Secure software development](https://quiz.cswithvarun.com/#/cyber-security/secure-development) topic has practice questions on STRIDE and designing for security.
 
-**Next in this series:** *Threat Modeling 101: Ranking Threats and Deciding What to Do*, on ranking these threats by likelihood and impact, choosing a response for each, and checking the work.
+**Next in this series:** [*Threat Modeling 101: Ranking Threats and Deciding What to Do*](/blog/2026/12/09/threat-modeling-101-ranking-and-responding/), on ranking these threats by likelihood and impact, choosing a response for each, and checking the work.

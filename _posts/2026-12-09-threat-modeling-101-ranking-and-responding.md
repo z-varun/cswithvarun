@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Threat Modeling 101: Ranking Threats and Deciding What to Do"
+date: 2026-12-09 06:18:00 +0530
 tags: [Cybersecurity, Threat Modeling, Threat Modeling 101, Risk Management, DevSecOps]
 description: "How to answer 'what are we going to do about it?' and 'did we do a good enough job?': ranking threats by likelihood and impact without false precision, the four responses (mitigate, eliminate, transfer, accept), who owns each decision, and how to check the work."
 excerpt: "How to answer 'what are we going to do about it?' and 'did we do a good enough job?': ranking threats by likelihood and impact without false precision, the four responses (mitigate, eliminate, transfer, accept), who owns each decision, and how to check the work."
 series: threat-modeling-101
 ---
 
-*Previously in this series: Threat Modeling 101: Finding Threats With STRIDE, on walking a data flow diagram with six prompts to list what can go wrong.*
+*Previously in this series: [Threat Modeling 101: Finding Threats With STRIDE](/blog/2026/12/09/threat-modeling-101-stride/), on walking a data flow diagram with six prompts to list what can go wrong.*
 
 The last post ended with a list: six threats to the reset-password feature, one for each STRIDE letter. A list is not yet a plan. Some threats matter more than others, and each one needs a decision about what to do with it.
 
@@ -114,4 +115,4 @@ To try it on your own work, take one feature you know well, list three threats a
 
 **Go deeper** (part of a paid plan): the [Governance, risk and compliance](https://quiz.cswithvarun.com/#/cyber-security/governance-risk-compliance) topic covers risk responses, residual risk and risk registers, and the [Vulnerability management](https://quiz.cswithvarun.com/#/cyber-security/vulnerability-management) topic covers ranking findings in a running system.
 
-**Next in this series:** *Threat Modeling 101: Making It Part of How a Team Builds Software*, on fitting these four questions into everyday development.
+**Next in this series:** [*Threat Modeling 101: Making It Part of How a Team Builds Software*](/blog/2026/12/09/threat-modeling-101-in-development/), on fitting these four questions into everyday development.

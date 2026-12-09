@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Threat Modeling 101: Data Flow Diagrams and Trust Boundaries"
+date: 2026-12-09 05:58:00 +0530
 tags: [Threat Modeling, Threat Modeling 101, Data Flow Diagrams, Trust Boundaries, Attack Surface]
 description: "How to answer 'what are we working on?': the five elements of a data flow diagram, where trust boundaries really are, entry and exit points, how much detail to draw, and what to write next to each element."
 excerpt: "How to answer 'what are we working on?': the five elements of a data flow diagram, where trust boundaries really are, entry and exit points, how much detail to draw, and what to write next to each element."
 series: threat-modeling-101
 ---
 
-*Previously in this series: Threat Modeling 101: What Threat Modeling Is, and the Four Questions, which set out the four questions every threat model answers and walked a reset-password feature through them.*
+*Previously in this series: [Threat Modeling 101: What Threat Modeling Is, and the Four Questions](/blog/2026/12/09/threat-modeling-101-the-four-questions/), which set out the four questions every threat model answers and walked a reset-password feature through them.*
 
 The first of those questions is "What are we working on?" It sounds like the easy one, but every later step depends on the answer. A threat that nobody can see on the page is a threat nobody will look for.
 
@@ -150,4 +151,4 @@ On Linux, `ss -ltn` gives a similar list: `-l` for listening sockets, `-t` for T
 
 **Go deeper** (part of a paid plan): the [Secure software development](https://quiz.cswithvarun.com/#/cyber-security/secure-development) topic has practice questions on threat modeling, and the story [A request through a reverse proxy](https://quiz.cswithvarun.com/#/story/reverse-proxy-request) follows a request from the internet through a proxy to the server behind it.
 
-**Next in this series:** *Threat Modeling 101: Finding Threats With STRIDE*, on walking this diagram element by element to answer "What can go wrong?"
+**Next in this series:** [*Threat Modeling 101: Finding Threats With STRIDE*](/blog/2026/12/09/threat-modeling-101-stride/), on walking this diagram element by element to answer "What can go wrong?"
