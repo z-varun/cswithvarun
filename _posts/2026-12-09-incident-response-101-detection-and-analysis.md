@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Incident Response 101: From an Alert to a Declared Incident"
+date: 2026-12-09 06:20:00 +0530
 tags: [Incident Response, Incident Response 101, Detection, Triage, Logging]
 description: "Where signs of an incident come from, why an alert isn't yet an incident, how a responder validates an alert by correlating sources, declares an incident against criteria, estimates its scope and prioritizes it by impact rather than arrival time, and why a timestamp without a time zone is a trap."
 excerpt: "Where signs of an incident come from, why an alert isn't yet an incident, how a responder validates an alert by correlating sources, declares an incident against criteria, estimates its scope and prioritizes it by impact rather than arrival time, and why a timestamp without a time zone is a trap."
 series: incident-response-101
 ---
 
-*Previously in this series: Incident Response 101: Preparing Before Anything Happens, on the inventories, logs, clocks, backups, contacts and exercises that have to exist before anything goes wrong.*
+*Previously in this series: [Incident Response 101: Preparing Before Anything Happens](/blog/2026/12/09/incident-response-101-preparation/), on the inventories, logs, clocks, backups, contacts and exercises that have to exist before anything goes wrong.*
 
 Preparation leaves an organization with logs being kept, a way for people to report problems and a team that knows who to call. Sooner or later something shows up: an alert, an odd log entry, a message from a customer. The second classic phase, **detection and analysis**, is what happens between that first sign and a decision that there is an incident, how far it reaches and how urgent it is.
 
@@ -141,4 +142,4 @@ For what a cloud account's logs record, and how detections for stolen cloud sess
 
 **Go deeper** (part of a paid plan): the [Security operations and monitoring](https://quiz.cswithvarun.com/#/cyber-security/security-operations) and [Incident response](https://quiz.cswithvarun.com/#/cyber-security/incident-response) topics, the [AWS Cloud Security 101: Logging and detection on AWS](https://quiz.cswithvarun.com/#/blog/aws-logging-detection) quiz, and the story [From phishing email to breach](https://quiz.cswithvarun.com/#/story/phishing-breach), which follows one incident through to its detection, containment and lessons learned.
 
-**Next in this series:** *Incident Response 101: Containment, Eradication and Recovery*, on stopping an incident from spreading without destroying the evidence, removing what the attacker left, and bringing systems back clean.
+**Next in this series:** [*Incident Response 101: Containment, Eradication and Recovery*](/blog/2026/12/09/incident-response-101-containment-eradication-recovery/), on stopping an incident from spreading without destroying the evidence, removing what the attacker left, and bringing systems back clean.

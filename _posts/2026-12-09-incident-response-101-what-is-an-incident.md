@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Incident Response 101: What Counts as an Incident, and Who Responds"
+date: 2026-12-09 06:00:00 +0530
 tags: [Incident Response, Incident Response 101, Security, Fundamentals]
 description: "The difference between an event, an adverse event and an incident, the four classic phases of incident response and how NIST's current guidance maps them onto the CSF 2.0 Functions, who takes part in a response, and the policy, plan and playbooks that organize it."
 excerpt: "The difference between an event, an adverse event and an incident, the four classic phases of incident response and how NIST's current guidance maps them onto the CSF 2.0 Functions, who takes part in a response, and the policy, plan and playbooks that organize it."
@@ -152,4 +153,4 @@ For one real incident, written up by the person who handled it, see [How a Dangl
 
 For the basic security goals and types of control, try the free topic [Security fundamentals](https://quiz.cswithvarun.com/#/cyber-security/security-fundamentals) on the quiz site. **Go deeper** (part of a paid plan): the topic [Incident response](https://quiz.cswithvarun.com/#/cyber-security/incident-response), and the story [From phishing email to breach](https://quiz.cswithvarun.com/#/story/phishing-breach), which follows one incident from start to finish.
 
-**Next in this series:** *Incident Response 101: Preparing Before Anything Happens*, on what has to exist before an incident for the response to work.
+**Next in this series:** [*Incident Response 101: Preparing Before Anything Happens*](/blog/2026/12/09/incident-response-101-preparation/), on what has to exist before an incident for the response to work.

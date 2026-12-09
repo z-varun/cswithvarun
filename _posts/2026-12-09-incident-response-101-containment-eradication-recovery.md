@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Incident Response 101: Containment, Eradication and Recovery"
+date: 2026-12-09 06:30:00 +0530
 tags: [Cybersecurity, Incident Response, Incident Response 101, Containment, Recovery]
 description: "How responders stop an incident from spreading without destroying the evidence they need, why containment choices are trade-offs decided in advance, what eradication has to remove, and how recovery checks that restored systems and backups are clean before they go back into service."
 excerpt: "How responders stop an incident from spreading without destroying the evidence they need, why containment choices are trade-offs decided in advance, what eradication has to remove, and how recovery checks that restored systems and backups are clean before they go back into service."
 series: incident-response-101
 ---
 
-*Previously in this series: Incident Response 101: From an Alert to a Declared Incident, on turning signs into a declared, scoped and prioritized incident.*
+*Previously in this series: [Incident Response 101: From an Alert to a Declared Incident](/blog/2026/12/09/incident-response-101-detection-and-analysis/), on turning signs into a declared, scoped and prioritized incident.*
 
 An incident has been declared, its scope is roughly known, and someone has started the record. Now the team has to act: stop the damage from spreading, remove what the attacker left behind, and bring systems back into service. The classic life cycle groups these as one phase, **containment, eradication and recovery**, because in practice they overlap and repeat.
 
@@ -156,4 +157,4 @@ This prints a 64-hex-digit SHA-256 digest followed by the file name. Running it 
 
 **Go deeper** (part of a paid plan): the [Incident response](https://quiz.cswithvarun.com/#/cyber-security/incident-response) and [Digital forensics](https://quiz.cswithvarun.com/#/cyber-security/digital-forensics) topics, the story [From phishing email to breach](https://quiz.cswithvarun.com/#/story/phishing-breach), whose containment step keeps the evidence while containing, and the blog quiz on [Identity-First Cloud Detection and Response](https://quiz.cswithvarun.com/#/blog/identity-first-cdr).
 
-**Next in this series:** *Incident Response 101: After the Incident, Lessons Learned and Reporting*, on writing it up, learning from it and telling the right people.
+**Next in this series:** [*Incident Response 101: After the Incident, Lessons Learned and Reporting*](/blog/2026/12/09/incident-response-101-after-the-incident/), on writing it up, learning from it and telling the right people.

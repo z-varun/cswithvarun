@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Incident Response 101: After the Incident, Lessons Learned and Reporting"
+date: 2026-12-09 06:40:00 +0530
 tags: [Cybersecurity, Incident Response 101, Incident Response, Security Operations, Fundamentals]
 description: "What happens once systems are back: the after-action report, a lessons-learned review that asks what happened and what to change, why NIST now treats improvement as continuous rather than a final phase, who has to be told, and how incident data should feed back into risk decisions."
 excerpt: "What happens once systems are back: the after-action report, a lessons-learned review that asks what happened and what to change, why NIST now treats improvement as continuous rather than a final phase, who has to be told, and how incident data should feed back into risk decisions."
 series: incident-response-101
 ---
 
-*Previously in this series: Incident Response 101: Containment, Eradication and Recovery, on stopping an incident from spreading without destroying the evidence, removing what the attacker left, and checking that restored systems are clean.*
+*Previously in this series: [Incident Response 101: Containment, Eradication and Recovery](/blog/2026/12/09/incident-response-101-containment-eradication-recovery/), on stopping an incident from spreading without destroying the evidence, removing what the attacker left, and checking that restored systems are clean.*
 
 Systems are back in service and the alerts have gone quiet. The incident isn't finished yet. What the team learned is still scattered across chat threads, tickets, notes and people's memories, and the weakness that let the incident happen may still be there for the next one.
 

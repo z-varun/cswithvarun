@@ -1,13 +1,14 @@
 ---
 layout: post
 title: "Incident Response 101: Preparing Before Anything Happens"
+date: 2026-12-09 06:10:00 +0530
 tags: [Incident Response, Incident Response 101, NIST, Backups, Tabletop Exercises]
 description: "What has to exist before an incident for the response to work: an inventory of what you own, logs that are already being kept, backups that have been tested, contacts and an out-of-band channel, a way for outsiders to report problems, and exercises that find the gaps."
 excerpt: "What has to exist before an incident for the response to work: an inventory of what you own, logs that are already being kept, backups that have been tested, contacts and an out-of-band channel, a way for outsiders to report problems, and exercises that find the gaps."
 series: incident-response-101
 ---
 
-*Previously in this series: Incident Response 101: What Counts as an Incident, and Who Responds, on the difference between an event and an incident, the four classic phases of a response, and the people and documents that organize it.*
+*Previously in this series: [Incident Response 101: What Counts as an Incident, and Who Responds](/blog/2026/12/09/incident-response-101-what-is-an-incident/), on the difference between an event and an incident, the four classic phases of a response, and the people and documents that organize it.*
 
 The first of the four phases is preparation. It is the only one that happens before anything has gone wrong, and it decides how much the other three can do. A responder can't search logs that were never kept, restore a backup that doesn't work, or call a provider whose number nobody wrote down.
 
@@ -163,4 +164,4 @@ No file there. For your own sites, a `404` means an outsider who finds a problem
 
 **Go deeper** (part of a paid plan): the [Incident response](https://quiz.cswithvarun.com/#/cyber-security/incident-response) topic has practice questions on preparation, exercises and backups, and [Security operations](https://quiz.cswithvarun.com/#/cyber-security/security-operations) covers log retention and clocks.
 
-**Next in this series:** *Incident Response 101: From an Alert to a Declared Incident*, on how a responder turns a sign of trouble into a declared, scoped and prioritized incident.
+**Next in this series:** [*Incident Response 101: From an Alert to a Declared Incident*](/blog/2026/12/09/incident-response-101-detection-and-analysis/), on how a responder turns a sign of trouble into a declared, scoped and prioritized incident.
